@@ -1,0 +1,25 @@
+// The program the LINTER sees for this directory. It emits nothing and nothing compiles it.
+//
+// `../../tsconfig.json` is the build config: it emits `dist/` with `rootDir: "src"` and
+// `declaration`, so it excludes `src/__tests__`. That left these files in NO TypeScript program,
+// and typescript-eslint's project service answers a file it cannot place with a parsing error —
+// under which not one rule evaluates. They were reported as linted while nothing was asked.
+//
+// It EXTENDS the package config so these files are read under the options they actually run
+// under (`vitest/globals`, the DOM lib, `react-jsx`). Without a config here the project service
+// walks up to the root `tsconfig.json`, whose `lib` has no DOM and whose `types` has no vitest.
+//
+// `tsc` is run over these files by `../../tsconfig.test.json`, the `(tests)` step of `typecheck:all`;
+// this config is only what the linter's project service reads for the directory.
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        // Widen from `src` so this directory is inside the project root.
+        "rootDir": "."
+    },
+    "include": ["**/*"],
+    // `extends` inherits the parent's `exclude`, whose `src/__tests__` entry resolves against the
+    // PARENT's directory — inherited unchanged it would empty this project.
+    "exclude": []
+}

@@ -1,0 +1,12 @@
+// The program the LINTER sees for this directory — see
+// `../../../react/src/__tests__/tsconfig.json` for why these exist. `../../tsconfig.json` is the
+// build config and excludes `src/__tests__`.
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "rootDir": "."
+    },
+    "include": ["**/*"],
+    "exclude": []
+}

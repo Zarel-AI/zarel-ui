@@ -1,0 +1,23 @@
+{
+    "states": [
+        { "name": "pending" },
+        { "name": "provisioning" },
+        { "name": "active", "i18n": { "en": { "label": "Active" }, "es": { "label": "Activa" } } },
+        { "name": "suspended", "i18n": { "en": { "label": "Suspended", "description": "Service paused; data retained." } } },
+        { "name": "deleted" }
+    ],
+    "transitions": [
+        { "id": "pending__provisioning",    "from": "pending",      "to": "provisioning" },
+        { "id": "provisioning__active",     "from": "provisioning", "to": "active" },
+        { "id": "active__suspended",        "from": "active",       "to": "suspended" },
+        { "id": "suspended__active",        "from": "suspended",    "to": "active" },
+        { "id": "active__deleted",          "from": "active",       "to": "deleted" }
+    ],
+    "layout": {
+        "pending":      { "x": 0,   "y": 0 },
+        "provisioning": { "x": 200, "y": 0 },
+        "active":       { "x": 400, "y": 0 },
+        "suspended":    { "x": 600, "y": -100 },
+        "deleted":      { "x": 600, "y": 100 }
+    }
+}

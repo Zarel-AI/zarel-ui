@@ -1,0 +1,188 @@
+[
+    {
+        "tenant_name": "acme",
+        "name": "register_client",
+        "trigger": {
+            "type": "conversational",
+            "intent": "The user asks to register client"
+        },
+        "is_active": true,
+        "steps": [
+            {
+                "name": "validate",
+                "capability": "validate_intake",
+                "input": {}
+            },
+            {
+                "name": "create_account",
+                "capability": "create_client",
+                "input": {}
+            },
+            {
+                "name": "send_welcome",
+                "capability": "email_send",
+                "input": {}
+            },
+            {
+                "name": "audit",
+                "capability": "audit_log",
+                "input": {}
+            }
+        ],
+        "i18n": {}
+    },
+    {
+        "tenant_name": "acme",
+        "name": "app_onboarding_flow",
+        "trigger": {
+            "type": "headless"
+        },
+        "is_active": true,
+        "steps": [
+            {
+                "name": "intake",
+                "capability": "intake",
+                "input": {}
+            },
+            {
+                "name": "review",
+                "capability": "review",
+                "input": {}
+            },
+            {
+                "name": "approve",
+                "capability": "approve",
+                "input": {}
+            },
+            {
+                "name": "provision",
+                "capability": "provision",
+                "input": {}
+            },
+            {
+                "name": "notify",
+                "capability": "notify",
+                "input": {}
+            },
+            {
+                "name": "configure",
+                "capability": "configure",
+                "input": {}
+            },
+            {
+                "name": "audit",
+                "capability": "audit_log",
+                "input": {}
+            }
+        ],
+        "i18n": {}
+    },
+    {
+        "tenant_name": "acme",
+        "name": "app_delete_flow",
+        "trigger": {
+            "type": "conversational",
+            "intent": "The user asks to app delete"
+        },
+        "is_active": true,
+        "steps": [
+            {
+                "name": "request_delete",
+                "capability": "intake",
+                "input": {}
+            },
+            {
+                "name": "soft_delete",
+                "capability": "soft_delete",
+                "input": {}
+            },
+            {
+                "name": "purge",
+                "capability": "purge",
+                "input": {}
+            },
+            {
+                "name": "audit",
+                "capability": "audit_log",
+                "input": {}
+            }
+        ],
+        "i18n": {}
+    },
+    {
+        "tenant_name": "acme",
+        "name": "app_suspend_flow",
+        "trigger": {
+            "type": "headless"
+        },
+        "is_active": true,
+        "steps": [
+            {
+                "name": "intake",
+                "capability": "intake",
+                "input": {}
+            },
+            {
+                "name": "validate",
+                "capability": "validate",
+                "input": {}
+            },
+            {
+                "name": "suspend",
+                "capability": "suspend_app",
+                "input": {}
+            },
+            {
+                "name": "audit",
+                "capability": "audit_log",
+                "input": {}
+            }
+        ],
+        "i18n": {
+            "en": {
+                "label": "Suspend application"
+            }
+        }
+    },
+    {
+        "tenant_name": "acme",
+        "name": "client_plan_change_flow",
+        "trigger": {
+            "type": "conversational",
+            "intent": "The user asks to client plan change"
+        },
+        "is_active": true,
+        "steps": [
+            {
+                "name": "intake",
+                "capability": "intake",
+                "input": {}
+            },
+            {
+                "name": "validate",
+                "capability": "validate",
+                "input": {}
+            },
+            {
+                "name": "apply",
+                "capability": "apply_plan",
+                "input": {}
+            },
+            {
+                "name": "audit",
+                "capability": "audit_log",
+                "input": {}
+            }
+        ],
+        "i18n": {
+            "en": {
+                "label": "Change client plan",
+                "description": "Upgrade or downgrade a client's subscription plan."
+            },
+            "es": {
+                "label": "Cambiar plan del cliente",
+                "description": "Actualizar o disminuir el plan de suscripción del cliente."
+            }
+        }
+    }
+]

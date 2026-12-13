@@ -1,0 +1,68 @@
+{
+    "name": "@zarel-ai/web-auth",
+    "version": "0.1.0",
+    "description": "Authentication UI for applications built on Zarel. Drop-in <Login>/<Register> over @zarel-ai/react primitives; supply the transport via setDefaultAuthFetcher, visual primitives via <PrimitivesProvider>, and the time <AuthProvider> schedules its refresh on via <SchedulerProvider>.",
+    "license": "MIT",
+    "author": {
+        "name": "Nicolas Moreno",
+        "url": "https://zarel.ai"
+    },
+    "homepage": "https://zarel.ai",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Zarel-AI/zarel-ui.git",
+        "directory": "packages/web-auth"
+    },
+    "keywords": [
+        "react",
+        "authentication",
+        "login",
+        "zarel"
+    ],
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": ["dist", "LICENSE"],
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "prepack": "npm run build",
+        "build": "tsc -b && vite build",
+        "dev": "vite build --watch",
+        "pretest": "node ../../scripts/ensure-built.mjs",
+        "test": "vitest run"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "@zarel-ai/react": "^0.1.0",
+        "@zarel-ai/sdk": "^0.8.0"
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^8.0.0",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.5.0",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.7",
+        "@vitejs/plugin-react": "^6.1.1",
+        "@zarel-ai/react": "^0.1.0",
+        "@zarel-ai/sdk": "^0.8.0",
+        "jsdom": "^31.0.1",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "typescript": "^6.0.3",
+        "vite": "^8.3.8",
+        "vite-plugin-dts": "^5.1.0",
+        "vitest": "^5.0.0"
+    }
+}

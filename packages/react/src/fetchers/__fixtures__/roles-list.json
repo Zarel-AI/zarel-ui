@@ -1,0 +1,13 @@
+[
+    { "name": "platform_admin" },
+    { "name": "platform_operator" },
+    { "name": "client_success" },
+    { "name": "billing_admin", "i18n": { "en": { "label": "Billing administrator" } } },
+    {
+        "name": "account_owner",
+        "i18n": {
+            "en": { "label": "Account owner", "description": "Primary contact for a client account." },
+            "es": { "label": "Propietario de cuenta", "description": "Contacto principal de una cuenta cliente." }
+        }
+    }
+]

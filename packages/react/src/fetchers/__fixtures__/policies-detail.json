@@ -1,0 +1,6 @@
+[
+    { "role": "platform_admin", "action": "create", "resource": { "kind": "entity", "entity_name": "clients" }, "allowed": true },
+    { "role": "platform_admin", "action": "read",   "resource": { "kind": "entity", "entity_name": "clients" }, "allowed": true },
+    { "role": "platform_admin", "action": "update", "resource": { "kind": "entity", "entity_name": "clients" }, "allowed": true },
+    { "role": "platform_admin", "action": "delete", "resource": { "kind": "entity", "entity_name": "clients" }, "allowed": true }
+]

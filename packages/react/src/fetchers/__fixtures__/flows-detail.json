@@ -1,0 +1,68 @@
+{
+    "tenant_name": "acme",
+    "name": "register_client",
+    "trigger": {
+        "type": "headless"
+    },
+    "is_active": true,
+    "steps": [
+        {
+            "name": "validate",
+            "capability": "validate_intake",
+            "input": {
+                "payload": "{{trigger.payload}}"
+            },
+            "output_key": "intake"
+        },
+        {
+            "name": "create_account",
+            "capability": "create_client",
+            "depends_on": [
+                "validate"
+            ],
+            "input": {
+                "email": "{{intake.email}}"
+            },
+            "output_key": "account"
+        },
+        {
+            "name": "send_welcome",
+            "capability": "email_send",
+            "depends_on": [
+                "create_account"
+            ],
+            "condition": "account.created",
+            "input": {
+                "to": "{{intake.email}}"
+            },
+            "on_error": {
+                "action": "respond_to_user"
+            }
+        },
+        {
+            "name": "audit",
+            "capability": "audit_log",
+            "depends_on": [
+                "create_account"
+            ],
+            "input": {}
+        }
+    ],
+    "on_completion": [
+        {
+            "name": "registered",
+            "condition": "account.created"
+        }
+    ],
+    "i18n": {
+        "en": {
+            "label": "Register client",
+            "description": "Create a new client account from a website registration."
+        },
+        "es": {
+            "label": "Registrar cliente",
+            "description": "Crear una nueva cuenta de cliente desde un registro del sitio web."
+        }
+    },
+    "future_field": "passes through per FR-005"
+}

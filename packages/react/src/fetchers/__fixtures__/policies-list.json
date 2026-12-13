@@ -1,0 +1,8 @@
+[
+    { "tenant_name": "accounts", "section": "entities", "role": "admin",          "action": "read",     "is_active": true },
+    { "tenant_name": "accounts", "section": "entities", "role": "admin",          "action": "update",   "is_active": true },
+    { "tenant_name": "accounts", "section": "entities", "role": "platform_admin", "action": "read",     "is_active": true },
+    { "tenant_name": "accounts", "section": "entities", "role": "platform_admin", "action": "update",   "is_active": true },
+    { "tenant_name": "accounts", "section": "flows",    "role": "platform_admin", "action": "execute",  "is_active": true },
+    { "tenant_name": "accounts", "section": "transitions", "role": "platform_operator", "action": "dispatch", "is_active": true }
+]

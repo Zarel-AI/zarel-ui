@@ -1,0 +1,99 @@
+{
+    "name": "@zarel-ai/ui-kit",
+    "version": "0.1.0",
+    "description": "The generic UI kit for applications built on Zarel: components styled only through a CSS-variable contract, the primitives @zarel-ai/react renders over, colour math and a Tailwind preset. Carries no brand.",
+    "license": "MIT",
+    "author": {
+        "name": "Nicolas Moreno",
+        "url": "https://zarel.ai"
+    },
+    "homepage": "https://zarel.ai",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Zarel-AI/zarel-ui.git",
+        "directory": "packages/ui-kit"
+    },
+    "keywords": [
+        "react",
+        "ui",
+        "components",
+        "tailwind",
+        "zarel"
+    ],
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./tailwind-preset": {
+            "types": "./dist/tailwind-preset.d.ts",
+            "import": "./dist/tailwind-preset.js"
+        },
+        "./color": {
+            "types": "./dist/color.d.ts",
+            "import": "./dist/color.js"
+        },
+        "./theme-boot": {
+            "types": "./dist/theme-boot.d.ts",
+            "import": "./dist/theme-boot.js"
+        },
+        "./themes/neutral.css": "./src/themes/neutral.css"
+    },
+    "files": [
+        "dist",
+        "src/themes/neutral.css",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "prepack": "npm run build",
+        "build": "tsc -b && vite build",
+        "dev": "vite build --watch",
+        "pretest": "node ../../scripts/ensure-built.mjs",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "clsx": "^2.1.0",
+        "tailwind-merge": "^3.7.0",
+        "class-variance-authority": "^0.7.0",
+        "lucide-react": "^1.85.0",
+        "@radix-ui/react-slot": "^1.0.2",
+        "@radix-ui/react-dialog": "^1.0.5",
+        "@radix-ui/react-dropdown-menu": "^2.0.6",
+        "@radix-ui/react-label": "^2.0.2",
+        "@radix-ui/react-select": "^2.1.0",
+        "@radix-ui/react-checkbox": "^1.1.0"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "@zarel-ai/react": "^0.1.0",
+        "tailwindcss": "^4.1.0"
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^8.0.0",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.5.0",
+        "@types/node": "^24.19.4",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.7",
+        "@vitejs/plugin-react": "^6.1.1",
+        "@zarel-ai/react": "^0.1.0",
+        "jsdom": "^31.0.1",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^6.0.3",
+        "vite": "^8.3.8",
+        "vite-plugin-dts": "^5.1.0",
+        "vitest": "^5.0.0"
+    }
+}

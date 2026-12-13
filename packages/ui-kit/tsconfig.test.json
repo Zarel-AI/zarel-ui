@@ -1,0 +1,21 @@
+// Typechecks this package's TEST files, which `tsconfig.json` leaves out by `exclude`. vitest
+// transpiles and never checks, so without this program a test double that drifted from the
+// component it drives would be invisible. The rationale is carried once, in
+// `runtime/packages/data-access/tsconfig.test.json`.
+//
+// Run by `npm run typecheck:all` (scripts/toolchain/typecheck-all.js) and required by the
+// `lint-tests-are-typechecked` gate in `lint:arch`.
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "types": ["vitest/globals", "@testing-library/jest-dom", "node"]
+    },
+    "include": [
+        "src/**/*"
+    ],
+    "exclude": [
+        "dist",
+        "node_modules"
+    ]
+}

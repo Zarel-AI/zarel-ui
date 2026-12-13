@@ -1,0 +1,8 @@
+{
+    "name": "account_owner",
+    "i18n": {
+        "en": { "label": "Account owner", "description": "Primary contact for a client account." },
+        "es": { "label": "Propietario de cuenta", "description": "Contacto principal de una cuenta cliente." }
+    },
+    "extra_unknown_field": "passes through per FR-005"
+}

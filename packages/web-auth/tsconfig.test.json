@@ -1,0 +1,15 @@
+// Typechecks this package's TEST files, which `tsconfig.json` excludes so `tsc` builds only `src`.
+//
+// This package's tests run under vitest (no ts-jest), so nothing compiles them but this program, run by
+// `npm run typecheck:all` (scripts/toolchain/typecheck-all.js) and required by `lint-tests-are-typechecked`.
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "declaration": false,
+        "declarationDir": null,
+        "types": ["vitest/globals", "@testing-library/jest-dom", "node"]
+    },
+    "include": ["src"],
+    "exclude": ["dist", "node_modules"]
+}

@@ -1,0 +1,13 @@
+// The program for this directory: `typecheck:all` compiles it (the `ui/packages/react (storybook)` step), and the linter reads it. See `../src/__tests__/tsconfig.json` for why
+// these exist. `../tsconfig.json` includes only `src`, and a TypeScript `include` glob skips
+// dot-directories, so `.storybook` could not have been reached even by widening it.
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        // Widen from `src`: this directory is a sibling of it, not a child.
+        "rootDir": ".."
+    },
+    "include": ["**/*"],
+    "exclude": []
+}
