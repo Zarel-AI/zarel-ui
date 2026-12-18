@@ -1,6 +1,6 @@
 {
     "name": "@zarel-ai/react",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Entity-driven React components for any application built on the Zarel. Pair with @zarel-ai/sdk for data and supply your own visual primitives via <PrimitivesProvider>.",
     "license": "MIT",
     "author": {
@@ -52,7 +52,7 @@
     "peerDependencies": {
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "@zarel-ai/sdk": "^0.8.0",
+        "@zarel-ai/sdk": "^0.9.0",
         "@tanstack/react-query": "^5.0.0",
         "zod": "^4.4.3",
         "react-hook-form": "^7.55.0",
@@ -81,7 +81,7 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
         "@vitejs/plugin-react": "^6.1.1",
-        "@zarel-ai/sdk": "^0.8.0",
+        "@zarel-ai/sdk": "^0.9.0",
         "jsdom": "^31.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",

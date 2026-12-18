@@ -1,15 +1,16 @@
 # Changelog — `@zarel-ai/react`
 
-This file starts at 0.7.0 because that is where the package first broke a type it had
-published. Nothing before it is reconstructed: a changelog written backwards from a diff is
-a guess about intent, and this one is meant to be quotable.
+This file starts at the release that first broke a type the package had published. That release was numbered 0.7.0
+while the package took the SDK's number, and it is the package's first published version, **0.1.0** (2026-12-13), the
+number the package has had since it took a version of its own.
 
-**This package has not shipped to a registry.** Re-measured 2026-09-05: `@zarel-ai/react` is
-still `Not Found` — but `@zarel-ai/sdk` is **published at 0.6.0**, which the sentence here
-previously denied. So a consumer cannot yet be broken by anything in THIS package, while the
-SDK's own changelog now has to carry its surface changes for real.
+## 0.1.1 — unreleased
 
-## 0.7.0 — unreleased
+### Changed — the peer `@zarel-ai/sdk` is `^0.9.0`
+
+The package reads the SDK 0.9.0 (see its changelog). Nothing of its own surface changed.
+
+## 0.1.0 — 2026-12-13
 
 ### Removed — `<SkillForm>`, `<SkillList>`, the skills fetcher and schemas (breaking)
 

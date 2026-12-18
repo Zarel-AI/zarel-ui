@@ -24,6 +24,7 @@ export { AccountRefusal } from './account-api';
 export type { AccountApi, AccountConsent, AccountMe, AccountMethod, AccountSessionView, AccountUpstream } from './account-api';
 export type { RedeemCodeProps } from './components/redeem-code';
 export { AuthFrame } from './components/auth-frame';
+export { AuthDivider, AuthLink } from './components/auth-form';
 export { SignInFailureNotice } from './components/sign-in-failure-notice';
 export type { SignInFailureNoticeProps } from './components/sign-in-failure-notice';
 export type { AuthFrameProps } from './components/auth-frame';
@@ -40,7 +41,7 @@ export type { AuthFetcher, AuthLoginResult } from './auth-fetcher';
 export { SignInRefusal } from './sign-in-transport';
 export type {
     RecoverRedeemInput, RedeemInput, RegisterInput, RegistrationFieldDef, SignInInput, SignInTransport,
-    UpstreamOption, UpstreamPrefill, UpstreamRedeemInput, UpstreamRegisterInput,
+    UpstreamKind, UpstreamOption, UpstreamPrefill, UpstreamRedeemInput, UpstreamRegisterInput,
 } from './sign-in-transport';
 
 export { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES, resolveMessages, fill, MIN_PASSWORD_LENGTH } from './messages';

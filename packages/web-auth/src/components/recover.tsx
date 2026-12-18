@@ -6,9 +6,9 @@
 // password. The code is typed: no link ever carries one.
 
 import * as React from 'react';
-import { usePrimitives } from '@zarel-ai/react';
 import { SignInRefusal, type SignInTransport } from '../sign-in-transport';
 import { resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
 
 export interface RecoverProps {
     readonly transport: Pick<SignInTransport, 'recover' | 'recoverRedeem'>;
@@ -18,7 +18,6 @@ export interface RecoverProps {
 }
 
 export function Recover({ transport, identifier: known, messages }: RecoverProps): React.JSX.Element {
-    const { Input, Button, Label } = usePrimitives();
     const copy = resolveMessages(messages);
     const [identifier, setIdentifier] = React.useState(known ?? '');
     const [asked, setAsked] = React.useState(false);
@@ -71,33 +70,28 @@ export function Recover({ transport, identifier: known, messages }: RecoverProps
 
     if (!asked) {
         return (
-            <form onSubmit={(event) => { void ask(event); }} noValidate>
-                <p>{copy.recoverIntro}</p>
-                <Label htmlFor="zarel-recover-identifier">{copy.identifierLabel}</Label>
-                <Input id="zarel-recover-identifier" name="identifier" autoComplete="username" value={identifier}
+            <AuthForm onSubmit={(event) => { void ask(event); }}>
+                <p className="text-sm text-muted-foreground">{copy.recoverIntro}</p>
+                <AuthField id="zarel-recover-identifier" label={copy.identifierLabel} name="identifier" autoComplete="username" value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)} disabled={busy} />
-                {error !== null && <p role="alert">{error}</p>}
-                <Button type="submit" disabled={busy}>{busy ? copy.recoverSubmittingLabel : copy.recoverSubmitLabel}</Button>
-            </form>
+                {error !== null && <AuthError>{error}</AuthError>}
+                <AuthButton type="submit" disabled={busy}>{busy ? copy.recoverSubmittingLabel : copy.recoverSubmitLabel}</AuthButton>
+            </AuthForm>
         );
     }
 
     return (
-        <form onSubmit={(event) => { void redeem(event); }} noValidate>
-            <p role="status">{copy.recoverSent}</p>
-            <Label htmlFor="zarel-recover-code">{copy.redeemCodeLabel}</Label>
-            <Input id="zarel-recover-code" name="code" autoComplete="one-time-code" value={code}
+        <AuthForm onSubmit={(event) => { void redeem(event); }}>
+            <p role="status" className="text-sm text-muted-foreground">{copy.recoverSent}</p>
+            <AuthField id="zarel-recover-code" label={copy.redeemCodeLabel} name="code" autoComplete="one-time-code" value={code}
                 onChange={(e) => setCode(e.target.value)} disabled={busy} />
-            <Label htmlFor="zarel-recover-password">{copy.newPasswordLabel}</Label>
-            <Input id="zarel-recover-password" name="password" type="password" autoComplete="new-password" value={password}
-                onChange={(e) => setPassword(e.target.value)} disabled={busy} />
-            <p>{copy.passwordHint}</p>
-            <Label htmlFor="zarel-recover-password-confirmation">{copy.passwordConfirmationLabel}</Label>
-            <Input id="zarel-recover-password-confirmation" name="password_confirmation" type="password" autoComplete="new-password"
-                value={confirmation} onChange={(e) => setConfirmation(e.target.value)} disabled={busy} />
-            {error !== null && <p role="alert">{error}</p>}
-            <Button type="submit" disabled={busy}>{busy ? copy.redeemSubmittingLabel : copy.recoverRedeemSubmitLabel}</Button>
-            <Button type="button" variant="ghost" disabled={busy} onClick={() => { setAsked(false); setCode(''); }}>{copy.recoverAgain}</Button>
-        </form>
+            <AuthField id="zarel-recover-password" label={copy.newPasswordLabel} hint={copy.passwordHint} name="password" type="password"
+                autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} disabled={busy} />
+            <AuthField id="zarel-recover-password-confirmation" label={copy.passwordConfirmationLabel} name="password_confirmation" type="password"
+                autoComplete="new-password" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} disabled={busy} />
+            {error !== null && <AuthError>{error}</AuthError>}
+            <AuthButton type="submit" disabled={busy}>{busy ? copy.redeemSubmittingLabel : copy.recoverRedeemSubmitLabel}</AuthButton>
+            <AuthButton type="button" variant="ghost" disabled={busy} onClick={() => { setAsked(false); setCode(''); }}>{copy.recoverAgain}</AuthButton>
+        </AuthForm>
     );
 }

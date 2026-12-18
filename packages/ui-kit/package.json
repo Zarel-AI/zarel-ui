@@ -1,6 +1,6 @@
 {
     "name": "@zarel-ai/ui-kit",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "The generic UI kit for applications built on Zarel: components styled only through a CSS-variable contract, the primitives @zarel-ai/react renders over, colour math and a Tailwind preset. Carries no brand.",
     "license": "MIT",
     "author": {
@@ -75,7 +75,7 @@
     "peerDependencies": {
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "@zarel-ai/react": "^0.1.0",
+        "@zarel-ai/react": "^0.1.1",
         "tailwindcss": "^4.1.0"
     },
     "devDependencies": {
@@ -86,7 +86,7 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
         "@vitejs/plugin-react": "^6.1.1",
-        "@zarel-ai/react": "^0.1.0",
+        "@zarel-ai/react": "^0.1.1",
         "jsdom": "^31.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",

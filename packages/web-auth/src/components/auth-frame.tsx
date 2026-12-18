@@ -16,20 +16,23 @@ export interface AuthFrameProps {
     /** The tenant's logo, already screened by the host; absent, the name is the mark. */
     readonly logoUrl?: string | null;
     readonly heading: string;
+    /** Under the card: the moves between the page's views ("No account? Create one") and the way back. */
+    readonly footer?: React.ReactNode;
     readonly children: React.ReactNode;
 }
 
-export function AuthFrame({ name, logoUrl, heading, children }: AuthFrameProps): React.JSX.Element {
+export function AuthFrame({ name, logoUrl, heading, footer, children }: AuthFrameProps): React.JSX.Element {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
-            <div className="w-full max-w-sm space-y-6">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-muted/40 px-4 py-12 text-foreground">
+            <div className="flex w-full max-w-[400px] flex-col gap-6">
                 {logoUrl
-                    ? <img src={logoUrl} alt={name} className="mx-auto h-10 w-auto max-w-[16rem] object-contain" />
-                    : <h1 className="text-center text-2xl font-semibold">{name}</h1>}
-                <div className="space-y-4 rounded-lg border border-input bg-background p-6 shadow-xs">
-                    <h2 className="text-lg font-medium">{heading}</h2>
+                    ? <img src={logoUrl} alt={name} className="mx-auto h-9 w-auto max-w-[16rem] object-contain" />
+                    : <h1 className="text-center text-xl font-semibold tracking-tight">{name}</h1>}
+                <div className="flex flex-col gap-6 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
+                    <h2 className="text-2xl font-semibold tracking-tight">{heading}</h2>
                     {children}
                 </div>
+                {footer !== undefined && <div className="flex flex-col items-center gap-3 text-sm text-muted-foreground">{footer}</div>}
             </div>
         </div>
     );

@@ -1,6 +1,6 @@
 {
     "name": "@zarel-ai/web-auth",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Authentication UI for applications built on Zarel. Drop-in <Login>/<Register> over @zarel-ai/react primitives; supply the transport via setDefaultAuthFetcher, visual primitives via <PrimitivesProvider>, and the time <AuthProvider> schedules its refresh on via <SchedulerProvider>.",
     "license": "MIT",
     "author": {
@@ -45,8 +45,8 @@
     "peerDependencies": {
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "@zarel-ai/react": "^0.1.0",
-        "@zarel-ai/sdk": "^0.8.0"
+        "@zarel-ai/react": "^0.1.1",
+        "@zarel-ai/sdk": "^0.9.0"
     },
     "devDependencies": {
         "@testing-library/jest-dom": "^8.0.0",
@@ -55,8 +55,8 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
         "@vitejs/plugin-react": "^6.1.1",
-        "@zarel-ai/react": "^0.1.0",
-        "@zarel-ai/sdk": "^0.8.0",
+        "@zarel-ai/react": "^0.1.1",
+        "@zarel-ai/sdk": "^0.9.0",
         "jsdom": "^31.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",

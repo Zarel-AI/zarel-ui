@@ -6,9 +6,10 @@
 // upstream offered, it renders nothing.
 
 import * as React from 'react';
-import { usePrimitives } from '@zarel-ai/react';
 import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport';
 import { fill, resolveMessages, type AuthMessages } from '../messages';
+import { AuthButton, AuthError } from './auth-form';
+import { UpstreamMark } from './upstream-mark';
 
 export interface UpstreamChoicesProps {
     readonly transport: Pick<SignInTransport, 'upstream'>;
@@ -17,7 +18,6 @@ export interface UpstreamChoicesProps {
 }
 
 export function UpstreamChoices({ transport, upstreams, messages }: UpstreamChoicesProps): React.JSX.Element | null {
-    const { Button } = usePrimitives();
     const copy = resolveMessages(messages);
     const [starting, setStarting] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
@@ -39,13 +39,14 @@ export function UpstreamChoices({ transport, upstreams, messages }: UpstreamChoi
     };
 
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
             {upstreams.map((u) => (
-                <Button key={u.name} type="button" variant="outline" disabled={starting} onClick={() => { void choose(u.name); }}>
+                <AuthButton key={u.name} type="button" variant="outline" className="gap-2" disabled={starting} onClick={() => { void choose(u.name); }}>
+                    <UpstreamMark kind={u.kind} />
                     {fill(copy.upstreamContinue, { label: u.label })}
-                </Button>
+                </AuthButton>
             ))}
-            {error !== null && <p role="alert">{error}</p>}
+            {error !== null && <AuthError>{error}</AuthError>}
         </div>
     );
 }

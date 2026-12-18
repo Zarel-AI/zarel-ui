@@ -21,6 +21,7 @@
  * browser does — storage, the Web Lock, navigation and the tokens held in memory.
  */
 
+import { readStoredPreferences, type UserPreferences } from '@zarel-ai/react';
 import { IdentityClient, IdentityRefusal, IdentityUnreachable, type TokenSet } from '@zarel-ai/sdk';
 
 export interface OidcClientConfig {
@@ -76,6 +77,10 @@ export interface SignInOptions {
     readonly view?: string;
     /** Where to land after the callback; this page's path by default. */
     readonly returnTo?: string;
+    /** The language the sign-in pages open in; the application's own preference by default. */
+    readonly locale?: string;
+    /** The theme the sign-in pages open in; the application's own preference by default. */
+    readonly theme?: UserPreferences['theme'];
 }
 
 export interface OidcClient {
@@ -194,6 +199,10 @@ export function createOidcClient(config: OidcClientConfig): OidcClient {
         async signIn(options: SignInOptions = {}): Promise<void> {
             failure = null;
             const returnTo = options.returnTo ?? `${window.location.pathname}${window.location.search}`;
+            // The application's own preferences, read where its preference store starts from, so the two cannot disagree.
+            const preferences = readStoredPreferences();
+            const locale = options.locale ?? preferences.language;
+            const theme = options.theme ?? preferences.theme;
             const request = await identity.authorizationRequest({
                 redirectUri: config.redirectUri,
                 // Every resource the client will ask a token for: a renewal is refused for one the
@@ -202,6 +211,9 @@ export function createOidcClient(config: OidcClientConfig): OidcClient {
                 ...(options.prompt !== undefined ? { prompt: options.prompt } : {}),
                 ...(options.loginHint !== undefined ? { loginHint: options.loginHint } : {}),
                 ...(options.view !== undefined ? { view: options.view } : {}),
+                // The sign-in pages open in the language and theme of the application that sent the person there.
+                uiLocales: locale,
+                theme,
             });
             const pending: Pending = { verifier: request.verifier, nonce: request.nonce, returnTo };
             session.setItem(STATE_KEY(config.clientId, request.state), JSON.stringify(pending));

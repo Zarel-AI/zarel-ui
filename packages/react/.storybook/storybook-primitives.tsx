@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 // Spec-044 T006 — Minimal Primitives map for Storybook. Mirrors
-// `apps/packages/dashboard/src/lib/zarel-react-primitives.ts` but renders raw
+// `zarel-cloud/packages/dashboard/src/lib/zarel-react-primitives.ts` but renders raw
 // DOM elements so stories don't depend on `@zarel-ai/design-system`.
 // Keeping this self-contained means @zarel-ai/react Storybook can run in CI
 // without bootstrapping the dashboard's design system.

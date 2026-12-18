@@ -48,10 +48,15 @@ export interface UpstreamRedeemInput {
     readonly upstream: string;
 }
 
+/** What an upstream is (ADR-0148 D7): a preset of the contract's, a generic issuer, or the installation's Zarel. */
+export type UpstreamKind = 'google' | 'microsoft' | 'oidc' | 'zarel';
+
 /** An upstream identity provider a person may sign in through, named in the page's language. */
 export interface UpstreamOption {
     readonly name: string;
     readonly label: string;
+    /** What it is, which picks the mark its button carries; absent, it carries none. */
+    readonly kind?: UpstreamKind;
 }
 
 /** What an upstream reported that a registration may prefill — never kept by the provider. */

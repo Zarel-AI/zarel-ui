@@ -21,4 +21,11 @@ describe('<AuthFrame>', () => {
         expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
         expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Sign in');
     });
+
+    it('carries a footer under the card when given one, and none otherwise', () => {
+        const { rerender } = render(<AuthFrame name="Acme" heading="Sign in" footer={<a href="/back">Go back</a>}>x</AuthFrame>);
+        expect(screen.getByRole('link', { name: 'Go back' })).toBeInTheDocument();
+        rerender(<AuthFrame name="Acme" heading="Sign in">x</AuthFrame>);
+        expect(screen.queryByRole('link')).toBeNull();
+    });
 });

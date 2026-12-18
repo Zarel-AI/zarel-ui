@@ -47,10 +47,17 @@ export interface AuthMessages {
     readonly termsOfService: string;
     readonly privacyPolicy: string;
     readonly agreementAnd: string;
-    // Moving between the views of one sign-in, and leaving it.
+    // Moving between the views of one sign-in, and leaving it. A prompt is the question under the card,
+    // its link the move it offers: "Don't have an account? Create an account".
+    readonly noAccountPrompt: string;
     readonly toRegister: string;
+    readonly haveAccountPrompt: string;
     readonly toSignIn: string;
+    /** From recovering access or redeeming a code, back to the sign-in view. */
+    readonly backToSignIn: string;
     readonly leave: string;
+    /** The word between the upstreams' buttons and the password form. */
+    readonly orDivider: string;
     /** The sign-in itself is over (it took too long, or was finished elsewhere). */
     readonly signInExpired: string;
     /** Back from the sign-in pages, the sign-in did not complete: refused, or the answer unreadable. */
@@ -217,9 +224,13 @@ export const DEFAULT_AUTH_MESSAGES_EN: AuthMessages = {
     termsOfService: 'the Terms of Service',
     privacyPolicy: 'the Privacy Policy',
     agreementAnd: 'and',
+    noAccountPrompt: 'Don\'t have an account?',
     toRegister: 'Create an account',
-    toSignIn: 'I already have an account',
+    haveAccountPrompt: 'Already have an account?',
+    toSignIn: 'Sign in',
+    backToSignIn: 'Back to sign in',
     leave: 'Go back',
+    orDivider: 'or',
     signInExpired: 'This sign-in has expired. Start again from the application.',
     signInFailed: 'We couldn\'t complete your sign-in. Please try again.',
     signInUnavailable: 'Sign-in is unavailable right now. Try again in a few minutes.',
@@ -353,9 +364,13 @@ export const DEFAULT_AUTH_MESSAGES_ES: AuthMessages = {
     termsOfService: 'los Términos de servicio',
     privacyPolicy: 'la Política de privacidad',
     agreementAnd: 'y',
-    toRegister: 'Crear una cuenta',
-    toSignIn: 'Ya tengo cuenta',
+    noAccountPrompt: '¿No tenés cuenta?',
+    toRegister: 'Creá una',
+    haveAccountPrompt: '¿Ya tenés cuenta?',
+    toSignIn: 'Iniciá sesión',
+    backToSignIn: 'Volver a iniciar sesión',
     leave: 'Volver',
+    orDivider: 'o',
     signInExpired: 'Este ingreso venció. Empezá de nuevo desde la aplicación.',
     signInFailed: 'No pudimos completar tu ingreso. Intentá de nuevo.',
     signInUnavailable: 'El ingreso no está disponible en este momento. Probá de nuevo en unos minutos.',
