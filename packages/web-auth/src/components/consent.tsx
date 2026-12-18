@@ -11,6 +11,7 @@
 import * as React from 'react';
 import { usePrimitives } from '@zarel-ai/react';
 import { fill, resolveMessages, type AuthMessages } from '../messages';
+import { AuthError } from './auth-form';
 
 /** Who is asking, as the provider names it. */
 export type ConsentClient =
@@ -53,7 +54,7 @@ export function Consent({ client, person, application, answer, messages }: Conse
             </p>
             <p className="text-sm text-muted-foreground">{fill(copy.consentSignedInAs, { person })}</p>
             {client.kind === 'external' && <p className="text-sm text-muted-foreground">{copy.consentExternalRevocable}</p>}
-            {error !== null && <p role="alert">{error}</p>}
+            {error !== null && <AuthError>{error}</AuthError>}
             <div className="flex gap-2">
                 <Button type="button" onClick={() => send(true)} disabled={sending}>{copy.consentAllow}</Button>
                 <Button type="button" variant="outline" onClick={() => send(false)} disabled={sending}>{copy.consentDeny}</Button>

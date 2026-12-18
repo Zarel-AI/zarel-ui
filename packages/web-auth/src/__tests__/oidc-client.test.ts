@@ -95,6 +95,22 @@ describe('the OIDC public client', () => {
         expect(auth.searchParams.getAll('resource')).toEqual([RUNTIME, CONTRACT]);
     });
 
+    it('opens the sign-in pages in the language and theme the application keeps, unless the caller names others', async () => {
+        const k = client(provider());
+        localStorage.setItem('zarel-preferences', JSON.stringify({ theme: 'dark', language: 'es' }));
+        try {
+            await k.c.signIn({ returnTo: '/' });
+            const kept = new URL(k.navigate.mock.calls[0]![0] as string);
+            expect([kept.searchParams.get('ui_locales'), kept.searchParams.get('theme')]).toEqual(['es', 'dark']);
+
+            await k.c.signIn({ returnTo: '/', locale: 'en', theme: 'light' });
+            const named = new URL(k.navigate.mock.calls[1]![0] as string);
+            expect([named.searchParams.get('ui_locales'), named.searchParams.get('theme')]).toEqual(['en', 'light']);
+        } finally {
+            localStorage.removeItem('zarel-preferences');
+        }
+    });
+
     it('exchanges the code for the primary resource, holds the session in memory, and marks the browser', async () => {
         const p = provider({ admitted: true });
         const { c, outcome, session, local } = await signedIn(p);

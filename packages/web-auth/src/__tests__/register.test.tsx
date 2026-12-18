@@ -55,6 +55,13 @@ describe('<Register>', () => {
         expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
     });
 
+    it('ties the password\'s rule to its field, so a screen reader reads them together', () => {
+        renderForm(<Register transport={{ register: vi.fn(), registerWithUpstream: vi.fn() }} fields={[]} messages={DEFAULT_AUTH_MESSAGES_ES} />);
+        const password = screen.getByLabelText('Contraseña');
+        const hint = screen.getByText(DEFAULT_AUTH_MESSAGES_ES.passwordHint);
+        expect(password).toHaveAttribute('aria-describedby', hint.id);
+    });
+
     it('a closed registration, and an outage, are said as what they are', async () => {
         const { unmount } = renderForm(<Register transport={{ registerWithUpstream: vi.fn(), register: vi.fn().mockRejectedValue(new SignInRefusal('registration_disabled')) }} fields={FIELDS} />);
         await fill();

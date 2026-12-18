@@ -15,9 +15,9 @@
 // reported prefills the fields it fits, and the record is created with its link.
 
 import * as React from 'react';
-import { usePrimitives } from '@zarel-ai/react';
 import { SignInRefusal, type RegistrationFieldDef, type SignInTransport, type UpstreamPrefill } from '../sign-in-transport';
 import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
 
 /** The most bytes a password may have: the one hasher reads no further (ADR-0147 D4). */
 const MAX_PASSWORD_BYTES = 72;
@@ -59,19 +59,18 @@ function prefilled(fields: ReadonlyArray<RegistrationFieldDef>, prefill: Upstrea
 
 function Agreement({ agreement, copy }: { agreement: RegistrationAgreement; copy: AuthMessages }): React.JSX.Element | null {
     const links = [
-        agreement.termsUrl === null ? null : <a key="terms" href={agreement.termsUrl} target="_blank" rel="noopener noreferrer" className="underline">{copy.termsOfService}</a>,
-        agreement.privacyUrl === null ? null : <a key="privacy" href={agreement.privacyUrl} target="_blank" rel="noopener noreferrer" className="underline">{copy.privacyPolicy}</a>,
+        agreement.termsUrl === null ? null : <a key="terms" href={agreement.termsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">{copy.termsOfService}</a>,
+        agreement.privacyUrl === null ? null : <a key="privacy" href={agreement.privacyUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">{copy.privacyPolicy}</a>,
     ].filter((l) => l !== null);
     if (links.length === 0) return null;
     return (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-center text-xs text-muted-foreground">
             {copy.registerAgreementPrefix} {links[0]}{links.length === 2 ? <> {copy.agreementAnd} {links[1]}</> : null}.
         </p>
     );
 }
 
 export function Register({ transport, fields, agreement, upstream, messages }: RegisterProps): React.JSX.Element {
-    const { Input, Button, Label } = usePrimitives();
     const copy = resolveMessages(messages);
 
     const [values, setValues] = React.useState<Record<string, string>>(() => (upstream === undefined ? {} : prefilled(fields, upstream.prefill)));
@@ -129,27 +128,27 @@ export function Register({ transport, fields, agreement, upstream, messages }: R
     };
 
     return (
-        <form onSubmit={(event) => { void onSubmit(event); }} noValidate>
-            {upstream !== undefined && <p>{fill(copy.registerWithUpstream, { label: upstream.label })}</p>}
+        <AuthForm onSubmit={(event) => { void onSubmit(event); }}>
+            {upstream !== undefined && <p className="text-sm text-muted-foreground">{fill(copy.registerWithUpstream, { label: upstream.label })}</p>}
             {fields.map((f) => (
-                <React.Fragment key={f.name}>
-                    <Label htmlFor={`zarel-reg-${f.name}`}>{f.label}</Label>
-                    <Input
-                        id={`zarel-reg-${f.name}`}
-                        name={f.name}
-                        required={f.required}
-                        aria-invalid={badField === f.name}
-                        value={(Object.prototype.hasOwnProperty.call(values, f.name) ? values[f.name] : undefined) ?? ''}
-                        onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-                        disabled={submitting}
-                    />
-                </React.Fragment>
+                <AuthField
+                    key={f.name}
+                    id={`zarel-reg-${f.name}`}
+                    label={f.label}
+                    name={f.name}
+                    required={f.required}
+                    aria-invalid={badField === f.name}
+                    value={(Object.prototype.hasOwnProperty.call(values, f.name) ? values[f.name] : undefined) ?? ''}
+                    onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
+                    disabled={submitting}
+                />
             ))}
             {upstream === undefined && (
                 <>
-                    <Label htmlFor="zarel-reg-password">{copy.passwordLabel}</Label>
-                    <Input
+                    <AuthField
                         id="zarel-reg-password"
+                        label={copy.passwordLabel}
+                        hint={copy.passwordHint}
                         name="password"
                         type="password"
                         autoComplete="new-password"
@@ -157,10 +156,9 @@ export function Register({ transport, fields, agreement, upstream, messages }: R
                         onChange={(e) => setPassword(e.target.value)}
                         disabled={submitting}
                     />
-                    <p id="zarel-reg-password-hint">{copy.passwordHint}</p>
-                    <Label htmlFor="zarel-reg-password-confirmation">{copy.passwordConfirmationLabel}</Label>
-                    <Input
+                    <AuthField
                         id="zarel-reg-password-confirmation"
+                        label={copy.passwordConfirmationLabel}
                         name="password_confirmation"
                         type="password"
                         autoComplete="new-password"
@@ -170,11 +168,11 @@ export function Register({ transport, fields, agreement, upstream, messages }: R
                     />
                 </>
             )}
-            {error !== null && <p role="alert">{badField === null ? error : `${fields.find((f) => f.name === badField)?.label ?? badField}: ${error}`}</p>}
-            {agreement !== undefined && <Agreement agreement={agreement} copy={copy} />}
-            <Button type="submit" disabled={submitting}>
+            {error !== null && <AuthError>{badField === null ? error : `${fields.find((f) => f.name === badField)?.label ?? badField}: ${error}`}</AuthError>}
+            <AuthButton type="submit" disabled={submitting}>
                 {submitting ? copy.registerSubmittingLabel : copy.registerSubmitLabel}
-            </Button>
-        </form>
+            </AuthButton>
+            {agreement !== undefined && <Agreement agreement={agreement} copy={copy} />}
+        </AuthForm>
     );
 }

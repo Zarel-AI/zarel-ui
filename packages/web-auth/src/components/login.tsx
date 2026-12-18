@@ -6,10 +6,10 @@
 // person in and moves the browser on. The component owns only form state and the opaque error.
 
 import * as React from 'react';
-import { usePrimitives } from '@zarel-ai/react';
 import { SignInRefusal, type SignInTransport } from '../sign-in-transport';
 import { resolveMessages, type AuthMessages } from '../messages';
 import { lockedMessage } from './locked-message';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
 
 export interface LoginProps {
     readonly transport: Pick<SignInTransport, 'signIn'>;
@@ -17,10 +17,11 @@ export interface LoginProps {
     readonly identifier?: string;
     /** Per-locale copy overrides (English defaults otherwise). */
     readonly messages?: Partial<AuthMessages>;
+    /** Beside the password's label: the page's way to recover access, where it offers one. */
+    readonly passwordAside?: React.ReactNode;
 }
 
-export function Login({ transport, identifier: hinted, messages }: LoginProps): React.JSX.Element {
-    const { Input, Button, Label } = usePrimitives();
+export function Login({ transport, identifier: hinted, messages, passwordAside }: LoginProps): React.JSX.Element {
     const copy = resolveMessages(messages);
 
     const [identifier, setIdentifier] = React.useState(hinted ?? '');
@@ -52,19 +53,20 @@ export function Login({ transport, identifier: hinted, messages }: LoginProps): 
     };
 
     return (
-        <form onSubmit={(event) => { void onSubmit(event); }} noValidate>
-            <Label htmlFor="zarel-auth-identifier">{copy.identifierLabel}</Label>
-            <Input
+        <AuthForm onSubmit={(event) => { void onSubmit(event); }}>
+            <AuthField
                 id="zarel-auth-identifier"
+                label={copy.identifierLabel}
                 name="identifier"
                 autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 disabled={submitting}
             />
-            <Label htmlFor="zarel-auth-password">{copy.passwordLabel}</Label>
-            <Input
+            <AuthField
                 id="zarel-auth-password"
+                label={copy.passwordLabel}
+                aside={passwordAside}
                 name="password"
                 type="password"
                 autoComplete="current-password"
@@ -72,10 +74,10 @@ export function Login({ transport, identifier: hinted, messages }: LoginProps): 
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={submitting}
             />
-            {error !== null && <p role="alert">{error}</p>}
-            <Button type="submit" disabled={submitting}>
+            {error !== null && <AuthError>{error}</AuthError>}
+            <AuthButton type="submit" disabled={submitting}>
                 {submitting ? copy.submittingLabel : copy.submitLabel}
-            </Button>
-        </form>
+            </AuthButton>
+        </AuthForm>
     );
 }

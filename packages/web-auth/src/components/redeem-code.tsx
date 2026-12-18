@@ -10,9 +10,10 @@
 // and a code that replaces a password is redeemed only with a new one, which the page then says.
 
 import * as React from 'react';
-import { usePrimitives } from '@zarel-ai/react';
 import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport';
 import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
+import { AuthButton, AuthDivider, AuthError, AuthField, AuthForm } from './auth-form';
+import { UpstreamMark } from './upstream-mark';
 
 export interface RedeemCodeProps {
     readonly transport: Pick<SignInTransport, 'redeem' | 'redeemWithUpstream'>;
@@ -24,7 +25,6 @@ export interface RedeemCodeProps {
 }
 
 export function RedeemCode({ transport, name: named, upstreams = [], messages }: RedeemCodeProps): React.JSX.Element {
-    const { Input, Button, Label } = usePrimitives();
     const copy = resolveMessages(messages);
 
     const [name, setName] = React.useState(named ?? '');
@@ -89,10 +89,10 @@ export function RedeemCode({ transport, name: named, upstreams = [], messages }:
     };
 
     return (
-        <form onSubmit={(event) => { void onSubmit(event); }} noValidate>
-            <Label htmlFor="zarel-redeem-name">{copy.redeemIdentityLabel}</Label>
-            <Input
+        <AuthForm onSubmit={(event) => { void onSubmit(event); }}>
+            <AuthField
                 id="zarel-redeem-name"
+                label={copy.redeemIdentityLabel}
                 name="name"
                 autoComplete="username"
                 value={name}
@@ -100,18 +100,31 @@ export function RedeemCode({ transport, name: named, upstreams = [], messages }:
                 readOnly={named !== undefined}
                 disabled={submitting}
             />
-            <Label htmlFor="zarel-redeem-code">{copy.redeemCodeLabel}</Label>
-            <Input
+            <AuthField
                 id="zarel-redeem-code"
+                label={copy.redeemCodeLabel}
                 name="code"
                 autoComplete="one-time-code"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 disabled={submitting}
             />
-            <Label htmlFor="zarel-redeem-password">{copy.passwordLabel}</Label>
-            <Input
+            {upstreams.length > 0 && (
+                <div className="flex flex-col gap-3">
+                    <p className="text-sm text-muted-foreground">{copy.redeemWithUpstreamIntro}</p>
+                    {upstreams.map((u) => (
+                        <AuthButton key={u.name} type="button" variant="outline" className="gap-2" disabled={submitting} onClick={() => { void withUpstream(u.name); }}>
+                            <UpstreamMark kind={u.kind} />
+                            {fill(copy.upstreamContinue, { label: u.label })}
+                        </AuthButton>
+                    ))}
+                    <AuthDivider label={copy.orDivider} />
+                </div>
+            )}
+            <AuthField
                 id="zarel-redeem-password"
+                label={copy.passwordLabel}
+                hint={copy.passwordHint}
                 name="password"
                 type="password"
                 autoComplete="new-password"
@@ -119,10 +132,9 @@ export function RedeemCode({ transport, name: named, upstreams = [], messages }:
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={submitting}
             />
-            <p id="zarel-redeem-password-hint">{copy.passwordHint}</p>
-            <Label htmlFor="zarel-redeem-password-confirmation">{copy.passwordConfirmationLabel}</Label>
-            <Input
+            <AuthField
                 id="zarel-redeem-password-confirmation"
+                label={copy.passwordConfirmationLabel}
                 name="password_confirmation"
                 type="password"
                 autoComplete="new-password"
@@ -130,20 +142,10 @@ export function RedeemCode({ transport, name: named, upstreams = [], messages }:
                 onChange={(e) => setConfirmation(e.target.value)}
                 disabled={submitting}
             />
-            {error !== null && <p role="alert">{error}</p>}
-            <Button type="submit" disabled={submitting}>
+            {error !== null && <AuthError>{error}</AuthError>}
+            <AuthButton type="submit" disabled={submitting}>
                 {submitting ? copy.redeemSubmittingLabel : copy.redeemSubmitLabel}
-            </Button>
-            {upstreams.length > 0 && (
-                <div className="flex flex-col gap-2">
-                    <p>{copy.redeemWithUpstreamIntro}</p>
-                    {upstreams.map((u) => (
-                        <Button key={u.name} type="button" variant="outline" disabled={submitting} onClick={() => { void withUpstream(u.name); }}>
-                            {fill(copy.upstreamContinue, { label: u.label })}
-                        </Button>
-                    ))}
-                </div>
-            )}
-        </form>
+            </AuthButton>
+        </AuthForm>
     );
 }
