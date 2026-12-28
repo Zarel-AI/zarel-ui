@@ -4,8 +4,8 @@
  * Spec-045 T015 — role schema fixture-parse + boundary cases.
  */
 import { describe, expect, it } from 'vitest';
-import { parseWith, isOk, isErr } from '../../../fetchers/schemas';
-import { roleListSchema, roleDetailSchema, roleSchema } from '../../../fetchers/schemas/role-schema';
+import { parseWith, isOk, isErr } from '../../../fetchers/schemas/index.js';
+import { roleListSchema, roleDetailSchema, roleSchema } from '../../../fetchers/schemas/role-schema.js';
 import rolesList from '../../../fetchers/__fixtures__/roles-list.json';
 import rolesDetail from '../../../fetchers/__fixtures__/roles-detail.json';
 

@@ -6,9 +6,9 @@
 // connection and sends the browser to the server's consent page. Nothing was sent to the server, so
 // the person connects and asks again.
 
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { useConversation } from './use-conversation';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useConversation } from './use-conversation.js';
 
 export function ConnectionRegion(): React.JSX.Element | null {
     const { Button } = usePrimitives();

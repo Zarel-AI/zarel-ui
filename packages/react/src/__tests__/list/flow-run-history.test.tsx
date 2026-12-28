@@ -7,11 +7,11 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { FlowRunHistory } from '../../list/flow-run-history';
-import { setDefaultFlowsFetcher } from '../../fetchers/flows-fetcher';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { defaultMessages } from '../../i18n/default-messages';
-import type { FlowRun } from '../../forms/types';
+import { FlowRunHistory } from '../../list/flow-run-history.js';
+import { setDefaultFlowsFetcher } from '../../fetchers/flows-fetcher.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { defaultMessages } from '../../i18n/default-messages.js';
+import type { FlowRun } from '../../forms/types.js';
 
 function wrap(ui: React.ReactElement, locale: 'en' | 'es' = 'en'): React.ReactElement {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

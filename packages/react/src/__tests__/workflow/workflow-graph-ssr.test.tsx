@@ -8,8 +8,8 @@
 
 import { describe, test, expect } from 'vitest';
 import { render } from '@testing-library/react';
-import { WorkflowGraph } from '../../workflow/workflow-graph';
-import { RenderEnv, buildCatalogWithTransitions, makeTransitionTool } from './test-helpers';
+import { WorkflowGraph } from '../../workflow/workflow-graph.js';
+import { RenderEnv, buildCatalogWithTransitions, makeTransitionTool } from './test-helpers.js';
 
 describe('<WorkflowGraph> SSR safety', () => {
     test('component import does not throw at module-load time', async () => {

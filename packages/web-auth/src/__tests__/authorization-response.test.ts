@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, vi, type Mock } from 'vitest';
-import { takeAuthorizationResponse } from '../authorization-response';
+import { takeAuthorizationResponse } from '../authorization-response.js';
 
 const history = (): { replaceState: Mock<History['replaceState']> } => ({ replaceState: vi.fn<History['replaceState']>() });
 

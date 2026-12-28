@@ -7,8 +7,8 @@
 import { Children, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { EntityColumn } from './entity-column';
-import type { EntityColumnProps } from './entity-column';
+import { EntityColumn } from './entity-column.js';
+import type { EntityColumnProps } from './entity-column.js';
 
 export interface ResolvedColumn {
     name: string;
@@ -83,9 +83,10 @@ export function resolveColumns(input: ResolveColumnsInput): ResolvedColumn[] {
             render: ov?.render,
             align: ov?.align,
             className: ov?.className,
-            // A `personal` field is never sortable, whatever an override says, nor one the database
-            // cannot compute for every row (`not_queryable`): the server refuses a sort by either.
-            sortable: field.personal === true || field.not_queryable !== undefined ? false : (ov?.sortable ?? true),
+            // A `personal` field is sortable: the server orders by its sealed value (ADR-0153 Amendment 20).
+            // A field the database cannot compute for every row (`not_queryable`) never is, whatever an
+            // override says: the server refuses a sort by it.
+            sortable: field.not_queryable !== undefined ? false : (ov?.sortable ?? true),
         });
     }
 

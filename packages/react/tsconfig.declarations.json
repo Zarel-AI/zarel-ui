@@ -1,0 +1,17 @@
+// The program that writes this package's published declarations, beside what `vite build` writes. It reads the sources the way a
+// customer's `nodenext` reads the declarations it ships — a relative import names its extension — so what it emits is what that
+// customer's TypeScript can resolve (TS2834), and the build fails where it could not. The sources are typechecked by `tsconfig.json`.
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "noEmit": false,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "declarationDir": "dist",
+        "outDir": "dist"
+    },
+    "include": ["src"],
+    "exclude": ["dist", "node_modules", "src/__tests__", "src/vite-entry.ts"]
+}

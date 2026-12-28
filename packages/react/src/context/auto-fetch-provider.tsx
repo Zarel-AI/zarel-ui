@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
-import { EntityContext } from './entity-context';
-import { getDefaultEntityCatalogFetcher } from './use-entity-catalog';
-import { useUserToolCatalog } from './use-user-tool-catalog';
-import { buildContextValue } from './build-context-value';
+import { EntityContext } from './entity-context.js';
+import { getDefaultEntityCatalogFetcher } from './use-entity-catalog.js';
+import { useUserToolCatalog } from './use-user-tool-catalog.js';
+import { buildContextValue } from './build-context-value.js';
 
 // Auto-fetch path for <EntityProvider>. This module is intentionally NOT
 // imported statically by `entity-provider.tsx` — the parent loads it via

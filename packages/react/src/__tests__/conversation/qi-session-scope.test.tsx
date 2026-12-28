@@ -11,9 +11,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { ConversationProvider } from '../../conversation/conversation-provider';
-import { useConversation } from '../../conversation/use-conversation';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
+import { ConversationProvider } from '../../conversation/conversation-provider.js';
+import { useConversation } from '../../conversation/use-conversation.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

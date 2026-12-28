@@ -8,7 +8,7 @@
  * the same outputs (alphabetical ordering, stable transition ids).
  */
 import type { UserVisibleTransitionTool, Transition as SdkTransitionEdge } from '@zarel-ai/sdk';
-import type { EmphasisClass, WorkflowStateNode, WorkflowTransitionEdge } from './types';
+import type { EmphasisClass, WorkflowStateNode, WorkflowTransitionEdge } from './types.js';
 
 export interface DerivedGraph {
     readonly nodes: ReadonlyArray<WorkflowStateNode>;

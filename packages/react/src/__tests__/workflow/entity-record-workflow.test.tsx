@@ -5,17 +5,17 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityRecordWorkflow } from '../../workflow/entity-record-workflow';
+import { EntityRecordWorkflow } from '../../workflow/entity-record-workflow.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
     installMockRecordsFetcher,
     makeTransitionTool,
     uninstallMockFetchers,
-} from './test-helpers';
+} from './test-helpers.js';
 
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: ({ nodes }: { nodes: ReadonlyArray<{ id: string }> }): React.JSX.Element => (
         <div data-testid="graph-canvas-mock">
             {nodes.map((n) => <span key={n.id}>{n.id}</span>)}

@@ -6,10 +6,10 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { Recover } from '../components/recover';
-import { SignInRefusal } from '../sign-in-transport';
-import { DEFAULT_AUTH_MESSAGES_ES } from '../messages';
-import { renderForm } from './_primitives';
+import { Recover } from '../components/recover.js';
+import { SignInRefusal } from '../sign-in-transport.js';
+import { DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
+import { renderForm } from './_primitives.js';
 
 const PASSWORD = 'a brand new password';
 

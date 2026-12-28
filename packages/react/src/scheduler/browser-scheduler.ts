@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
-import type { Scheduler } from './scheduler';
+import type { Scheduler } from './scheduler.js';
 
 /** The longest delay a browser timer can count. Past it the delay overflows and the timer fires at once. */
 export const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;

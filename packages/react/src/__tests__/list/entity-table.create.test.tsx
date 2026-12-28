@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { EntityTable } from '../../index';
+import { EntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
@@ -11,7 +11,7 @@ import {
     makeListMock,
     buildCatalog,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTable> drop-in (US1 P1)', () => {
     let sdk: MockSdk;

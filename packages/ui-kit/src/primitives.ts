@@ -4,17 +4,17 @@
 // <PrimitivesProvider value={primitives}>. <Login>/<Register>/<Conversation> draw with these.
 
 import type { Primitives } from '@zarel-ai/react';
-import { Button } from './components/button';
-import { Input } from './components/input';
-import { Badge } from './components/badge';
-import { Checkbox } from './components/checkbox';
-import { DatePicker } from './components/date-picker';
-import { Label } from './components/label';
-import { Textarea } from './components/textarea';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './components/select';
+import { Button } from './components/button.js';
+import { Input } from './components/input.js';
+import { Badge } from './components/badge.js';
+import { Checkbox } from './components/checkbox.js';
+import { DatePicker } from './components/date-picker.js';
+import { Label } from './components/label.js';
+import { Textarea } from './components/textarea.js';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './components/select.js';
 import {
     Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
-} from './components/dialog';
+} from './components/dialog.js';
 
 export const primitives: Primitives = {
     Button, Input, Badge, Checkbox, DatePicker, Label, Textarea,

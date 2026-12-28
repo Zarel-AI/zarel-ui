@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
-import type { Scheduler } from './scheduler';
+import type { Scheduler } from './scheduler.js';
 
 /** A {@link Scheduler} whose time moves only when it is told to. */
 export interface ManualScheduler extends Scheduler {

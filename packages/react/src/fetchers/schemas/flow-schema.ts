@@ -10,8 +10,8 @@
  * is read here, never assumed.
  */
 import { z } from 'zod';
-import type { FlowStepEdit, FlowTriggerInputEdit } from '../../forms/types';
-import { localizedContentSchema } from './localized-content-schema';
+import type { FlowStepEdit, FlowTriggerInputEdit } from '../../forms/types.js';
+import { localizedContentSchema } from './localized-content-schema.js';
 
 /**
  * A trigger input is a field declaration in the field vocabulary: its `type` is one of the

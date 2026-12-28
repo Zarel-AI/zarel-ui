@@ -15,9 +15,9 @@
 // reported prefills the fields it fits, and the record is created with its link.
 
 import * as React from 'react';
-import { SignInRefusal, type RegistrationFieldDef, type SignInTransport, type UpstreamPrefill } from '../sign-in-transport';
-import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
-import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
+import { SignInRefusal, type RegistrationFieldDef, type SignInTransport, type UpstreamPrefill } from '../sign-in-transport.js';
+import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages.js';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form.js';
 
 /** The most bytes a password may have: the one hasher reads no further (ADR-0147 D4). */
 const MAX_PASSWORD_BYTES = 72;

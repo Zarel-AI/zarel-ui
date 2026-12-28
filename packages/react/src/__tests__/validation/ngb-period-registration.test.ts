@@ -8,8 +8,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { operatorsForFieldType, defaultOperatorForFieldType, isDegradedType } from '../../filters/operator-menu';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
+import { operatorsForFieldType, defaultOperatorForFieldType, isDegradedType } from '../../filters/operator-menu.js';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
 
 describe('QI-009 period registration (UI dispatch sites)', () => {
     it('operator-menu gives period equality-only operators (no ordered ops, not degraded)', () => {

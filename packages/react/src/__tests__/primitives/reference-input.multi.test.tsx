@@ -9,12 +9,12 @@ import { act, render, screen, type RenderResult, within } from '@testing-library
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { FieldToolDefinition, RecordData, RecordListResponse } from '@zarel-ai/sdk';
-import type { RecordsFetcher } from '../../records/records-fetcher';
-import { ReferenceInput } from '../../primitives/types/reference-input';
-import { SEARCH_DEBOUNCE_MS } from '../../records/use-record-search';
-import { createManualScheduler, type ManualScheduler } from '../../scheduler';
-import { installMockSdk, uninstallMockSdk } from '../list/test-helpers';
-import { testWrapper } from '../test-wrapper';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
+import { ReferenceInput } from '../../primitives/types/reference-input.js';
+import { SEARCH_DEBOUNCE_MS } from '../../records/use-record-search.js';
+import { createManualScheduler, type ManualScheduler } from '../../scheduler/index.js';
+import { installMockSdk, uninstallMockSdk } from '../list/test-helpers.js';
+import { testWrapper } from '../test-wrapper.js';
 
 // The search's debounce runs on this scheduler, and each case moves it past the window by hand.
 let scheduler: ManualScheduler;

@@ -15,10 +15,10 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RoleForm } from '../../forms/role-form';
-import { setDefaultRolesFetcher } from '../../fetchers/roles-fetcher';
-import type { RoleEdit, LocalizedContent } from '../../forms/types';
-import { I18nProvider } from '../../i18n/i18n-provider';
+import { RoleForm } from '../../forms/role-form.js';
+import { setDefaultRolesFetcher } from '../../fetchers/roles-fetcher.js';
+import type { RoleEdit, LocalizedContent } from '../../forms/types.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
 
 function buildI18nValue(): { locale: string; t: (k: string) => string } {
     return { locale: 'en', t: (k) => k };
@@ -59,7 +59,7 @@ describe('<RoleForm> (FR-001 / FR-014 / FR-027)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: SAMPLE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const submitFn = vi.fn(async (input: RoleEdit) => input);
         render(wrap(<RoleForm role="customer_support" submitFn={submitFn} />));
@@ -85,7 +85,7 @@ describe('<RoleForm> (FR-001 / FR-014 / FR-027)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: SAMPLE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const onCancel = vi.fn();
         render(wrap(<RoleForm role="customer_support" onCancel={onCancel} />));
@@ -107,7 +107,7 @@ describe('<RoleForm> (FR-001 / FR-014 / FR-027)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: SAMPLE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const submitFn = vi.fn(async () => {
             throw Object.assign(new Error('forbidden'), { status: 403, code: 'forbidden' });
@@ -129,7 +129,7 @@ describe('<RoleForm> (FR-001 / FR-014 / FR-027)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: SAMPLE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const refusal = Object.assign(new Error('Role \'customer_support\' already exists'), { name: 'ZarelAPIError', code: 'CONFLICT' });
         render(wrap(<RoleForm role="customer_support" submitFn={vi.fn().mockRejectedValue(refusal)} />));

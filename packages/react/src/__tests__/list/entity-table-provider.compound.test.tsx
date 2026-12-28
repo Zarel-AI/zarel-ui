@@ -3,7 +3,7 @@
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityTableProvider, useEntityTable } from '../../index';
+import { EntityTableProvider, useEntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
@@ -11,7 +11,7 @@ import {
     makeRecords,
     makeListMock,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTableProvider> + useEntityTable() compound API (US7)', () => {
     let sdk: MockSdk;

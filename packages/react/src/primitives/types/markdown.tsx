@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
-import { MarkdownText } from './markdown-text';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
+import { MarkdownText } from './markdown-text.js';
 
 // First-class `markdown` field renderers. Markdown is a semantic string type
 // (spec-058): authored as multi-line Markdown text, displayed as a safe formatted

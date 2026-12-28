@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, it, expect } from 'vitest';
-import { hexToHslTriplet, tint } from '../tokens/hsl';
+import { hexToHslTriplet, tint } from '../tokens/hsl.js';
 
 /** Unit vectors for the hex→HSL conversion + tint transform used by the token
  * generator (B7.1). Triplets are shadcn's `H S% L%` format. */

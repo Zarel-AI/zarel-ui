@@ -12,8 +12,8 @@
 import * as React from 'react';
 import { Handle, Position } from '@xyflow/react';
 import type { Node, NodeProps } from '@xyflow/react';
-import { useI18n } from '../../i18n/use-i18n';
-import type { EmphasisClass } from '../types';
+import { useI18n } from '../../i18n/use-i18n.js';
+import type { EmphasisClass } from '../types.js';
 
 // `[key: string]: unknown` index signature satisfies @xyflow/react v12's
 // `Record<string, unknown>` constraint on node data types.

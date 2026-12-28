@@ -6,18 +6,18 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import type { PendingConfirmationView } from '../../conversation/types';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { defaultMessages } from '../../i18n/default-messages';
-import { formatMessage } from '../../i18n/format-message';
-import type { I18nContextValue } from '../../i18n/i18n-context';
+import { Conversation } from '../../conversation/conversation.js';
+import type { PendingConfirmationView } from '../../conversation/types.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { defaultMessages } from '../../i18n/default-messages.js';
+import { formatMessage } from '../../i18n/format-message.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
 import {
     installMockConversationFetcher,
     uninstallMockConversationFetcher,
     type MockConversationFetcherConfig,
     type MockConversationFetcherHandle,
-} from './mock-conversation-fetcher';
+} from './mock-conversation-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

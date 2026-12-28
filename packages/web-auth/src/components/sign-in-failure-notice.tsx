@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
-import type { SignInFailure } from '../oidc-client';
-import type { AuthMessages } from '../messages';
+import type { SignInFailure } from '../oidc-client.js';
+import type { AuthMessages } from '../messages.js';
 
 export interface SignInFailureNoticeProps {
     /** Why the last sign-in this tab came back from did not complete (`OidcClient.signInFailure()`). */

@@ -14,10 +14,10 @@
  * empty box claiming the published label is blank.
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { localizedField } from '../i18n/locale-resolution';
-import { LocaleFieldset } from './locale-fieldset';
-import type { LocalizedContent } from './types';
+import { useI18n } from '../i18n/use-i18n.js';
+import { localizedField } from '../i18n/locale-resolution.js';
+import { LocaleFieldset } from './locale-fieldset.js';
+import type { LocalizedContent } from './types.js';
 
 export interface PublishedLabelsProps {
     readonly i18n: LocalizedContent | undefined;

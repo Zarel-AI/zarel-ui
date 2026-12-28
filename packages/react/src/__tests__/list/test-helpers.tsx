@@ -5,7 +5,7 @@
 
 import { vi, type Mock } from 'vitest';
 import type { RecordData, RecordListResponse } from '@zarel-ai/sdk';
-import type { RecordsFetcher } from '../../records/records-fetcher';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
 
 export {
     RenderEnv,
@@ -15,7 +15,7 @@ export {
     makeQueryClient,
     TASKS_FIELDS,
     type MockSdk,
-} from '../forms/test-helpers';
+} from '../forms/test-helpers.js';
 
 export function makeRecords(count: number): RecordData[] {
     const out: RecordData[] = [];

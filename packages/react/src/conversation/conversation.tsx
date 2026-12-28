@@ -4,8 +4,8 @@
 // EntityProvider: conversation is not entity-scoped. Hosts wanting a custom layout use
 // <ConversationProvider> + useConversation() directly.
 
-import { ConversationProvider, type ConversationProviderProps } from './conversation-provider';
-import { DefaultConversationLayout } from './default-conversation-layout';
+import { ConversationProvider, type ConversationProviderProps } from './conversation-provider.js';
+import { DefaultConversationLayout } from './default-conversation-layout.js';
 
 export interface ConversationProps extends Omit<ConversationProviderProps, 'children'> {
     className?: string;

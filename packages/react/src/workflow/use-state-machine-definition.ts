@@ -7,7 +7,7 @@
  * Pure — no HTTP, no react-query. The catalog is already in context (M1+M4).
  */
 import type { UserVisibleTransitionTool } from '@zarel-ai/sdk';
-import { useEntityContext } from '../context/entity-context';
+import { useEntityContext } from '../context/entity-context.js';
 
 export interface StateMachineDefinitionResult {
     /** The matched catalog projection. `null` when the field has no machine declared. */

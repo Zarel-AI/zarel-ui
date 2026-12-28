@@ -5,10 +5,10 @@
 // useI18n().t(key, vars) and gets correct behavior under every state.
 
 import { useContext, useMemo } from 'react';
-import { I18nContext } from './i18n-context';
-import type { I18nContextValue, LibraryMessageKey } from './i18n-context';
-import { defaultMessages } from './default-messages';
-import { formatMessage } from './format-message';
+import { I18nContext } from './i18n-context.js';
+import type { I18nContextValue, LibraryMessageKey } from './i18n-context.js';
+import { defaultMessages } from './default-messages.js';
+import { formatMessage } from './format-message.js';
 
 /**
  * Narrowed view returned by {@link useI18n}: `t` accepts only canonical

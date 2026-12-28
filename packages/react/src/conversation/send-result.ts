@@ -6,7 +6,7 @@
 // server to connect to reaches the Connect control, the same way whichever host registered the
 // fetcher.
 
-import type { ConversationSendResult } from './types';
+import type { ConversationSendResult } from './types.js';
 
 /**
  * A conversation reply as the runtime puts it on the wire — only the members the component reads.

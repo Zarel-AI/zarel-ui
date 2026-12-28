@@ -5,9 +5,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityProvider } from '../../context/entity-provider';
-import { useEntityContext } from '../../context/entity-context';
-import { setDefaultEntityCatalogFetcher } from '../../context/use-entity-catalog';
+import { EntityProvider } from '../../context/entity-provider.js';
+import { useEntityContext } from '../../context/entity-context.js';
+import { setDefaultEntityCatalogFetcher } from '../../context/use-entity-catalog.js';
 
 const tasksCatalog: UserToolCatalog = {
     tenant_name: 'demo',

@@ -2,9 +2,9 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
 import { ZarelAPIError } from '@zarel-ai/sdk';
-import { defaultServerErrorMapper } from '../../server-errors/default-mapper';
-import { serverViolation } from '../../server-errors/violation';
-import { translateIssue } from '../../i18n/translate-issue';
+import { defaultServerErrorMapper } from '../../server-errors/default-mapper.js';
+import { serverViolation } from '../../server-errors/violation.js';
+import { translateIssue } from '../../i18n/translate-issue.js';
 import en from '../../i18n/messages.en.json';
 import es from '../../i18n/messages.es.json';
 

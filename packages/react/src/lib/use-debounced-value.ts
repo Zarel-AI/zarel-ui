@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { useEffect, useState } from 'react';
-import { useScheduler } from '../scheduler';
+import { useScheduler } from '../scheduler/index.js';
 
 /**
  * Returns `value` after it has been stable for `delayMs`. Used by the reference

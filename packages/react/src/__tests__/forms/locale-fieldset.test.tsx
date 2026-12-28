@@ -7,7 +7,7 @@
 import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { LocaleFieldset } from '../../forms/locale-fieldset';
+import { LocaleFieldset } from '../../forms/locale-fieldset.js';
 
 // PrimitivesProvider is auto-applied by setup.ts via the render override.
 function wrap(ui: React.ReactElement): React.ReactElement {

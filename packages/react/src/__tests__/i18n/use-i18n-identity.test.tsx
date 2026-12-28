@@ -6,9 +6,9 @@
 import type { ReactNode } from 'react';
 import { describe, test, expect } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import type { I18nContextValue } from '../../i18n/i18n-context';
-import { useI18n } from '../../i18n/use-i18n';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
+import { useI18n } from '../../i18n/use-i18n.js';
 
 const hostT: I18nContextValue['t'] = (key) => key;
 

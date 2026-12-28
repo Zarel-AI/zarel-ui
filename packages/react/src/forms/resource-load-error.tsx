@@ -10,9 +10,9 @@
  * An admin-page ErrorBoundary wrap is out of scope for this component.
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import type { ParseError, ResourceFamily } from '../fetchers/schemas';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import type { ParseError, ResourceFamily } from '../fetchers/schemas/index.js';
 
 export interface ResourceLoadErrorProps {
     readonly family: ResourceFamily;

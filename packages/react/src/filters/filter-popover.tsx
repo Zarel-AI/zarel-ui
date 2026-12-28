@@ -9,16 +9,17 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FieldToolDefinition, FilterOp } from '@zarel-ai/sdk';
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { stringFromInput } from '../validation/coercers';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { stringFromInput } from '../validation/coercers.js';
 import {
     defaultOperatorForFieldType,
     isDegradedType,
     operatorLabel,
     operatorTakesValue,
     operatorsForFieldType,
-} from './operator-menu';
+    operatorsForSealedFieldType,
+} from './operator-menu.js';
 
 export interface PendingFilter {
     field: string;
@@ -64,8 +65,8 @@ export function FilterPopover(props: FilterPopoverProps): React.JSX.Element | nu
         [props.fields, field],
     );
     const operators = useMemo(
-        () => operatorsForFieldType(fieldDef?.type ?? 'string'),
-        [fieldDef?.type],
+        () => (fieldDef?.personal === true ? operatorsForSealedFieldType(fieldDef.type) : operatorsForFieldType(fieldDef?.type ?? 'string')),
+        [fieldDef],
     );
 
     // Destructured OUT of `props` before the effect, which is what the effect's dependency list has

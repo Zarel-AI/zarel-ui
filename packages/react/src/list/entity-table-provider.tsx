@@ -7,14 +7,14 @@
 
 import { useCallback, useContext, useMemo, useState } from 'react';
 import type { FilterValue, RecordData, SortSpec } from '@zarel-ai/sdk';
-import { EntityContext } from '../context/entity-context';
-import { EntityProvider } from '../context/entity-provider';
-import { useUrlSync, type UrlSyncMode } from '../url-sync/use-url-sync';
-import { sameOrder } from '../sort/derive-next-sort';
-import { useEntityRecords } from './use-entity-records';
-import { deriveListParams } from './derive-list-params';
-import { EntityTableContext } from './entity-table-context';
-import type { UseEntityTableReturn } from './entity-table-context';
+import { EntityContext } from '../context/entity-context.js';
+import { EntityProvider } from '../context/entity-provider.js';
+import { useUrlSync, type UrlSyncMode } from '../url-sync/use-url-sync.js';
+import { sameOrder } from '../sort/derive-next-sort.js';
+import { useEntityRecords } from './use-entity-records.js';
+import { deriveListParams } from './derive-list-params.js';
+import { EntityTableContext } from './entity-table-context.js';
+import type { UseEntityTableReturn } from './entity-table-context.js';
 
 export interface EntityTableProviderProps {
     entity: string;

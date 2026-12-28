@@ -3,14 +3,14 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityForm } from '../../index';
+import { EntityForm } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     buildCatalog,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityForm mode="create">', () => {
     let sdk: MockSdk;

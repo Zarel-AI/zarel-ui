@@ -28,11 +28,19 @@ const DEGRADED_OPS: FilterOp[] = ['eq', 'neq'];
 // the type's intended surface, no fallback badge).
 const EQUALITY_OPS: FilterOp[] = ['eq', 'neq'];
 
+/**
+ * The types whose value is free text, which the server answers by a part of it (`contains`, `startsWith`,
+ * `endsWith`), plain or sealed. ONE list: the default operator and the sealed menu read it, and the plain menu's `string` and
+ * `markdown` cases are the same two types. A type the filter UI does not know (an `email`, a `phone`) is a degraded one and answers equality there.
+ */
+const TEXT_TYPES: ReadonlySet<string> = new Set(['string', 'markdown']);
+
 const DEGRADED_TYPES = new Set(['currency', 'reference', 'reference[]', 'address', 'geolocation']);
 
 export function operatorsForFieldType(type: FieldTypeKey): FilterOp[] {
     switch (type) {
-    case 'string': return STRING_OPS.slice();
+    case 'string':
+    case 'markdown': return STRING_OPS.slice();
     case 'number': return NUMBER_OPS.slice();
     case 'duration': return NUMBER_OPS.slice(); // ADR-0122: number-backed span
     case 'boolean': return BOOLEAN_OPS.slice();
@@ -46,9 +54,23 @@ export function operatorsForFieldType(type: FieldTypeKey): FilterOp[] {
     }
 }
 
+/**
+ * What a SEALED value — a `personal` field — answers (ADR-0153 Amendment 20): the server opens it in memory,
+ * so it matches by equality, a set and emptiness, and, for a text, by a part of it. Every other operator of the
+ * type's menu is refused by name (`sealed_operator_refused`), so it is not offered. Mirrors
+ * `SEALED_FILTER_OPS` and `SEALED_TEXT_FILTER_OPS` of the contract model.
+ */
+const SEALED_OPS: ReadonlySet<FilterOp> = new Set<FilterOp>(['eq', 'in', 'is_empty', 'is_not_empty']);
+const SEALED_TEXT_OPS: ReadonlySet<FilterOp> = new Set<FilterOp>(['contains', 'startsWith', 'endsWith']);
+
+export function operatorsForSealedFieldType(type: FieldTypeKey): FilterOp[] {
+    return operatorsForFieldType(type).filter((op) => SEALED_OPS.has(op) || (TEXT_TYPES.has(type) && SEALED_TEXT_OPS.has(op)));
+}
+
 export function defaultOperatorForFieldType(type: FieldTypeKey): FilterOp {
     switch (type) {
-    case 'string': return 'contains';
+    case 'string':
+    case 'markdown': return 'contains';
     case 'number': return 'eq';
     case 'boolean': return 'eq';
     case 'enum': return 'eq';

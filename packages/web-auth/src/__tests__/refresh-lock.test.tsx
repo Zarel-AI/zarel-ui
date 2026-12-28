@@ -11,9 +11,9 @@
 import * as React from 'react';
 import { screen, waitFor, type RenderResult } from '@testing-library/react';
 import { vi, type Mock } from 'vitest';
-import { AuthProvider, REFRESH_LOCK_NAME, useAuth } from '../auth-provider';
-import type { AuthFetcher, AuthLoginResult } from '../auth-fetcher';
-import { scheduledRender } from './scheduled-render';
+import { AuthProvider, REFRESH_LOCK_NAME, useAuth } from '../auth-provider.js';
+import type { AuthFetcher, AuthLoginResult } from '../auth-fetcher.js';
+import { scheduledRender } from './scheduled-render.js';
 
 // The provider reads its time from a manual scheduler: a retry runs when `advance` says so.
 let render: (ui: React.ReactElement) => RenderResult;

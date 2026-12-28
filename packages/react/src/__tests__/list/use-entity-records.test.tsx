@@ -3,8 +3,8 @@
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useEntityRecords, recordsListInvalidationKey, useCreateRecord } from '../../index';
-import { installMockSdk, uninstallMockSdk, makeRecords, makeListMock } from './test-helpers';
+import { useEntityRecords, recordsListInvalidationKey, useCreateRecord } from '../../index.js';
+import { installMockSdk, uninstallMockSdk, makeRecords, makeListMock } from './test-helpers.js';
 
 function wrapper(client: QueryClient): ({ children }: { children: React.ReactNode }) => React.JSX.Element {
     function Wrapper({ children }: { children: React.ReactNode }): React.JSX.Element {

@@ -152,6 +152,16 @@ The `submitFn` receives a single context argument `{ entity, mode, recordId?, pa
 
 Future versions may expose `cn` as injectable; for now it stays internal to keep the adoption path simple.
 
+### The stylesheet — import it once
+
+The graphs (`WorkflowGraph`, `StateMachineViewer`, `FlowGraph`) are drawn with xyflow, whose rules ship in the package's stylesheet. The JavaScript never loads it (so a server render pays nothing); the host imports it once:
+
+```ts
+import '@zarel-ai/react/styles.css';
+```
+
+Import it before or after Tailwind, either order renders the same: the sheet names Tailwind's layer order (`theme, base, components, utilities`) itself and files xyflow's rules in `components`, so Tailwind's reset never outranks the nodes and the host's utilities still outrank them. A bundler that tree-shakes side-effect imports must keep it (`sideEffects` of your own config).
+
 ## Missing-provider behavior
 
 If you render an `@zarel-ai/react` component (or call `usePrimitives()` directly) without an ancestor `<PrimitivesProvider>` — or a component that waits (or call `useScheduler()`) without an ancestor `<SchedulerProvider>` — the package throws a synchronous error whose message is a catalog key — `common.primitivesProviderMissing` or `common.schedulerProviderMissing` — and the package's default messages (`defaultMessages`) hold the corrective action for each. Behavior is identical in development and production builds — there is no silent fallback or warning-only path.

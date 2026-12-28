@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
-import { isTheme, THEME_STORAGE_KEY, type Theme } from '../theme-boot';
-import { ThemeMenu, type ThemeMenuLabels } from './preference-menus';
+import { isTheme, THEME_STORAGE_KEY, type Theme } from '../theme-boot.js';
+import { ThemeMenu, type ThemeMenuLabels } from './preference-menus.js';
 
 interface ThemeContextValue {
     theme: Theme;

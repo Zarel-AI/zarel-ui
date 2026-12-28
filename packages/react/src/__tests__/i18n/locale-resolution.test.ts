@@ -9,8 +9,8 @@ import {
     localizedField,
     setLocalizedField,
     localesToRender,
-} from '../../i18n/locale-resolution';
-import type { LocalizedContent } from '../../forms/types';
+} from '../../i18n/locale-resolution.js';
+import type { LocalizedContent } from '../../forms/types.js';
 
 const ROW: LocalizedContent = {
     en: { label: 'English label', description: 'English description' },

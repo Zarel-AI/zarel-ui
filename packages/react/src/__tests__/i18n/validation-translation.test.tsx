@@ -5,11 +5,11 @@
 
 import { describe, expect, test } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
-import { parseIssue, translateIssue } from '../../i18n/translate-issue';
-import { defaultMessages } from '../../i18n/default-messages';
-import type { I18nContextValue } from '../../i18n/i18n-context';
-import { reports } from '../validation/constraint-checker-doubles';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
+import { parseIssue, translateIssue } from '../../i18n/translate-issue.js';
+import { defaultMessages } from '../../i18n/default-messages.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
+import { reports } from '../validation/constraint-checker-doubles.js';
 
 function makeT(locale: 'en' | 'es'): I18nContextValue['t'] {
     return (key, vars) => {

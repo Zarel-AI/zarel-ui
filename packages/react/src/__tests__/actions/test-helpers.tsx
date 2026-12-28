@@ -12,8 +12,8 @@ import type {
 import {
     EntityProvider,
     setDefaultEntityCatalogFetcher,
-} from '../../index';
-import { setDefaultActionsFetcher, type ActionsFetcher } from '../../actions/actions-fetcher';
+} from '../../index.js';
+import { setDefaultActionsFetcher, type ActionsFetcher } from '../../actions/actions-fetcher.js';
 
 export function makeAction(overrides: Partial<UserVisibleActionTool> & { name: string; entity: string }): UserVisibleActionTool {
     return {

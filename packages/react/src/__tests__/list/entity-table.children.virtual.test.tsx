@@ -3,14 +3,14 @@
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityTable, EntityColumn } from '../../index';
+import { EntityTable, EntityColumn } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     makeRecords,
     makeListMock,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTable> + virtual <EntityColumn> (US2 scenario 2)', () => {
     afterEach(() => {

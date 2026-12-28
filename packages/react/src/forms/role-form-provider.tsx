@@ -17,15 +17,15 @@ import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useForm, type UseFormReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher';
-import type { ServerError } from '../server-errors/types';
-import { useSubmitRefusal } from './use-submit-refusal';
-import type { RoleEdit } from './types';
+import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher.js';
+import type { ServerError } from '../server-errors/types.js';
+import { useSubmitRefusal } from './use-submit-refusal.js';
+import type { RoleEdit } from './types.js';
 import {
     useAuthRevokedDraftRecovery,
     isAuthRevokedError,
     type AuthRevokedDraftRecoveryReturn,
-} from './use-auth-revoked-draft-recovery';
+} from './use-auth-revoked-draft-recovery.js';
 
 /**
  * Caller-supplied submission override. When omitted, the provider uses the

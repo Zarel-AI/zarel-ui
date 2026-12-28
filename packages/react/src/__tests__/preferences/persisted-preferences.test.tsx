@@ -17,8 +17,8 @@ import {
     detectInitialLanguage,
     readStoredPreferences,
     usePreferenceSetters,
-} from '../../preferences/persisted-preferences';
-import { usePreferences } from '../../preferences/use-preferences';
+} from '../../preferences/persisted-preferences.js';
+import { usePreferences } from '../../preferences/use-preferences.js';
 
 function Probe(): JSX.Element {
     const { theme, language, sidebar_collapsed } = usePreferences();

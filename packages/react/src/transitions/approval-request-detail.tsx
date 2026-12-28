@@ -19,16 +19,16 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import type { ApprovalRequestItem, ApprovalRequestStatus } from '@zarel-ai/sdk';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { InlineAlert } from '../lib/inline-alert';
-import { EntityContext } from '../context/entity-context';
-import { useI18n, type LibraryI18n } from '../i18n/use-i18n';
-import { formatDateTime } from '../lib/format-value';
-import { useApprovalRequest } from './hooks/use-approval-request';
-import { TransitionDecision, canResolveRequest } from './transition-decision';
-import { approvalRequestChange, approvalRequestRoles, approvalRequestTarget } from './approval-request-subject';
-import { useRequestWording } from './approval-request-wording';
-import { ApprovalRequestValues } from './approval-request-values';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { EntityContext } from '../context/entity-context.js';
+import { useI18n, type LibraryI18n } from '../i18n/use-i18n.js';
+import { formatDateTime } from '../lib/format-value.js';
+import { useContractWording } from '../context/use-contract-wording.js';
+import { useApprovalRequest } from './hooks/use-approval-request.js';
+import { TransitionDecision, canResolveRequest } from './transition-decision.js';
+import { approvalRequestChange, approvalRequestRoles, approvalRequestTarget } from './approval-request-subject.js';
+import { ApprovalRequestValues } from './approval-request-values.js';
 
 export interface ApprovalRequestDetailProps {
     approvalRequestId: string;
@@ -56,7 +56,7 @@ function isNotFound(error: unknown): boolean {
 
 export function ApprovalRequestDetail(props: ApprovalRequestDetailProps): React.JSX.Element {
     const { t, locale, timeZone } = useI18n();
-    const wording = useRequestWording();
+    const wording = useContractWording();
     const when = (iso: string): string => formatDateTime(iso, { locale, ...(timeZone !== undefined ? { timeZone } : {}) });
     const ctx = React.useContext(EntityContext);
     const query = useApprovalRequest(props.approvalRequestId);
@@ -110,7 +110,8 @@ export function ApprovalRequestDetail(props: ApprovalRequestDetailProps): React.
     if (request.kind === 'write') {
         rows.push([t('transitions.write.params'), <pre key="params" className="whitespace-pre-wrap text-xs">{JSON.stringify(request.params, null, 2)}</pre>, 'params']);
         if (request.carried_out_at !== undefined) rows.push([t('transitions.write.carriedOutAt'), request.carried_out_at, 'carried-out']);
-        if (request.not_carried_out_reason !== undefined) rows.push([t('transitions.write.notCarriedOut'), request.not_carried_out_reason, 'not-carried-out']);
+        // The refusal's own words, in the reader's language, reach only the one who asked it; everyone else reads the reason's code.
+        if (request.not_carried_out_reason !== undefined) rows.push([t('transitions.write.notCarriedOut'), request.not_carried_out_words?.description ?? request.not_carried_out_reason, 'not-carried-out']);
     }
     // a role assignment shows until when the grant would hold, and what came of it once approved.
     if (request.kind === 'role_assignment') {

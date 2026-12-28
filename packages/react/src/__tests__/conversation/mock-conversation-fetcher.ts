@@ -8,14 +8,14 @@ import { cleanup } from '@testing-library/react';
 import {
     setDefaultConversationFetcher,
     type ConversationFetcher,
-} from '../../conversation/conversation-fetcher';
+} from '../../conversation/conversation-fetcher.js';
 import type {
     ConfirmationDecision,
     ConversationScope,
     ConversationSendResult,
     ConversationTurnView,
     LlmServiceOption,
-} from '../../conversation/types';
+} from '../../conversation/types.js';
 
 export interface MockConversationFetcherConfig {
     services?: LlmServiceOption[];

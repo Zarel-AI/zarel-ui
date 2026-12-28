@@ -6,8 +6,8 @@
 import * as React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import { PrimitivesProvider, usePrimitives } from '../../provider';
-import { testPrimitives } from '../test-primitives';
+import { PrimitivesProvider, usePrimitives } from '../../provider/index.js';
+import { testPrimitives } from '../test-primitives.js';
 
 function StubConsumer({ onMount }: { onMount: (button: React.ComponentType<unknown>) => void }): React.JSX.Element {
     const { Button } = usePrimitives();

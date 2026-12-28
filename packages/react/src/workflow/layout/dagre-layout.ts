@@ -6,7 +6,7 @@
  * produces the same output (important for snapshot stability and a11y).
  */
 import dagre from '@dagrejs/dagre';
-import type { WorkflowStateNode, WorkflowTransitionEdge } from '../types';
+import type { WorkflowStateNode, WorkflowTransitionEdge } from '../types.js';
 
 const DEFAULT_NODE_WIDTH = 160;
 const DEFAULT_NODE_HEIGHT = 56;

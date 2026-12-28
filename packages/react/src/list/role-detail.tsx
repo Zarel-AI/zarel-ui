@@ -14,11 +14,15 @@
  */
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { RoleForm } from '../forms/role-form';
-import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher';
-import type { RoleEdit, RoleReference } from '../forms/types';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { RoleForm } from '../forms/role-form.js';
+import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher.js';
+import type { RoleEdit, RoleReference } from '../forms/types.js';
+import { resolveLabel } from '../i18n/locale-resolution.js';
+import { useRoleAccess } from './role-access.js';
+import { RoleAccessSummary } from './role-access-summary.js';
+import { RoleTitle } from './role-title.js';
 
 export interface RoleDetailProps {
     role: string;
@@ -27,8 +31,9 @@ export interface RoleDetailProps {
 }
 
 export function RoleDetail(props: RoleDetailProps): React.ReactElement {
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
     const { Button } = usePrimitives();
+    const access = useRoleAccess();
 
     // See role-list.tsx for the timing rationale: always-enabled query, let
     // queryFn throw if the fetcher hasn't been registered yet.
@@ -45,21 +50,25 @@ export function RoleDetail(props: RoleDetailProps): React.ReactElement {
     const canDelete = references.length === 0;
 
     return (
-        <article data-testid={`role-detail-${props.role}`} aria-label={t('roles.detail.label' as never) || 'Role detail'}>
+        <article data-testid={`role-detail-${props.role}`} aria-label={t('roles.detail.label' as never) || 'Role detail'} className="flex flex-col gap-4">
+            <h2 className="text-lg font-semibold" data-testid="role-detail-title">
+                <RoleTitle label={resolveLabel(okValue?.i18n, locale, props.role)} name={props.role} />
+            </h2>
+            <RoleAccessSummary role={props.role} access={access} />
             <RoleForm role={props.role} onSuccess={props.onSaved} />
 
             <section aria-label={t('roles.detail.referencedBy' as never) || 'Referenced by'} data-testid="role-detail-references">
-                <h3>{t('roles.detail.referencedByHeading' as never) || 'Referenced by'}</h3>
+                <h3 className="font-medium">{t('roles.detail.referencedByHeading' as never) || 'Referenced by'}</h3>
                 {references.length === 0 ? (
                     <p data-testid="role-detail-no-references">
                         {t('roles.detail.noReferences' as never) || 'No references — this role can be deleted safely.'}
                     </p>
                 ) : (
-                    <ul data-testid="role-detail-reference-list">
+                    <ul data-testid="role-detail-reference-list" className="flex flex-col gap-1">
                         {references.map((ref, i) => (
-                            <li key={`${ref.kind}-${ref.identifier}-${i}`}>
-                                <code>{ref.kind}</code>
-                                <a href={ref.path}>{ref.identifier}</a>
+                            <li key={`${ref.kind}-${ref.identifier}-${i}`} className="flex items-baseline gap-2">
+                                <code className="text-xs text-muted-foreground">{ref.kind}</code>
+                                <a href={ref.path} className="underline">{ref.identifier}</a>
                             </li>
                         ))}
                     </ul>

@@ -13,11 +13,13 @@ const RESERVED = new Set([
     'actions', 'transitions', 'forms', 'records',
     'list', 'validation', 'workflow', 'common',
     // Spec-044 — contract resource components
-    'roles', 'policies', 'flows', 'stateMachines',
+    'roles', 'policies', 'flows', 'stateMachines', 'schedules',
     // Spec-045 — parse-error fallback
     'resourceLoadError',
     // Sub-spec E — reusable Conversation component
     'conversation',
+    // starting a conversation with the assistant
+    'assistant',
 ]);
 
 describe('catalog parity (SC-004)', () => {

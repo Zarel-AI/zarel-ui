@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { useQuery } from '@tanstack/react-query';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { getDefaultEntityCatalogFetcher, type UseEntityCatalogResult } from './use-entity-catalog';
+import { getDefaultEntityCatalogFetcher, type UseEntityCatalogResult } from './use-entity-catalog.js';
 
 /**
  * The user's tool catalog, read once through react-query under one key, by every surface that

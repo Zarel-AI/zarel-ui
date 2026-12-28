@@ -8,14 +8,14 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ZarelAPIError } from '@zarel-ai/sdk';
 import type { ReactNode } from 'react';
-import { useDispatchAction } from '../../index';
-import { setDefaultActionsFetcher } from '../../actions/actions-fetcher';
+import { useDispatchAction } from '../../index.js';
+import { setDefaultActionsFetcher } from '../../actions/actions-fetcher.js';
 import {
     installMockFetcher,
     uninstallMockFetcher,
     makeQueryClient,
     type MockActionsFetcher,
-} from './test-helpers';
+} from './test-helpers.js';
 
 const wrapper = (client: QueryClient) =>
     function Wrapper({ children }: { children: ReactNode }): React.JSX.Element {
@@ -61,24 +61,27 @@ describe('useDispatchAction', () => {
         expect(fetcher.dispatch).toHaveBeenCalledWith('place_order', expect.anything(), { idempotencyKey: 'd'.repeat(64) });
     });
 
-    it('invalidates records-list and per-record cache keys on success', async () => {
+    it('invalidates what a changed record makes stale on success: its records, its history and its requests', async () => {
         const invalidateSpy = vi.spyOn(client, 'invalidateQueries');
         const { result } = renderHook(() => useDispatchAction(), { wrapper: wrapper(client) });
         await act(async () => {
             await result.current.mutateAsync({ actionName: 'cancel', entity: 'orders', recordId: 7 });
         });
-        // Two invalidations: list-key + per-record-key.
-        expect(invalidateSpy).toHaveBeenCalledTimes(2);
+        // The `['records', entity]` prefix covers the list and the record's own key; the rule is `invalidateChangedRecord`'s.
+        const keys = invalidateSpy.mock.calls.map(([filters]) => filters?.queryKey);
+        expect(keys).toEqual(expect.arrayContaining([['records', 'orders'], ['state_machine_events', 'orders'], ['state_machine_instances', 'orders'], ['approval_requests']]));
     });
 
-    it('does NOT invalidate per-record key when recordId is null/undefined', async () => {
+    it('invalidates the same keys for an action over no one record', async () => {
         const invalidateSpy = vi.spyOn(client, 'invalidateQueries');
         const { result } = renderHook(() => useDispatchAction(), { wrapper: wrapper(client) });
         await act(async () => {
             await result.current.mutateAsync({ actionName: 'bulk_close', entity: 'orders', recordId: null });
         });
-        // Only the list key is invalidated.
-        expect(invalidateSpy).toHaveBeenCalledTimes(1);
+        // What an action changes is the entity's, whether or not it names one record.
+        const keys = invalidateSpy.mock.calls.map(([filters]) => filters?.queryKey);
+        expect(keys).toContainEqual(['records', 'orders']);
+        expect(keys).toContainEqual(['state_machine_events', 'orders']);
     });
 
     it('propagates ZarelAPIError on failure and exposes via .error', async () => {

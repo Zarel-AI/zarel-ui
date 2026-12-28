@@ -10,14 +10,14 @@ import type { JSX } from 'react';
 // write boundary. Exactly the `currency` defect, with the wrong-shape emission hidden one level
 // deeper: the value was an object, so it looked right until the boundary read its keys.
 
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { numberFromInput, objectFromInput, stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
-import { FieldGroup } from './field-group';
-import { useCompositeValue } from './use-composite-value';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { numberFromInput, objectFromInput, stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
+import { FieldGroup } from './field-group.js';
+import { useCompositeValue } from './use-composite-value.js';
 
 /** The declared keys. Spelled out in full — `lat`/`lng` is what the fallback got wrong. */
 type Coordinate = 'latitude' | 'longitude';

@@ -4,7 +4,7 @@
 // fetcher answers `sendTurn` and `decideConfirmation` through it.
 
 import { describe, test, expect } from 'vitest';
-import { conversationSendResultOf, conversationSendResultOfAnswer, type ConversationAcceptedWire } from '../../conversation/send-result';
+import { conversationSendResultOf, conversationSendResultOfAnswer, type ConversationAcceptedWire } from '../../conversation/send-result.js';
 
 describe('conversationSendResultOf', () => {
     test('a reply with nothing pending carries success and message, and no pending confirmation', () => {

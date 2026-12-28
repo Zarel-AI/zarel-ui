@@ -42,17 +42,17 @@ import type {
     ConfirmationChallenge,
     RecordResponse,
 } from '@zarel-ai/sdk';
-import { EntityProvider } from '../context/entity-provider';
-import { useEntityContext, useOptionalEntityContext } from '../context/entity-context';
-import { useI18n } from '../i18n/use-i18n';
-import { defaultServerErrorMapper } from '../server-errors/default-mapper';
-import type { ServerErrorMapper } from '../server-errors/types';
-import type { SubmitFn } from '../forms/submit-fn';
-import { useActions } from './use-actions';
-import { useDispatchAction, type DispatchActionVariables } from './use-dispatch-action';
-import { ActionConfirmDialog } from './action-confirm-dialog';
-import { ActionFormDialog } from './action-form-dialog';
-import { ActionPickerDialog } from './action-picker-dialog';
+import { EntityProvider } from '../context/entity-provider.js';
+import { useEntityContext, useOptionalEntityContext } from '../context/entity-context.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { defaultServerErrorMapper } from '../server-errors/default-mapper.js';
+import type { ServerErrorMapper } from '../server-errors/types.js';
+import type { SubmitFn } from '../forms/submit-fn.js';
+import { useActions } from './use-actions.js';
+import { useDispatchAction, type DispatchActionVariables } from './use-dispatch-action.js';
+import { ActionConfirmDialog } from './action-confirm-dialog.js';
+import { ActionFormDialog } from './action-form-dialog.js';
+import { ActionPickerDialog } from './action-picker-dialog.js';
 
 type ActionVerb = UserVisibleActionTool['verb'];
 
@@ -212,7 +212,7 @@ function EntityActionsInner(props: EntityActionsProps): React.JSX.Element | null
         }
     };
 
-    const submitFormFn = (action: UserVisibleActionTool): SubmitFn => async ({ payload }) => {
+    const submitForm = async (action: UserVisibleActionTool, { payload }: Parameters<SubmitFn>[0]): Promise<RecordResponse> => {
         const result = await new Promise<ActionDispatchSuccessResponse>((resolve, reject) => {
             formSubmit.current = { resolve, reject };
             void runDispatch({
@@ -342,7 +342,7 @@ function EntityActionsInner(props: EntityActionsProps): React.JSX.Element | null
                     mode={formMode}
                     {...(formMode === 'update' && props.recordId !== undefined ? { recordId: props.recordId } : {})}
                     hiddenFields={hiddenFieldsOf(formAction)}
-                    submitFn={submitFormFn(formAction)}
+                    submitFn={(input) => submitForm(formAction, input)}
                     onServerError={formErrorMapper}
                     // Not while its dispatch is out: what comes back has only this form to tell.
                     onClose={() => { if (formSubmit.current === null) setFormAction(null); }}

@@ -3,15 +3,15 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { EntityRecordDetail } from '../../index';
-import type { RecordsFetcher } from '../../records/records-fetcher';
+import { EntityRecordDetail } from '../../index.js';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
 import {
     RenderEnv,
     buildCatalog,
     installMockSdk,
     uninstallMockSdk,
     type MockSdk,
-} from '../forms/test-helpers';
+} from '../forms/test-helpers.js';
 
 const FIVE_TYPE_FIELDS: FieldToolDefinition[] = [
     { name: 'title', type: 'string', required: false, label: 'Title' },

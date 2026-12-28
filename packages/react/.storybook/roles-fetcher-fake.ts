@@ -26,6 +26,8 @@ export function rolesFetcherFake(fixtures: ReadonlyArray<RoleEdit>, mutations: P
         create: async (data) => data,
         update: async (_name, data) => data,
         delete: async () => undefined,
+        holders: async () => ({}),
+        grants: async () => [],
         ...mutations,
     };
 }

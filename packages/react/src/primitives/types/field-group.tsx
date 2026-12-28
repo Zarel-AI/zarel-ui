@@ -12,8 +12,8 @@ import type { JSX, ReactNode } from 'react';
 //
 // The block lived four times, once per composite, comment included; this is the one place it is.
 
-import { cn } from '../../lib/cn';
-import type { PerTypeInputProps } from './shared';
+import { cn } from '../../lib/cn.js';
+import type { PerTypeInputProps } from './shared.js';
 
 export interface FieldGroupProps {
     /** The renderer's own props: the id, the resolved label and the forwarded ARIA wiring. */

@@ -13,10 +13,10 @@
  * `<EntityRecordActions>` invariant).
  */
 import * as React from 'react';
-import { EntityProvider } from '../context/entity-provider';
-import { useEntityContext, useOptionalEntityContext } from '../context/entity-context';
-import { useI18n } from '../i18n/use-i18n';
-import { WorkflowGraph } from './workflow-graph';
+import { EntityProvider } from '../context/entity-provider.js';
+import { useEntityContext, useOptionalEntityContext } from '../context/entity-context.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { WorkflowGraph } from './workflow-graph.js';
 
 export interface EntityRecordWorkflowProps {
     entity: string;

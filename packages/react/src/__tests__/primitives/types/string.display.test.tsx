@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
+import { FieldDisplay } from '../../../primitives/field-display.js';
 
 const titleField: FieldToolDefinition = {
     name: 'title',

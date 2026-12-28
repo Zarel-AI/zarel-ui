@@ -13,10 +13,10 @@
  * translated in the host's language.
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { translateIssue } from '../i18n/translate-issue';
-import { defaultServerErrorMapper } from '../server-errors/default-mapper';
-import type { ServerError } from '../server-errors/types';
+import { useI18n } from '../i18n/use-i18n.js';
+import { translateIssue } from '../i18n/translate-issue.js';
+import { defaultServerErrorMapper } from '../server-errors/default-mapper.js';
+import type { ServerError } from '../server-errors/types.js';
 
 export interface SubmitRefusal {
     /** Why the last submit was refused, or `null`. */

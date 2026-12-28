@@ -9,12 +9,12 @@
 // helper, OR they read the structured `ValidationIssue` directly via the
 // `parseIssue` helper below.
 
-import type { ValidationIssue } from '../validation/issue-types';
+import type { ValidationIssue } from '../validation/issue-types.js';
 // The tag comes from the ENCODER rather than being spelled again here: an encoder and a decoder
 // that each carry their own copy of the delimiter are one careless edit from silently disagreeing,
 // and the symptom would be every validation message rendering as raw JSON.
-import { ISSUE_TAG as TAG } from '../validation/issue-encoding';
-import type { LibraryMessageKey } from './i18n-context';
+import { ISSUE_TAG as TAG } from '../validation/issue-encoding.js';
+import type { LibraryMessageKey } from './i18n-context.js';
 
 type TranslateFn = (key: LibraryMessageKey, vars?: Record<string, string | number>) => string;
 

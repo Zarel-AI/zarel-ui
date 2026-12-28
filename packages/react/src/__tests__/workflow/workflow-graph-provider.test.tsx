@@ -7,17 +7,17 @@ import { render, screen, waitFor } from '@testing-library/react';
 import {
     WorkflowGraphProvider,
     useWorkflowGraph,
-} from '../../workflow/workflow-graph-provider';
+} from '../../workflow/workflow-graph-provider.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
     installMockRecordsFetcher,
     makeTransitionTool,
     uninstallMockFetchers,
-} from './test-helpers';
+} from './test-helpers.js';
 
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: (): React.JSX.Element => <div data-testid="graph-canvas-mock" />,
     default: (): React.JSX.Element => <div />,
 }));
@@ -100,7 +100,7 @@ describe('<WorkflowGraphProvider> + useWorkflowGraph()', () => {
         // Both consume the same provider data (single fetch). The records
         // fetcher mock counts how many times .get is called.
         const fetcher = installMockRecordsFetcher({ record: { id: 42, status: 'approved' } });
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
 
         render(

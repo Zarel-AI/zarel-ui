@@ -13,11 +13,11 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import type { ApprovalRequestItem, ApprovalRequestResolveInput, ZarelAPIError } from '@zarel-ai/sdk';
-import { useI18n } from '../i18n/use-i18n';
-import { TransitionConfirmDialog } from './transition-confirm-dialog';
-import { approvalRequestChange, approvalRequestEntity } from './approval-request-subject';
-import { useRequestWording } from './approval-request-wording';
-import { useResolveApprovalRequest } from './hooks/use-resolve-approval-request';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useContractWording } from '../context/use-contract-wording.js';
+import { TransitionConfirmDialog } from './transition-confirm-dialog.js';
+import { approvalRequestChange, approvalRequestEntity } from './approval-request-subject.js';
+import { useResolveApprovalRequest } from './hooks/use-resolve-approval-request.js';
 
 export interface TransitionDecisionProps {
     request: ApprovalRequestItem;
@@ -48,7 +48,7 @@ function entityOf(request: ApprovalRequestItem): { entity_name?: string } {
 
 export function TransitionDecision(props: TransitionDecisionProps): React.JSX.Element {
     const { t } = useI18n();
-    const wording = useRequestWording();
+    const wording = useContractWording();
     const { request } = props;
     const [decision, setDecision] = React.useState<Decision | null>(null);
     const mutation = useResolveApprovalRequest();

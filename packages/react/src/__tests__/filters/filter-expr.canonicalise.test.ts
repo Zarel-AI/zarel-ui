@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
-import { canonicaliseFilterValue } from '../../filters/filter-expr';
+import { canonicaliseFilterValue } from '../../filters/filter-expr.js';
 
 describe('canonicaliseFilterValue', () => {
     it('scalar string → [{op:eq, value:string}]', () => {

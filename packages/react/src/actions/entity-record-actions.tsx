@@ -7,7 +7,7 @@ import type { JSX } from 'react';
  * surface signaling "record-scoped only" to consumers.
  */
 
-import { EntityActions, type EntityActionsProps } from './entity-actions';
+import { EntityActions, type EntityActionsProps } from './entity-actions.js';
 
 export interface EntityRecordActionsProps extends Omit<EntityActionsProps, 'recordId'> {
     recordId: string | number;

@@ -16,12 +16,12 @@
  */
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import { useI18n } from '../i18n/use-i18n';
-import { GraphTextAlternative } from './a11y/graph-text-alternative';
+import { useI18n } from '../i18n/use-i18n.js';
+import { GraphTextAlternative } from './a11y/graph-text-alternative.js';
 import {
     WorkflowGraphProvider,
     __WorkflowGraphContextForDropin,
-} from './workflow-graph-provider';
+} from './workflow-graph-provider.js';
 
 export interface WorkflowGraphProps {
     entity: string;
@@ -34,7 +34,7 @@ export interface WorkflowGraphProps {
     'data-testid'?: string;
 }
 
-const LazyGraphCanvas = React.lazy(() => import('./graph-canvas').then((mod) => ({ default: mod.GraphCanvas })));
+const LazyGraphCanvas = React.lazy(() => import('./graph-canvas.js').then((mod) => ({ default: mod.GraphCanvas })));
 
 function Skeleton({ height }: { height: number | string }): React.ReactElement {
     const { t } = useI18n();

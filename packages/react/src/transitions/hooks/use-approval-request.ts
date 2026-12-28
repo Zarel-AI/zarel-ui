@@ -10,8 +10,8 @@
 import { useQuery } from '@tanstack/react-query';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { ApprovalRequestResponse } from '@zarel-ai/sdk';
-import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher';
-import { approvalRequestKey } from '../invalidation-keys';
+import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher.js';
+import { approvalRequestKey } from '../invalidation-keys.js';
 
 export function useApprovalRequest(
     approvalRequestId: string,

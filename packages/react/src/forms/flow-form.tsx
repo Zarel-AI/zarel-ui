@@ -12,20 +12,21 @@
  * is shown above the actions.
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { InlineAlert } from '../lib/inline-alert';
-import { FLOW_STEP_ERROR_ACTIONS, TRIGGER_INPUT_TYPES } from '../fetchers/schemas/flow-schema';
-import type { Flow } from '../fetchers/schemas';
-import { LinesField } from './lines-field';
-import { PublishedLabels } from './published-labels';
-import { ResourceLoadError } from './resource-load-error';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { FLOW_STEP_ERROR_ACTIONS, TRIGGER_INPUT_TYPES } from '../fetchers/schemas/flow-schema.js';
+import type { Flow } from '../fetchers/schemas/index.js';
+import { FlowGraph } from '../graph/flow-graph.js';
+import { LinesField } from './lines-field.js';
+import { PublishedLabels } from './published-labels.js';
+import { ResourceLoadError } from './resource-load-error.js';
 import {
     FlowFormProvider,
     useFlowForm,
     type FlowSubmitFn,
-} from './flow-form-provider';
-import type { FlowStepEdit, FlowTriggerEdit, FlowTriggerInputEdit, OnCompletionHandler } from './types';
+} from './flow-form-provider.js';
+import type { FlowStepEdit, FlowTriggerEdit, FlowTriggerInputEdit, OnCompletionHandler } from './types.js';
 
 export interface FlowFormProps {
     flow?: string;
@@ -205,6 +206,9 @@ function FlowFormBody(): React.ReactElement {
                 className="flex flex-col gap-3 rounded-md border p-3"
             >
                 <h3 className="text-sm font-medium">{t('flows.section.steps' as never) || 'Steps'}</h3>
+                {ctx.value.steps.some((s) => s.name !== '') && (
+                    <FlowGraph flow="steps" steps={ctx.value.steps} />
+                )}
                 <ol data-testid="flow-form-step-list" className="flex flex-col gap-3">
                     {ctx.value.steps.map((step, index) => (
                         <StepFields

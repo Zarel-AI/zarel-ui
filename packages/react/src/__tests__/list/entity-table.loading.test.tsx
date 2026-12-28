@@ -2,13 +2,13 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { EntityTable } from '../../index';
+import { EntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTable> loading state (US1)', () => {
     let sdk: MockSdk;

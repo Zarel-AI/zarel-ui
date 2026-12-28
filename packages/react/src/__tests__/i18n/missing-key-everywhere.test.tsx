@@ -6,9 +6,9 @@
 
 import { describe, expect, test, beforeEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import type { LibraryMessageKey } from '../../i18n/i18n-context';
-import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import type { LibraryMessageKey } from '../../i18n/i18n-context.js';
+import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n.js';
 
 function Chrome({ k }: { k: string }): React.JSX.Element {
     const { t } = useI18n();

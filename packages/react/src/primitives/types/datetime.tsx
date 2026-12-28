@@ -21,10 +21,10 @@ import type { JSX } from 'react';
 // full custom picker, which the Primitives contract deliberately delegates to
 // adopters. The instant on the wire is correct either way.
 
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { dateFromInput } from '../../validation/coercers';
-import type { PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { dateFromInput } from '../../validation/coercers.js';
+import type { PerTypeInputProps } from './shared.js';
 
 /**
  * Strip an RFC 9557 named-zone suffix (`2026-03-18T14:30:00-04:00[America/New_York]`)

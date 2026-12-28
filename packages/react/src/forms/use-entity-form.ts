@@ -9,8 +9,8 @@
 // the return value directly to RHF's <FormProvider> without unwrapping.
 
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
-import type { ServerError } from '../server-errors/types';
-import { useEntityFormContext } from './entity-form-context';
+import type { ServerError } from '../server-errors/types.js';
+import { useEntityFormContext } from './entity-form-context.js';
 
 export type UseEntityFormReturn<TFieldValues extends FieldValues = FieldValues> =
     UseFormReturn<TFieldValues> & {

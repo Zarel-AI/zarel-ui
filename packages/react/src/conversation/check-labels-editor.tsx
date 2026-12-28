@@ -6,9 +6,9 @@
 // platform could not put into words has none, which an apply refuses until it is written here.
 
 import { useCallback, useEffect, useState } from 'react';
-import { usePrimitives } from '../provider';
-import { useI18n, type LibraryI18n } from '../i18n/use-i18n';
-import type { CheckLabelLocale, CheckLabelText, StagedCheckLabelView } from './types';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n, type LibraryI18n } from '../i18n/use-i18n.js';
+import type { CheckLabelLocale, CheckLabelText, StagedCheckLabelView } from './types.js';
 
 const LOCALES: readonly CheckLabelLocale[] = ['en', 'es'];
 

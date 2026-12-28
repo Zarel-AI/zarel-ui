@@ -6,9 +6,9 @@
 // composer + the no-permission message, saying who can grant access (server-authoritative, QI-003).
 
 import { useState, type KeyboardEvent } from 'react';
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { useConversation } from './use-conversation';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useConversation } from './use-conversation.js';
 
 export function Composer(): React.JSX.Element {
     const { Button, Textarea, Select, SelectTrigger, SelectValue, SelectContent, SelectItem } = usePrimitives();

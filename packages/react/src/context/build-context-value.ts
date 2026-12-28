@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { FieldToolDefinition, SortSpec, UserToolCatalog } from '@zarel-ai/sdk';
-import type { EntityContextValue } from './entity-context';
-import { dispatchableActionsOf } from './dispatchable-actions';
+import type { EntityContextValue } from './entity-context.js';
+import { dispatchableActionsOf } from './dispatchable-actions.js';
+import { wordingOf } from './contract-wording.js';
 
 // One frozen empty order, so a context without a declared one hands every render the same array.
 const NO_DECLARED_SORT: ReadonlyArray<SortSpec> = Object.freeze([]);
@@ -25,6 +26,7 @@ export function buildContextValue(
     loading: boolean,
     fetchError: Error | null,
 ): EntityContextValue {
+    const wording = wordingOf(catalog);
     if (!catalog) {
         return {
             entity,
@@ -33,7 +35,9 @@ export function buildContextValue(
             transitionTools: [],
             actionTools: [],
             userRoles: [],
+            userName: undefined,
             declaredSort: NO_DECLARED_SORT,
+            wording,
             loading,
             error: fetchError,
         };
@@ -47,7 +51,9 @@ export function buildContextValue(
             transitionTools: (catalog.transitions ?? []).filter((t) => t.entity_name === entity),
             actionTools: dispatchableActionsOf(catalog).filter((a) => a.entity === entity),
             userRoles: catalog.user_roles ?? [],
+            userName: catalog.user_name,
             declaredSort: NO_DECLARED_SORT,
+            wording,
             loading: false,
             error: new Error(`Entity '${entity}' not in user catalog`),
         };
@@ -63,7 +69,9 @@ export function buildContextValue(
         transitionTools: (catalog.transitions ?? []).filter((t) => t.entity_name === entity),
         actionTools: dispatchableActionsOf(catalog).filter((a) => a.entity === entity),
         userRoles: catalog.user_roles ?? [],
+        userName: catalog.user_name,
         declaredSort: tool.default_sort ?? NO_DECLARED_SORT,
+        wording,
         loading: false,
         error: null,
     };

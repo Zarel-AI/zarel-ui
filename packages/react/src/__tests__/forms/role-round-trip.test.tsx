@@ -19,13 +19,13 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RoleForm } from '../../forms/role-form';
-import { setDefaultRolesFetcher, type RolesFetcher } from '../../fetchers/roles-fetcher';
-import type { RoleEdit } from '../../forms/types';
-import type { Role } from '../../fetchers/schemas';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { defaultMessages } from '../../i18n/default-messages';
-import { err, ok } from '../../fetchers/schemas/parse-result';
+import { RoleForm } from '../../forms/role-form.js';
+import { setDefaultRolesFetcher, type RolesFetcher } from '../../fetchers/roles-fetcher.js';
+import type { RoleEdit } from '../../forms/types.js';
+import type { Role } from '../../fetchers/schemas/index.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { defaultMessages } from '../../i18n/default-messages.js';
+import { err, ok } from '../../fetchers/schemas/parse-result.js';
 
 /**
  * The rendered label text for a library key.
@@ -81,7 +81,7 @@ function serveRole(): void {
         get: vi.fn(async () => ok(PUBLISHED)),
         create: vi.fn(),
         update: vi.fn(),
-        delete: vi.fn(),
+        delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
     });
 }
 
@@ -118,7 +118,7 @@ describe('RoleForm labels are what the publish resolved', () => {
 
     it('update mode whose row did not load shows the note and no fieldset: the placeholder is not a published label', async () => {
         const get = vi.fn<RolesFetcher['get']>(async () => err({ kind: 'parse-error', resourceFamily: 'roles', responseKind: 'detail', issues: [] }));
-        setDefaultRolesFetcher({ list: vi.fn(), get, create: vi.fn(), update: vi.fn(), delete: vi.fn() });
+        setDefaultRolesFetcher({ list: vi.fn(), get, create: vi.fn(), update: vi.fn(), delete: vi.fn(), holders: vi.fn(), grants: vi.fn() });
 
         render(wrap(<RoleForm role="customer_support" />));
         await waitFor(() => expect(screen.queryByTestId('role-form-labels-note')).not.toBeNull());
@@ -133,7 +133,7 @@ describe('RoleForm labels are what the publish resolved', () => {
             get: vi.fn(async () => ok<Role>({ name: 'unlabelled', i18n: {} })),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const submitFn = vi.fn(async (input: RoleEdit) => input);
 

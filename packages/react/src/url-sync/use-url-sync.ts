@@ -6,7 +6,7 @@
 // post-mount effect; popstate wires browser back/forward to internal state.
 
 import { useEffect } from 'react';
-import { decodeUrlState, encodeUrlState, type DefaultsForUrl, type TableUrlState } from './url-sync';
+import { decodeUrlState, encodeUrlState, type DefaultsForUrl, type TableUrlState } from './url-sync.js';
 
 export type UrlSyncMode = boolean | string | undefined;
 

@@ -6,7 +6,7 @@
 export {
     localizedContentSchema,
     type LocalizedContentSchemaOutput,
-} from './localized-content-schema';
+} from './localized-content-schema.js';
 
 export {
     parseWith,
@@ -20,13 +20,13 @@ export {
     type Result,
     type ParseError,
     type ResourceFamily,
-} from './parse-result';
+} from './parse-result.js';
 
-export { roleSchema, roleListSchema, roleDetailSchema, type Role } from './role-schema';
-export { flowSchema, flowListSchema, flowDetailSchema, type Flow, type FlowStep } from './flow-schema';
+export { roleSchema, roleListSchema, roleDetailSchema, type Role } from './role-schema.js';
+export { flowSchema, flowListSchema, flowDetailSchema, type Flow, type FlowStep } from './flow-schema.js';
 export {
     stateMachineSchema,
     type StateMachine,
     type StateMachineState,
     type StateMachineTransition,
-} from './state-machine-schema';
+} from './state-machine-schema.js';

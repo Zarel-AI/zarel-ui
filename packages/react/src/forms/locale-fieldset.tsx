@@ -16,7 +16,7 @@
  * editor cannot be half-wired, and a read-only fieldset cannot be handed a handler it never calls.
  */
 import * as React from 'react';
-import { usePrimitives } from '../provider/use-primitives';
+import { usePrimitives } from '../provider/use-primitives.js';
 
 interface LocaleFieldsetBaseProps {
     readonly locale: string;

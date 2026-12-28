@@ -6,11 +6,11 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { ConversationProvider } from '../../conversation/conversation-provider';
-import { useConversation } from '../../conversation/use-conversation';
-import type { ConversationSessionRef } from '../../conversation/types';
-import { requireDefaultConversationFetcher } from '../../conversation/conversation-fetcher';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
+import { ConversationProvider } from '../../conversation/conversation-provider.js';
+import { useConversation } from '../../conversation/use-conversation.js';
+import type { ConversationSessionRef } from '../../conversation/types.js';
+import { requireDefaultConversationFetcher } from '../../conversation/conversation-fetcher.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

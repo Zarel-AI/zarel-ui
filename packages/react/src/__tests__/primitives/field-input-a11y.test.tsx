@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput } from '../../primitives/field-input';
+import { FieldInput } from '../../primitives/field-input.js';
 
 describe('FieldInput a11y (FR-H06, SC-013)', () => {
     it('string input is labelled by its <Label> (htmlFor association)', () => {

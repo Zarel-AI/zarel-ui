@@ -8,19 +8,20 @@
 import { useEffect, useMemo } from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import type { FilterValue, RecordData, SortSpec } from '@zarel-ai/sdk';
-import { useEntityContext } from '../context/entity-context';
-import { TablePagination } from '../pagination/table-pagination';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { InlineAlert } from '../lib/inline-alert';
-import { FilterToolbar } from '../filters/filter-toolbar';
-import { SortHeader } from '../sort/sort-header';
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { DefaultRowRenderer } from './default-row-renderer';
-import { resolveColumns } from './column-resolver';
-import { useEntityTable } from './use-entity-table';
-import type { EntityTableProviderProps } from './entity-table-provider';
-import { EntityTableProvider } from './entity-table-provider';
+import { useEntityContext } from '../context/entity-context.js';
+import { TablePagination } from '../pagination/table-pagination.js';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { FilterToolbar } from '../filters/filter-toolbar.js';
+import { SortHeader } from '../sort/sort-header.js';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { isSearchTooWide } from '../server-errors/search-too-wide.js';
+import { DefaultRowRenderer } from './default-row-renderer.js';
+import { resolveColumns } from './column-resolver.js';
+import { useEntityTable } from './use-entity-table.js';
+import type { EntityTableProviderProps } from './entity-table-provider.js';
+import { EntityTableProvider } from './entity-table-provider.js';
 
 export interface EntityTableProps {
     entity: string;
@@ -103,8 +104,9 @@ function DefaultListLayout(props: {
     }
 
     if (ctx.isError) {
-        const message = thrownTextOf(ctx.error);
-        return <InlineAlert>{message}</InlineAlert>;
+        // A search over personal values that reached too many records is told in the reader's language, with
+        // what to do (ADR-0153 Amendment 20): the server's own words are the model's and an integrator's.
+        return <InlineAlert>{isSearchTooWide(ctx.error) ? t('list.searchTooWide') : thrownTextOf(ctx.error)}</InlineAlert>;
     }
 
     if (ctx.isLoading) {

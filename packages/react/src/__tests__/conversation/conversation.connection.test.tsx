@@ -7,13 +7,13 @@
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
+import { Conversation } from '../../conversation/conversation.js';
 import {
     installMockConversationFetcher,
     uninstallMockConversationFetcher,
     type MockConversationFetcherConfig,
     type MockConversationFetcherHandle,
-} from './mock-conversation-fetcher';
+} from './mock-conversation-fetcher.js';
 
 const assign = vi.fn<(url: string) => void>();
 

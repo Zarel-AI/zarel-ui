@@ -15,8 +15,8 @@
 // needs the language before the provider mounts reads it there, so the two cannot disagree.
 
 import * as React from 'react';
-import { PreferencesProvider } from './preferences-provider';
-import type { UserPreferences } from './preferences-context';
+import { PreferencesProvider } from './preferences-provider.js';
+import type { UserPreferences } from './preferences-context.js';
 
 export const PREFERENCES_STORAGE_KEY = 'zarel-preferences';
 

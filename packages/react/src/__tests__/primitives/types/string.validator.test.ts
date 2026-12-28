@@ -7,9 +7,9 @@
 // as a localized issue.
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
-import { parseIssue } from '../../../i18n/translate-issue';
-import { acceptsEverything, reports } from '../../validation/constraint-checker-doubles';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
+import { parseIssue } from '../../../i18n/translate-issue.js';
+import { acceptsEverything, reports } from '../../validation/constraint-checker-doubles.js';
 
 describe('compileFieldValidator — string', () => {
     it('surfaces a reported min_length with its bound (covers spec scenario 1)', () => {

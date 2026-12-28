@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput } from '../../primitives/field-input';
+import { FieldInput } from '../../primitives/field-input.js';
 
 describe('FieldInput intrinsics (FR-B01..FR-B08)', () => {
     it('renders an asterisk on the label when field.required is true (FR-B01)', () => {

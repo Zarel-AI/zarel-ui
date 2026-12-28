@@ -8,8 +8,8 @@
 // what proves the registry's answer shape matches this package's port.
 
 import type { ReactNode, JSX } from 'react';
-import { FieldConstraintContext } from './field-constraint-context';
-import type { FieldConstraintChecker } from './field-constraint-checker';
+import { FieldConstraintContext } from './field-constraint-context.js';
+import type { FieldConstraintChecker } from './field-constraint-checker.js';
 
 /** @public */
 export interface FieldConstraintProviderProps {

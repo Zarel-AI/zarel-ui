@@ -9,13 +9,13 @@
 
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { render, screen, type RenderResult } from '../test-helpers';
-import { FieldInput } from '../../primitives/field-input';
-import { FieldConstraintProvider } from '../../validation/field-constraint-provider';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { defaultMessages } from '../../i18n/default-messages';
-import { acceptsEverything, defers } from '../validation/constraint-checker-doubles';
-import type { FieldConstraintChecker } from '../../validation/field-constraint-checker';
+import { render, screen, type RenderResult } from '../test-helpers.js';
+import { FieldInput } from '../../primitives/field-input.js';
+import { FieldConstraintProvider } from '../../validation/field-constraint-provider.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { defaultMessages } from '../../i18n/default-messages.js';
+import { acceptsEverything, defers } from '../validation/constraint-checker-doubles.js';
+import type { FieldConstraintChecker } from '../../validation/field-constraint-checker.js';
 
 const field = (constraints?: Record<string, unknown>): FieldToolDefinition => ({
     name: 'tenant_name', type: 'string', required: true, label: 'Workspace', constraints,

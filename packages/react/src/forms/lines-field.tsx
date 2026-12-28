@@ -11,7 +11,7 @@
  * a load, or a cancel.
  */
 import * as React from 'react';
-import { usePrimitives } from '../provider/use-primitives';
+import { usePrimitives } from '../provider/use-primitives.js';
 
 export const parseLines = (raw: string): string[] =>
     raw.split('\n').map((s) => s.trim()).filter((s) => s.length > 0);

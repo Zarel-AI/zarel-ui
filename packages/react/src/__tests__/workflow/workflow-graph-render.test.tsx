@@ -7,13 +7,13 @@
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { WorkflowGraph } from '../../workflow/workflow-graph';
-import { RenderEnv, buildCatalogWithTransitions, installMockRecordsFetcher, makeTransitionTool, uninstallMockFetchers } from './test-helpers';
+import { WorkflowGraph } from '../../workflow/workflow-graph.js';
+import { RenderEnv, buildCatalogWithTransitions, installMockRecordsFetcher, makeTransitionTool, uninstallMockFetchers } from './test-helpers.js';
 
 // We don't need the full React Flow shell to assert data-layer behavior in
 // these unit tests — a lightweight mock keeps jsdom from chasing layout APIs.
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: ({ nodes, edges }: { nodes: ReadonlyArray<{ id: string }>; edges: ReadonlyArray<{ id: string; from: string; to: string }> }): React.JSX.Element => (
         <div data-testid="graph-canvas-mock">
             {nodes.map((n) => (

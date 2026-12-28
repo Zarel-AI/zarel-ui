@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
-import { deriveNextSort } from '../../sort/derive-next-sort';
+import { deriveNextSort } from '../../sort/derive-next-sort.js';
 
 describe('deriveNextSort (US4 / FR-E03)', () => {
     describe('plain click (cycles asc → desc → none)', () => {

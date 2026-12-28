@@ -8,7 +8,7 @@ import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 import type { ReactElement } from 'react';
 import type { RenderOptions, RenderResult } from '@testing-library/react';
-import { testWrapper } from './test-wrapper';
+import { testWrapper } from './test-wrapper.js';
 
 // spec-036 / FR-002: every @zarel-ai/react component requires <PrimitivesProvider>, and since
 // a <SchedulerProvider>. To avoid touching 47 existing test files, redirect

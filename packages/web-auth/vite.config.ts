@@ -2,13 +2,11 @@
 // Copyright 2026 Nicolas Moreno
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
 
 export default defineConfig({
     plugins: [
         react(),
-        dts({ insertTypesEntry: true, exclude: ['src/__tests__/**'] }),
     ],
     build: {
         lib: {

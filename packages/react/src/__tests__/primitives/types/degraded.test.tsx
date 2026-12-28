@@ -3,8 +3,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { FieldInput, isDegradedFieldType } from '../../../primitives/field-input';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { FieldInput, isDegradedFieldType } from '../../../primitives/field-input.js';
 
 // FR-A06, FR-A07 — the fallback, whose population is now EMPTY over the field-type vocabulary.
 //

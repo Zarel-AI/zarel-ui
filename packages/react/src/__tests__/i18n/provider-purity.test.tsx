@@ -6,8 +6,8 @@
 
 import { describe, expect, test, beforeEach } from 'vitest';
 import { render, act } from '@testing-library/react';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import type { I18nContextValue } from '../../i18n/i18n-context';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
 
 describe('I18nProvider purity (FR-017)', () => {
     beforeEach(() => {

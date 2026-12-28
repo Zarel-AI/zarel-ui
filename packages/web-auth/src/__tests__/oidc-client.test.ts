@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, vi, type Mock } from 'vitest';
-import { createOidcClient, OidcError, type OidcClientConfig } from '../oidc-client';
+import { createOidcClient, OidcError, type OidcClientConfig } from '../oidc-client.js';
 
 const ISSUER = 'https://acme-tenant.id.zarel.local';
 const RUNTIME = 'https://acme-tenant.zarel.local';
@@ -239,7 +239,7 @@ describe('the OIDC public client', () => {
 
 describe('booting a session', () => {
     it('completes a sign-in that came back, and lands where it started', async () => {
-        const { bootSession } = await import('../oidc-session');
+        const { bootSession } = await import('../oidc-session.js');
         const p = provider();
         const k = client(p);
         await k.c.signIn({ returnTo: '/conversations/3' });
@@ -253,7 +253,7 @@ describe('booting a session', () => {
     });
 
     it('restores silently only when this browser signed in here: an anonymous visitor is never bounced', async () => {
-        const { bootSession } = await import('../oidc-session');
+        const { bootSession } = await import('../oidc-session.js');
         const fresh = client(provider());
         expect(await bootSession(fresh.c, { pathname: '/', href: `${RUNTIME}/` }, { replaceState: vi.fn() }, 'when-signed-in-here')).toBe('ready');
         expect(fresh.navigate).not.toHaveBeenCalled();
@@ -264,7 +264,7 @@ describe('booting a session', () => {
     });
 
     it('a surface every visitor of which signs in asks silently on a first load, once per tab — never in a loop', async () => {
-        const { bootSession } = await import('../oidc-session');
+        const { bootSession } = await import('../oidc-session.js');
         const k = client(provider());
         const at = { pathname: '/', href: `${CONTRACT}/` };
         // Never signed in here: the Dashboard still asks the provider, so a person signed in on the Desk opens it signed in.
@@ -280,7 +280,7 @@ describe('booting a session', () => {
     });
 
     it('a deep link survives a silent restore that found no session: the tab lands where it was opened (found in review)', async () => {
-        const { bootSession } = await import('../oidc-session');
+        const { bootSession } = await import('../oidc-session.js');
         const k = client(provider());
         await k.c.signIn({ prompt: 'none', returnTo: '/approvals/123' });
         const state = new URL(k.navigate.mock.calls[0]![0] as string).searchParams.get('state')!;
@@ -290,7 +290,7 @@ describe('booting a session', () => {
     });
 
     it('a sign-in that succeeds lifts the tab\'s refusal, so the next load asks silently again', async () => {
-        const { bootSession } = await import('../oidc-session');
+        const { bootSession } = await import('../oidc-session.js');
         const p = provider();
         const k = client(p);
         k.session.setItem('oidc:dashboard:no-session', '1');
@@ -305,7 +305,7 @@ describe('booting a session', () => {
 
 describe('renewing through <AuthProvider>', () => {
     it('a resource the person may not reach is told to the host and settles as no token, the session going on', async () => {
-        const { oidcAuthFetcher } = await import('../oidc-session');
+        const { oidcAuthFetcher } = await import('../oidc-session.js');
         const p = provider({ admitted: false });
         const k = await signedIn(p);
         const notAdmitted = vi.fn();

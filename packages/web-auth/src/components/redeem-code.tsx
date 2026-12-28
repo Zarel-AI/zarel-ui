@@ -10,10 +10,10 @@
 // and a code that replaces a password is redeemed only with a new one, which the page then says.
 
 import * as React from 'react';
-import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport';
-import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
-import { AuthButton, AuthDivider, AuthError, AuthField, AuthForm } from './auth-form';
-import { UpstreamMark } from './upstream-mark';
+import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport.js';
+import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages.js';
+import { AuthButton, AuthDivider, AuthError, AuthField, AuthForm } from './auth-form.js';
+import { UpstreamMark } from './upstream-mark.js';
 
 export interface RedeemCodeProps {
     readonly transport: Pick<SignInTransport, 'redeem' | 'redeemWithUpstream'>;

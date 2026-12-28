@@ -5,8 +5,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityProvider } from '../../context/entity-provider';
-import { useEntityPermittedActions } from '../../context/use-entity-permitted-actions';
+import { EntityProvider } from '../../context/entity-provider.js';
+import { useEntityPermittedActions } from '../../context/use-entity-permitted-actions.js';
 
 // Mirrors accounts.yaml: platform_admin holds create/read/update/list on
 // `plans` but NOT delete — so a generic records UI must not offer delete.

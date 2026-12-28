@@ -2,21 +2,21 @@
 // Copyright 2026 Nicolas Moreno
 import type { JSX } from 'react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { StringDisplay } from './types/string';
-import { MarkdownDisplay } from './types/markdown';
-import { NumberDisplay } from './types/number';
-import { BooleanDisplay } from './types/boolean';
-import { EnumDisplay } from './types/enum';
-import { EnumArrayDisplay } from './types/enum-array';
-import { DateDisplay } from './types/date';
-import { ReferenceDisplay } from './types/reference';
-import { TimeDisplay } from './types/time';
-import { PeriodDisplay } from './types/period';
-import { DurationDisplay } from './types/duration';
-import { AddressDisplay } from './types/address';
-import { GeolocationDisplay } from './types/geolocation';
-import { DegradedDisplay } from './types/degraded';
-import { CurrencyDisplay } from './types/currency';
+import { StringDisplay } from './types/string.js';
+import { MarkdownDisplay } from './types/markdown.js';
+import { NumberDisplay } from './types/number.js';
+import { BooleanDisplay } from './types/boolean.js';
+import { EnumDisplay } from './types/enum.js';
+import { EnumArrayDisplay } from './types/enum-array.js';
+import { DateDisplay } from './types/date.js';
+import { ReferenceDisplay } from './types/reference.js';
+import { TimeDisplay } from './types/time.js';
+import { PeriodDisplay } from './types/period.js';
+import { DurationDisplay } from './types/duration.js';
+import { AddressDisplay } from './types/address.js';
+import { GeolocationDisplay } from './types/geolocation.js';
+import { DegradedDisplay } from './types/degraded.js';
+import { CurrencyDisplay } from './types/currency.js';
 
 export interface FieldDisplayProps {
     field: FieldToolDefinition;

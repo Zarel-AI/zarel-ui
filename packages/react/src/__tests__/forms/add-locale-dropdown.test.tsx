@@ -7,8 +7,8 @@
 import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { AddLocaleDropdown, CURATED_LOCALES } from '../../forms/add-locale-dropdown';
-import { I18nProvider } from '../../i18n/i18n-provider';
+import { AddLocaleDropdown, CURATED_LOCALES } from '../../forms/add-locale-dropdown.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
 
 // PrimitivesProvider is auto-applied by setup.ts; we only need I18nProvider here.
 function wrap(ui: React.ReactElement): React.ReactElement {

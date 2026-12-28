@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { ReactNode } from 'react';
-import { PreferencesContext, type UserPreferences } from './preferences-context';
+import { PreferencesContext, type UserPreferences } from './preferences-context.js';
 
 export interface PreferencesProviderProps {
     value: UserPreferences;

@@ -14,14 +14,14 @@ import type { JSX } from 'react';
 // validator marks optional; an emptied box DROPS its key rather than storing `''`, because an empty
 // string is a string the boundary accepts — a blank street would be stored as present.
 
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { objectFromInput, stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
-import { FieldGroup } from './field-group';
-import { useCompositeValue } from './use-composite-value';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { objectFromInput, stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
+import { FieldGroup } from './field-group.js';
+import { useCompositeValue } from './use-composite-value.js';
 
 /** The declared keys, in reading order. */
 type AddressPart = 'street' | 'city' | 'state' | 'zip' | 'country';

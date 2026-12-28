@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { SortIndicator } from '../../sort/sort-indicator';
+import { SortIndicator } from '../../sort/sort-indicator.js';
 
 describe('<SortIndicator>', () => {
     it('renders nothing when dir is null', () => {

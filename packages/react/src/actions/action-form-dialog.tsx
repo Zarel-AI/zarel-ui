@@ -11,10 +11,11 @@
 
 import * as React from 'react';
 import type { UserVisibleActionTool } from '@zarel-ai/sdk';
-import { usePrimitives } from '../provider';
-import { EntityForm } from '../forms/entity-form';
-import type { SubmitFn } from '../forms/submit-fn';
-import type { ServerErrorMapper } from '../server-errors/types';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/index.js';
+import { EntityForm } from '../forms/entity-form.js';
+import type { SubmitFn } from '../forms/submit-fn.js';
+import type { ServerErrorMapper } from '../server-errors/types.js';
 
 export interface ActionFormDialogProps {
     action: UserVisibleActionTool;
@@ -29,9 +30,10 @@ export interface ActionFormDialogProps {
 
 export function ActionFormDialog(props: ActionFormDialogProps): React.JSX.Element {
     const { Dialog, DialogContent, DialogHeader, DialogTitle } = usePrimitives();
+    const { t } = useI18n();
     return (
         <Dialog open onOpenChange={(next) => { if (!next) props.onClose(); }}>
-            <DialogContent>
+            <DialogContent closeLabel={t('common.close')}>
                 <DialogHeader>
                     <DialogTitle>{props.action.description ?? props.action.name}</DialogTitle>
                 </DialogHeader>

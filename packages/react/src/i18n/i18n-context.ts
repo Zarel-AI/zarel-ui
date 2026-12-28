@@ -5,7 +5,7 @@
 // React.useContext on I18nContext directly.
 
 import { createContext } from 'react';
-import enCatalog from './messages.en.json';
+import type enCatalog from './messages.en.json';
 
 /**
  * Flat key → template map. Keys are dot-namespaced (e.g. `actions.confirmTitle`).

@@ -15,7 +15,7 @@ import type {
     StateMachineEdit,
     StateMachineLayout,
     TransitionEdit,
-} from '../forms/types';
+} from '../forms/types.js';
 
 const DEFAULT_NODE_WIDTH = 160;
 const DEFAULT_NODE_HEIGHT = 56;

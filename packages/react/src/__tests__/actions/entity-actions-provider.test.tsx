@@ -6,7 +6,7 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityActionsProvider, useEntityActions } from '../../index';
+import { EntityActionsProvider, useEntityActions } from '../../index.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
@@ -14,7 +14,7 @@ import {
     uninstallMockFetcher,
     makeAction,
     type MockActionsFetcher,
-} from './test-helpers';
+} from './test-helpers.js';
 
 function CustomBar(): React.JSX.Element {
     const ctx = useEntityActions();

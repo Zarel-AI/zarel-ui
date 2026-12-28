@@ -6,9 +6,9 @@
 
 import { test, expect } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { getDefaultConversationFetcher } from '../../conversation/conversation-fetcher';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { getDefaultConversationFetcher } from '../../conversation/conversation-fetcher.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
 
 test('uninstall unmounts the tree BEFORE it removes the fetcher', async () => {
     installMockConversationFetcher({ services: [{ name: 'svc-a', label: 'A' }] });

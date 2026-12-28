@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
 
 describe('compileFieldValidator — date', () => {
     it('accepts ISO strings and coerces to Date', () => {

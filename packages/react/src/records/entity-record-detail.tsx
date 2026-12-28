@@ -4,13 +4,13 @@
 
 import { useContext, useMemo } from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import { EntityContext, useEntityContext } from '../context/entity-context';
-import { EntityProvider } from '../context/entity-provider';
-import { FieldDisplay } from '../primitives/field-display';
-import { InlineAlert } from '../lib/inline-alert';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { useI18n } from '../i18n/use-i18n';
-import { useEntityRecord } from './use-entity-record';
+import { EntityContext, useEntityContext } from '../context/entity-context.js';
+import { EntityProvider } from '../context/entity-provider.js';
+import { FieldDisplay } from '../primitives/field-display.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useEntityRecord } from './use-entity-record.js';
 
 export interface EntityRecordDetailProps {
     entity: string;

@@ -4,9 +4,9 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { installMockConversationFetcher, uninstallMockConversationFetcher, type MockConversationFetcherHandle } from './mock-conversation-fetcher';
-import { installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher, type MockConversationFetcherHandle } from './mock-conversation-fetcher.js';
+import { installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

@@ -9,15 +9,14 @@
  * i18n.layout.
  */
 import * as React from 'react';
-import { ReactFlow, Background, Controls } from '@xyflow/react';
+import { ReactFlow, Background, Controls, Position } from '@xyflow/react';
 import type { Node, Edge, OnNodesChange } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { useI18n } from '../i18n/use-i18n';
+import { useI18n } from '../i18n/use-i18n.js';
 import type {
     StateMachineEdit,
     StateMachineLayout,
-} from '../forms/types';
-import { StateMachineGraphProvider, useStateMachineGraph, computeDagreLayout } from './state-machine-graph-context';
+} from '../forms/types.js';
+import { StateMachineGraphProvider, useStateMachineGraph, computeDagreLayout } from './state-machine-graph-context.js';
 
 export interface StateMachineViewerProps {
     readonly entity: string;
@@ -29,9 +28,48 @@ export interface StateMachineViewerProps {
     readonly onLayoutChange?: (layout: StateMachineLayout) => void;
 }
 
+function declaredLabel(i18n: unknown, locale: string): string | undefined {
+    const byLocale = i18n as Record<string, { label?: string } | undefined> | undefined;
+    return (byLocale != null && Object.prototype.hasOwnProperty.call(byLocale, locale) ? byLocale[locale] : undefined)?.label ?? byLocale?.['en']?.label;
+}
+
 function resolveStateLabel(state: { name: string; i18n: unknown }, locale: string): string {
-    const i18n = state.i18n as Record<string, { label?: string } | undefined>;
-    return (i18n != null && Object.prototype.hasOwnProperty.call(i18n, locale) ? i18n[locale] : undefined)?.label ?? i18n?.['en']?.label ?? state.name;
+    return declaredLabel(state.i18n, locale) ?? state.name;
+}
+
+/**
+ * The nodes. The layout runs left to right (`computeDagreLayout`), so a link leaves a node on its
+ * right and enters the next on its left; xyflow's default is top and bottom.
+ */
+export function viewerNodes(
+    states: StateMachineEdit['states'],
+    layout: StateMachineLayout,
+    locale: string,
+): Node[] {
+    return states.map((s) => ({
+        id: s.name,
+        type: 'default',
+        position: (Object.prototype.hasOwnProperty.call(layout.nodes, s.name) ? layout.nodes[s.name] : undefined) ?? { x: 0, y: 0 },
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
+        data: { label: resolveStateLabel(s, locale) },
+    }));
+}
+
+/**
+ * The links. A link carries a label only when its transition declares one: `from → to` repeats the
+ * two nodes it joins (in their names, beside nodes worded in the reader's language) and sits under them.
+ */
+export function viewerEdges(transitions: StateMachineEdit['transitions'], locale: string): Edge[] {
+    return transitions.map((t) => {
+        const label = declaredLabel(t.i18n, locale);
+        return {
+            id: t.id,
+            source: t.from,
+            target: t.to,
+            ...(label !== undefined ? { label } : {}),
+        };
+    });
 }
 
 export function StateMachineViewer(props: StateMachineViewerProps): React.ReactElement {
@@ -52,22 +90,12 @@ function StateMachineViewerBody(props: StateMachineViewerProps): React.ReactElem
     );
 
     const rfNodes: Node[] = React.useMemo(
-        () => edit.states.map((s) => ({
-            id: s.name,
-            type: 'default',
-            position: (Object.prototype.hasOwnProperty.call(layoutFallback.nodes, s.name) ? layoutFallback.nodes[s.name] : undefined) ?? { x: 0, y: 0 },
-            data: { label: resolveStateLabel(s, locale) },
-        })),
+        () => viewerNodes(edit.states, layoutFallback, locale),
         [edit.states, layoutFallback, locale],
     );
 
     const rfEdges: Edge[] = React.useMemo(
-        () => edit.transitions.map((t) => ({
-            id: t.id,
-            source: t.from,
-            target: t.to,
-            label: t.i18n ? resolveStateLabel({ name: `${t.from}→${t.to}`, i18n: t.i18n }, locale) : `${t.from} → ${t.to}`,
-        })),
+        () => viewerEdges(edit.transitions, locale),
         [edit.transitions, locale],
     );
 

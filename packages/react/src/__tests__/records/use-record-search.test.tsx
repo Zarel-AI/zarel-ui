@@ -13,10 +13,10 @@ import { describe, expect, it, afterEach, vi, type Mock } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { RecordData, RecordListResponse } from '@zarel-ai/sdk';
-import type { RecordsFetcher } from '../../records/records-fetcher';
-import { useRecordSearch } from '../../records/use-record-search';
-import { SchedulerProvider, createManualScheduler } from '../../scheduler';
-import { installMockSdk, uninstallMockSdk } from '../list/test-helpers';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
+import { useRecordSearch } from '../../records/use-record-search.js';
+import { SchedulerProvider, createManualScheduler } from '../../scheduler/index.js';
+import { installMockSdk, uninstallMockSdk } from '../list/test-helpers.js';
 
 function wrapper(client: QueryClient) {
     // The query each case searches is the hook's FIRST value, which a debounce answers at once, so
@@ -65,6 +65,95 @@ describe('useRecordSearch (QI-003)', () => {
             { id: 1, label: 'acme' },
             { id: 2, label: 'acorn' },
         ]);
+    });
+
+    it('finds a person by a part of their name, as any other display field (ADR-0153 Amendment 20)', async () => {
+        const sdk = installMockSdk({ list: listMock([{ id: 7, name: 'Maria Lopez' }]) });
+        const { result } = renderHook(
+            () => useRecordSearch('users', 'name', 'mari', { debounceMs: 0, cap: 10 }),
+            { wrapper: wrapper(client()) },
+        );
+        await waitFor(() => expect(result.current.results.length).toBe(1));
+        expect(sdk.list).toHaveBeenCalledWith('users', {
+            filters: { name: { op: 'contains', value: 'mari' } },
+            sort: [{ field: 'name', dir: 'asc' }],
+            limit: 11,
+        });
+        expect(result.current.results).toEqual([{ id: 7, label: 'Maria Lopez' }]);
+    });
+
+    describe('past the engine\'s limit for a search by a part (ADR-0153 Amendment 20)', () => {
+        const tooWide = (): Error => Object.assign(new Error('too many'), { name: 'ZarelAPIError', code: 'search_too_wide', status: 400 });
+
+        it('asks for the whole name next, finds it, and says the search by part was too wide', async () => {
+            const list = vi.fn<RecordsFetcher['list']>(async (_entity, query) => {
+                if ((query?.filters?.name as { op: string }).op === 'contains') throw tooWide();
+                return { records: [{ id: 7, name: 'Maria Lopez' }], total: 1 };
+            });
+            installMockSdk({ list });
+            const { result } = renderHook(() => useRecordSearch('users', 'name', 'Maria Lopez', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(result.current.results.length).toBe(1));
+            expect(list).toHaveBeenLastCalledWith('users', { filters: { name: { op: 'eq', value: 'Maria Lopez' } }, sort: [{ field: 'name', dir: 'asc' }], limit: 11 });
+            expect(result.current).toMatchObject({ isError: false, tooWide: true, results: [{ id: 7, label: 'Maria Lopez' }] });
+        });
+
+        it('says too wide, not an empty result, when the whole name finds nothing', async () => {
+            const list = vi.fn<RecordsFetcher['list']>(async (_entity, query) => {
+                if ((query?.filters?.name as { op: string }).op === 'contains') throw tooWide();
+                return { records: [], total: 0 };
+            });
+            installMockSdk({ list });
+            const { result } = renderHook(() => useRecordSearch('users', 'name', 'Mari', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(result.current.tooWide).toBe(true));
+            expect(result.current).toMatchObject({ isError: false, results: [] });
+        });
+
+        it('says to narrow the search, not that the search failed, when the whole value is refused as too wide too (a sealed field with no digest)', async () => {
+            const list = vi.fn<RecordsFetcher['list']>(async () => { throw tooWide(); });
+            installMockSdk({ list });
+            const { result } = renderHook(() => useRecordSearch('tasks', 'title', 'ab', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(result.current.tooWide).toBe(true));
+            expect(result.current).toMatchObject({ isError: false, wholeAnswered: false, results: [] });
+        });
+
+        it('does not ask the whole value again of a field it learned cannot answer it', async () => {
+            const list = vi.fn<RecordsFetcher['list']>(async () => { throw tooWide(); });
+            installMockSdk({ list });
+            const shared = client();
+            const first = renderHook(() => useRecordSearch('tasks', 'title', 'ab', { debounceMs: 0 }), { wrapper: wrapper(shared) });
+            await waitFor(() => expect(first.result.current.tooWide).toBe(true));
+            expect(list).toHaveBeenCalledTimes(2);
+            const second = renderHook(() => useRecordSearch('tasks', 'title', 'abc', { debounceMs: 0 }), { wrapper: wrapper(shared) });
+            await waitFor(() => expect(second.result.current.tooWide).toBe(true));
+            expect(list).toHaveBeenCalledTimes(3);
+            expect(second.result.current).toMatchObject({ wholeAnswered: false, results: [] });
+        });
+
+        it('says the whole name answered, when it was', async () => {
+            installMockSdk({ list: vi.fn<RecordsFetcher['list']>(async (_entity, query) => {
+                if ((query?.filters?.name as { op: string }).op === 'contains') throw tooWide();
+                return { records: [], total: 0 };
+            }) });
+            const { result } = renderHook(() => useRecordSearch('users', 'name', 'Mari', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(result.current.tooWide).toBe(true));
+            expect(result.current.wholeAnswered).toBe(true);
+        });
+
+        it('is a failed search, never an empty one, when the error is another, whether the part or the whole raised it', async () => {
+            const other = vi.fn<RecordsFetcher['list']>(async () => { throw new Error('boom'); });
+            installMockSdk({ list: other });
+            const first = renderHook(() => useRecordSearch('tasks', 'title', 'cd', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(first.result.current.isError).toBe(true));
+            expect(other).toHaveBeenCalledTimes(1);
+            const whole = vi.fn<RecordsFetcher['list']>(async (_entity, query) => {
+                if ((query?.filters?.title as { op: string }).op === 'contains') throw tooWide();
+                throw new Error('boom');
+            });
+            installMockSdk({ list: whole });
+            const second = renderHook(() => useRecordSearch('tasks', 'title', 'ef', { debounceMs: 0 }), { wrapper: wrapper(client()) });
+            await waitFor(() => expect(second.result.current.isError).toBe(true));
+            expect(second.result.current.tooWide).toBe(false);
+        });
     });
 
     it('does NOT search when the query is shorter than 2 characters', async () => {

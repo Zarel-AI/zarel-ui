@@ -4,12 +4,12 @@
 
 import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { useStateMachineDefinition } from '../../workflow/use-state-machine-definition';
+import { useStateMachineDefinition } from '../../workflow/use-state-machine-definition.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
     makeTransitionTool,
-} from './test-helpers';
+} from './test-helpers.js';
 
 const ordersStatus = makeTransitionTool({
     entity_name: 'orders',

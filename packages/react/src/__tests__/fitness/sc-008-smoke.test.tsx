@@ -3,10 +3,10 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput } from '../../primitives/field-input';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
-import { parseIssue } from '../../i18n/translate-issue';
-import { reports } from '../validation/constraint-checker-doubles';
+import { FieldInput } from '../../primitives/field-input.js';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
+import { parseIssue } from '../../i18n/translate-issue.js';
+import { reports } from '../validation/constraint-checker-doubles.js';
 
 // SC-008 — story-level smoke check covering the full intrinsic-property surface
 // in one render: required + compute + label + description + minLength=3.

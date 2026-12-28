@@ -5,8 +5,8 @@
  * `<AuthProvider>` renews it.
  */
 
-import type { AuthFetcher, AuthLoginResult } from './auth-fetcher';
-import { OidcError, type OidcClient } from './oidc-client';
+import type { AuthFetcher, AuthLoginResult } from './auth-fetcher.js';
+import { OidcError, type OidcClient } from './oidc-client.js';
 
 /** Where the provider sends a sign-in back to, on the application's own host. */
 export const CALLBACK_PATH = '/callback';

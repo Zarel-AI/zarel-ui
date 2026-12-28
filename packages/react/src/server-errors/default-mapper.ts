@@ -11,8 +11,8 @@
 //   4. anything else                                       → { message: String(err) }
 
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import type { ServerError, ServerErrorMapper } from './types';
-import { serverViolation } from './violation';
+import type { ServerError, ServerErrorMapper } from './types.js';
+import { serverViolation } from './violation.js';
 
 // Namespace import (vs. named import) so rollup CJS-interop can resolve the
 // ZarelAPIError constructor at bundle time when the SDK ships as CommonJS.

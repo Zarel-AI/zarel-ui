@@ -8,8 +8,8 @@
  */
 
 import * as React from 'react';
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
 
 export interface ActionPickerDialogProps {
     onClose: () => void;
@@ -22,7 +22,7 @@ export function ActionPickerDialog(props: ActionPickerDialogProps): React.JSX.El
     const { t } = useI18n();
     return (
         <Dialog open onOpenChange={(next) => { if (!next) props.onClose(); }}>
-            <DialogContent>
+            <DialogContent closeLabel={t('common.close')}>
                 <DialogHeader>
                     <DialogTitle>{t('actions.pickTitle')}</DialogTitle>
                 </DialogHeader>

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { numberFromInput, stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { numberFromInput, stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 /**
  * `currency` — first-class display + input, following the `reference` precedent rather

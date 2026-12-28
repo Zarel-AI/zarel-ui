@@ -22,11 +22,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput } from '../../../primitives/field-input';
-import { ReferenceInput } from '../../../primitives/types/reference-input';
-import { PrimitivesProvider } from '../../../provider';
-import type { CheckboxProps } from '../../../provider';
-import { testPrimitives } from '../../test-primitives';
+import { FieldInput } from '../../../primitives/field-input.js';
+import { ReferenceInput } from '../../../primitives/types/reference-input.js';
+import { PrimitivesProvider } from '../../../provider/index.js';
+import type { CheckboxProps } from '../../../provider/index.js';
+import { testPrimitives } from '../../test-primitives.js';
 
 const address: FieldToolDefinition = { name: 'billing', type: 'address', required: false, label: 'Billing address' };
 const point: FieldToolDefinition = { name: 'site', type: 'geolocation', required: false, label: 'Site' };

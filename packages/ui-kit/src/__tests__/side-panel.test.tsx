@@ -12,7 +12,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Check } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
-import { SidePanel, SidePanelItem, SidePanelSection } from '../components/side-panel';
+import { SidePanel, SidePanelItem, SidePanelSection } from '../components/side-panel.js';
 
 const LABELS = { expand: 'Expandir', collapse: 'Contraer' };
 
@@ -124,6 +124,32 @@ describe('SidePanelSection', () => {
         );
         expect(screen.queryByText('Recibos')).toBeNull();
         expect(screen.getByText('una fila')).toBeInTheDocument();
+    });
+});
+
+describe('SidePanelItem count', () => {
+    it('expanded, shows the number as a badge', () => {
+        render(<SidePanelItem label="Decisiones" collapsed={false} icon={Check} onSelect={vi.fn()} count={3} />);
+        expect(screen.getByTestId('side-panel-count')).toHaveTextContent('3');
+        expect(screen.queryByTestId('side-panel-count-dot')).toBeNull();
+    });
+
+    it('collapsed, shows a dot on the icon and keeps the number for assistive technology', () => {
+        render(<SidePanelItem label="Decisiones" collapsed icon={Check} onSelect={vi.fn()} count={3} />);
+        expect(screen.getByTestId('side-panel-count-dot')).toHaveTextContent('3');
+        expect(screen.queryByTestId('side-panel-count')).toBeNull();
+    });
+
+    it('shows nothing at zero or when absent', () => {
+        const { rerender } = render(<SidePanelItem label="Decisiones" collapsed={false} icon={Check} onSelect={vi.fn()} count={0} />);
+        expect(screen.queryByTestId('side-panel-count')).toBeNull();
+        rerender(<SidePanelItem label="Decisiones" collapsed icon={Check} onSelect={vi.fn()} />);
+        expect(screen.queryByTestId('side-panel-count-dot')).toBeNull();
+    });
+
+    it('reaches a caller\'s own render as part of the row', () => {
+        render(<SidePanelItem label="Decisiones" collapsed={false} count={2} render={(row) => <a href="/x" className={row.className({ isActive: false })}>{row.children}</a>} />);
+        expect(screen.getByRole('link')).toHaveTextContent('2');
     });
 });
 

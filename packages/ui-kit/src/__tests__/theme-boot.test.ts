@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { runInThisContext } from 'node:vm';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { themeBootScript, THEME_STORAGE_KEY, type Theme } from '../theme-boot';
+import { themeBootScript, THEME_STORAGE_KEY, type Theme } from '../theme-boot.js';
 
 // The boot script runs before first paint and must put on <html> exactly what
 // ThemeProvider's effect puts there after hydration: the class and `color-scheme`, from the

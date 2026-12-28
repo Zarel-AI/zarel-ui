@@ -36,8 +36,8 @@
  * row, so a refusal after a still-optimistic exchange jumped above it.
  */
 
-import { keptAs, reconcileTurns } from '../../conversation/reconcile-turns';
-import type { ConversationTurnView } from '../../conversation/types';
+import { keptAs, reconcileTurns } from '../../conversation/reconcile-turns.js';
+import type { ConversationTurnView } from '../../conversation/types.js';
 
 const server = (n: number, role: 'user' | 'assistant', content: string): ConversationTurnView =>
     ({ turnNumber: n, role, content });

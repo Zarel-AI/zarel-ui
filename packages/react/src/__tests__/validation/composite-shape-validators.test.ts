@@ -14,8 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import type { ZodTypeAny } from 'zod';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
-import { parseIssue } from '../../i18n/translate-issue';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
+import { parseIssue } from '../../i18n/translate-issue.js';
 
 const compile = (type: 'address' | 'geolocation', required: boolean): ZodTypeAny =>
     compileFieldValidator({ name: 'x', type, required, label: 'x' } as FieldToolDefinition);

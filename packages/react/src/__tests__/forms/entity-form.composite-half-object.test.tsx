@@ -10,9 +10,9 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FieldToolDefinition, RecordResponse } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
-import type { SubmitFn } from '../../index';
-import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk } from './test-helpers';
+import { EntityForm } from '../../index.js';
+import type { SubmitFn } from '../../index.js';
+import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk } from './test-helpers.js';
 
 const FIELDS: FieldToolDefinition[] = [
     ...TASKS_FIELDS,

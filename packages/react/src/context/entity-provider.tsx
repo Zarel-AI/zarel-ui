@@ -2,15 +2,15 @@
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityContext, type EntityProviderProps } from './entity-context';
-import { buildContextValue } from './build-context-value';
+import { EntityContext, type EntityProviderProps } from './entity-context.js';
+import { buildContextValue } from './build-context-value.js';
 
 // `AutoFetchProvider` is loaded lazily so that consumers who always supply
 // the `catalog` prop never trigger module resolution of
 // `@tanstack/react-query` (FR-D10). The auto-fetch chunk — including its
 // react-query import — is only fetched the first time the auto-fetch
 // branch renders.
-const AutoFetchProvider = React.lazy(() => import('./auto-fetch-provider'));
+const AutoFetchProvider = React.lazy(() => import('./auto-fetch-provider.js'));
 
 // Branch A: caller passes `catalog` directly. No react-query, no QueryClient
 // needed. Reference stability of `catalog` is intentionally NOT required

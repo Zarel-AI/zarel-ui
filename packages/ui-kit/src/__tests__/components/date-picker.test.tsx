@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
-import { DatePicker } from '../../components/date-picker';
+import { DatePicker } from '../../components/date-picker.js';
 
 describe('DatePicker', () => {
     it('renders the bound date as YYYY-MM-DD in the input', () => {

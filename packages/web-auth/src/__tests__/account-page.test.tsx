@@ -7,9 +7,9 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { AccountPage } from '../components/account-page';
-import { AccountRefusal, type AccountApi, type AccountMe } from '../account-api';
-import { renderForm } from './_primitives';
+import { AccountPage } from '../components/account-page.js';
+import { AccountRefusal, type AccountApi, type AccountMe } from '../account-api.js';
+import { renderForm } from './_primitives.js';
 
 const ME: AccountMe = { name: 'ana@acme.test', locale: 'en', language: '', password: true, upstreams: [], recovery: { enabled: true, kinds: ['email'] }, returnTo: null, branding: { displayName: 'Acme', logoUrl: null, accentColor: null } };
 

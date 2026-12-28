@@ -11,9 +11,9 @@
 // exactly that construct to decide which catalog entries are live; a table of bare key strings
 // would read as five dead keys and fail that gate.
 
-import type { LibraryMessageKey } from '../i18n/i18n-context';
-import { issue } from './issue-encoding';
-import type { FieldConstraintViolation } from './field-constraint-checker';
+import type { LibraryMessageKey } from '../i18n/i18n-context.js';
+import { issue } from './issue-encoding.js';
+import type { FieldConstraintViolation } from './field-constraint-checker.js';
 
 type Encode = (violation: FieldConstraintViolation) => string;
 

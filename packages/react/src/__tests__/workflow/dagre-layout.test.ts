@@ -3,8 +3,8 @@
 // Spec 017 / M6 / T024 — pure dagre wrapper tests.
 
 import { describe, test, expect } from 'vitest';
-import { layoutGraph } from '../../workflow/layout/dagre-layout';
-import type { WorkflowStateNode, WorkflowTransitionEdge } from '../../workflow/types';
+import { layoutGraph } from '../../workflow/layout/dagre-layout.js';
+import type { WorkflowStateNode, WorkflowTransitionEdge } from '../../workflow/types.js';
 
 function n(id: string): WorkflowStateNode {
     return { id, label: id, isActive: false, emphasis: 'normal' };

@@ -13,8 +13,8 @@ import {
     StateMachineGraphProvider,
     useStateMachineGraph,
     computeDagreLayout,
-} from '../../graph/state-machine-graph-context';
-import type { StateEdit, TransitionEdit, StateMachineEdit, LocalizedContent } from '../../forms/types';
+} from '../../graph/state-machine-graph-context.js';
+import type { StateEdit, TransitionEdit, StateMachineEdit, LocalizedContent } from '../../forms/types.js';
 
 const SEED: StateMachineEdit = {
     entity_name: 'orders',

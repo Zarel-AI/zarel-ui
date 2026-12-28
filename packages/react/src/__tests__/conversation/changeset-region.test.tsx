@@ -6,11 +6,11 @@
 import { useState } from 'react';
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import type { I18nContextValue } from '../../i18n/i18n-context';
-import { installMockConversationFetcher, uninstallMockConversationFetcher, type MockConversationFetcherHandle } from './mock-conversation-fetcher';
-import { installMockChangesetFetcher, uninstallMockChangesetFetcher, DEFAULT_VIEW } from './mock-changeset-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher, type MockConversationFetcherHandle } from './mock-conversation-fetcher.js';
+import { installMockChangesetFetcher, uninstallMockChangesetFetcher, DEFAULT_VIEW } from './mock-changeset-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

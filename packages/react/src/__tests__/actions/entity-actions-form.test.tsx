@@ -9,7 +9,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ZarelAPIError } from '@zarel-ai/sdk';
 import type { UserToolCatalog, ActionDispatchSuccessResponse } from '@zarel-ai/sdk';
-import { EntityActions, setDefaultEntityCatalogFetcher, setDefaultRecordsFetcher } from '../../index';
+import { EntityActions, setDefaultEntityCatalogFetcher, setDefaultRecordsFetcher } from '../../index.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
@@ -17,7 +17,7 @@ import {
     uninstallMockFetcher,
     makeAction,
     type MockActionsFetcher,
-} from './test-helpers';
+} from './test-helpers.js';
 
 function catalogOf(actions: ReadonlyArray<ReturnType<typeof makeAction>>): UserToolCatalog {
     const catalog = buildCatalogWithActions([...actions]);

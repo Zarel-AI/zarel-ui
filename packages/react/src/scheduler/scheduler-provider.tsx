@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { createContext, useContext, type ReactNode } from 'react';
-import type { Scheduler } from './scheduler';
-import { browserScheduler } from './browser-scheduler';
+import type { Scheduler } from './scheduler.js';
+import { browserScheduler } from './browser-scheduler.js';
 
 const SchedulerContext = createContext<Scheduler | null>(null);
 

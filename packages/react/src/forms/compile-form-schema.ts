@@ -15,8 +15,8 @@
 
 import { z } from 'zod';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../validation/compile-field-validator';
-import type { FieldConstraintChecker } from '../validation/field-constraint-checker';
+import { compileFieldValidator } from '../validation/compile-field-validator.js';
+import type { FieldConstraintChecker } from '../validation/field-constraint-checker.js';
 
 /**
  * `checkConstraints` is the injected constraint predicate (spec

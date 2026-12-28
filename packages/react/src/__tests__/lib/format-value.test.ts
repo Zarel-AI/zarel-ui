@@ -15,7 +15,7 @@ import {
     formatCalendarPeriod,
     formatMillisecondSpan,
     millisecondUnitLabel,
-} from '../../lib/format-value';
+} from '../../lib/format-value.js';
 
 const time = (hours: number, minutes: number, seconds = 0, milliseconds = 0): Parameters<typeof formatTimeOfDay>[0] =>
     ({ hours, minutes, seconds, milliseconds });

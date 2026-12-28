@@ -9,10 +9,10 @@ import type { FieldToolDefinition, UserToolCatalog } from '@zarel-ai/sdk';
 import {
     EntityProvider,
     setDefaultEntityCatalogFetcher,
-} from '../../index';
-import { setDefaultRecordsFetcher, type RecordsFetcher } from '../../records/records-fetcher';
-import { FieldConstraintProvider } from '../../validation/field-constraint-provider';
-import type { FieldConstraintChecker } from '../../validation/field-constraint-checker';
+} from '../../index.js';
+import { setDefaultRecordsFetcher, type RecordsFetcher } from '../../records/records-fetcher.js';
+import { FieldConstraintProvider } from '../../validation/field-constraint-provider.js';
+import type { FieldConstraintChecker } from '../../validation/field-constraint-checker.js';
 
 export const TASKS_FIELDS: FieldToolDefinition[] = [
     {

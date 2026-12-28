@@ -3,9 +3,9 @@
 import { describe, it, expect } from 'vitest';
 import { z } from 'zod';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
-import { parseIssue } from '../../i18n/translate-issue';
-import { reports } from './constraint-checker-doubles';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
+import { parseIssue } from '../../i18n/translate-issue.js';
+import { reports } from './constraint-checker-doubles.js';
 
 describe('compileFieldValidator — extension and structured issue emission', () => {
     it('extend hook composes with built-in rules (covers spec scenario 4)', () => {

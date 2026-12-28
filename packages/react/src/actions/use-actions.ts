@@ -22,7 +22,7 @@
 
 import { useMemo } from 'react';
 import type { UserVisibleActionTool } from '@zarel-ai/sdk';
-import { useEntityContext } from '../context/entity-context';
+import { useEntityContext } from '../context/entity-context.js';
 
 export interface UseActionsResult {
     actions: ReadonlyArray<UserVisibleActionTool>;

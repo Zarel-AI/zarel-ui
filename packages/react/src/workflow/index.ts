@@ -7,24 +7,24 @@
  * NOT re-exported. `@xyflow/react` and `dagre` likewise stay private — see
  * `contracts/component-public-surface.md`.
  */
-export { WorkflowGraph } from './workflow-graph';
-export type { WorkflowGraphProps } from './workflow-graph';
+export { WorkflowGraph } from './workflow-graph.js';
+export type { WorkflowGraphProps } from './workflow-graph.js';
 
-export { EntityRecordWorkflow } from './entity-record-workflow';
-export type { EntityRecordWorkflowProps } from './entity-record-workflow';
+export { EntityRecordWorkflow } from './entity-record-workflow.js';
+export type { EntityRecordWorkflowProps } from './entity-record-workflow.js';
 
 export {
     WorkflowGraphProvider,
     useWorkflowGraph,
-} from './workflow-graph-provider';
-export type { WorkflowGraphProviderProps } from './workflow-graph-provider';
+} from './workflow-graph-provider.js';
+export type { WorkflowGraphProviderProps } from './workflow-graph-provider.js';
 
-export { useStateMachineDefinition } from './use-state-machine-definition';
-export type { StateMachineDefinitionResult } from './use-state-machine-definition';
+export { useStateMachineDefinition } from './use-state-machine-definition.js';
+export type { StateMachineDefinitionResult } from './use-state-machine-definition.js';
 
 export type {
     EmphasisClass,
     WorkflowStateNode,
     WorkflowTransitionEdge,
     WorkflowGraphData,
-} from './types';
+} from './types.js';

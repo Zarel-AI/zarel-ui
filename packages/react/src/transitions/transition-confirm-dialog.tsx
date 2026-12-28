@@ -18,9 +18,9 @@
 
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import { usePrimitives } from '../provider';
-import { InlineAlert } from '../lib/inline-alert';
-import { useI18n } from '../i18n/use-i18n';
+import { usePrimitives } from '../provider/index.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { useI18n } from '../i18n/use-i18n.js';
 
 export interface TransitionConfirmDialogProps {
     open: boolean;
@@ -41,14 +41,16 @@ export function TransitionConfirmDialog(props: TransitionConfirmDialogProps): Re
     const [submitting, setSubmitting] = React.useState(false);
     const [localError, setLocalError] = React.useState<string | null>(null);
 
-    // Reset state when dialog opens for a new transition
-    React.useEffect(() => {
+    // A dialog that opens, or turns to another decision while open, starts clean in the render that shows it.
+    const [shown, setShown] = React.useState({ open: props.open, preview: props.preview, mode: props.mode });
+    if (shown.open !== props.open || shown.preview !== props.preview || shown.mode !== props.mode) {
+        setShown({ open: props.open, preview: props.preview, mode: props.mode });
         if (props.open) {
             setText('');
             setSubmitting(false);
             setLocalError(null);
         }
-    }, [props.open, props.preview, props.mode]);
+    }
 
     const trimmed = text.trim();
     const reasonMissing = props.requiresReason && trimmed.length === 0;
@@ -97,7 +99,7 @@ export function TransitionConfirmDialog(props: TransitionConfirmDialogProps): Re
                 if (!next && !submitting) props.onClose();
             }}
         >
-            <DialogContent>
+            <DialogContent closeLabel={t('common.close')}>
                 <DialogHeader>
                     <DialogTitle>{title}</DialogTitle>
                     <DialogDescription>

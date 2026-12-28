@@ -4,9 +4,9 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityForm, EntityFormProvider } from '../../index';
-import { DefaultFormLayout } from '../../forms/default-form-layout';
-import { RenderEnv, installMockSdk, uninstallMockSdk, buildCatalog, type MockSdk } from './test-helpers';
+import { EntityForm, EntityFormProvider } from '../../index.js';
+import { DefaultFormLayout } from '../../forms/default-form-layout.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk, buildCatalog, type MockSdk } from './test-helpers.js';
 
 /**
  * The default submit writes through the bare `/runtime/records` surface, which refuses a

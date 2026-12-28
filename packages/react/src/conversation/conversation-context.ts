@@ -3,7 +3,7 @@
 // Sub-spec E — internal conversation context. Read via useConversation(); thrown if absent.
 
 import { createContext } from 'react';
-import type { ConfirmationDecision, ConnectionRequiredView, ConversationStatus, ConversationTurnView, LlmServiceOption, PendingConfirmationView } from './types';
+import type { ConfirmationDecision, ConnectionRequiredView, ConversationStatus, ConversationTurnView, LlmServiceOption, PendingConfirmationView } from './types.js';
 
 export interface ConversationContextValue {
     status: ConversationStatus;

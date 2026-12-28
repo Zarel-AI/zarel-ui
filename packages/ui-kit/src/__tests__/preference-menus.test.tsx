@@ -9,7 +9,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { LanguageMenu, ThemeMenu } from '../components/preference-menus';
+import { LanguageMenu, ThemeMenu } from '../components/preference-menus.js';
 
 const LABELS = { trigger: 'Tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema' };
 

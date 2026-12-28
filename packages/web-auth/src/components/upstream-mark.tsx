@@ -5,7 +5,7 @@
 // own mark; an installation's Zarel and a generic OpenID Connect provider carry none.
 
 import * as React from 'react';
-import type { UpstreamKind } from '../sign-in-transport';
+import type { UpstreamKind } from '../sign-in-transport.js';
 
 /** Google's "G", in its four colours, as its sign-in branding guidelines draw it. */
 function GoogleMark(): React.JSX.Element {

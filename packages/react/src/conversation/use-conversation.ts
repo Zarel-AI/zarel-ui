@@ -3,7 +3,7 @@
 // Sub-spec E — the public conversation hook. Throws if used outside <ConversationProvider>.
 
 import { useContext } from 'react';
-import { ConversationContext, type ConversationContextValue } from './conversation-context';
+import { ConversationContext, type ConversationContextValue } from './conversation-context.js';
 
 export type UseConversationReturn = ConversationContextValue;
 

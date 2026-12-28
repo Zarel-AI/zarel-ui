@@ -9,12 +9,12 @@ import { act, render, screen, type RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { FieldToolDefinition, RecordData, RecordListResponse } from '@zarel-ai/sdk';
-import type { RecordsFetcher } from '../../records/records-fetcher';
-import { ReferenceInput } from '../../primitives/types/reference-input';
-import { SEARCH_DEBOUNCE_MS } from '../../records/use-record-search';
-import { createManualScheduler, type ManualScheduler } from '../../scheduler';
-import { installMockSdk, uninstallMockSdk } from '../list/test-helpers';
-import { testWrapper } from '../test-wrapper';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
+import { ReferenceInput } from '../../primitives/types/reference-input.js';
+import { SEARCH_DEBOUNCE_MS } from '../../records/use-record-search.js';
+import { createManualScheduler, type ManualScheduler } from '../../scheduler/index.js';
+import { installMockSdk, uninstallMockSdk } from '../list/test-helpers.js';
+import { testWrapper } from '../test-wrapper.js';
 
 // The search's debounce runs on this scheduler, and each case moves it past the window by hand.
 let scheduler: ManualScheduler;
@@ -111,6 +111,37 @@ describe('ReferenceInput — single', () => {
         await userEvent.type(input, 'zz');
         await debounced();
         expect(await screen.findByText('No matches')).toBeInTheDocument();
+    });
+
+    // Past the engine's limit for a search by a part, the person is told to type the whole name: not "No matches".
+    it('tells a person to narrow the search, not that it failed, when no whole value is answered either', async () => {
+        const tooWide = Object.assign(new Error('too many'), { name: 'ZarelAPIError', code: 'search_too_wide', status: 400 });
+        installMockSdk({ list: vi.fn<RecordsFetcher['list']>(async () => { throw tooWide; }) });
+        renderWithClient(<ReferenceInput id="f" field={field} label="Owner" value={undefined} onChange={() => {}} />);
+        const input = screen.getByRole('combobox');
+        await userEvent.click(input);
+        await userEvent.type(input, 'zz');
+        await debounced();
+        expect(await screen.findByText('This search reaches too many records. Narrow your search.')).toBeInTheDocument();
+        expect(screen.queryByText(/Type the whole name/)).not.toBeInTheDocument();
+        expect(screen.queryByText('No matches')).not.toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('tells a person to type the whole name when the search by part is too wide and the whole name found nothing', async () => {
+        const tooWide = Object.assign(new Error('too many'), { name: 'ZarelAPIError', code: 'search_too_wide', status: 400 });
+        installMockSdk({ list: vi.fn<RecordsFetcher['list']>(async (_entity, query) => {
+            if ((query?.filters?.plan_code as { op: string }).op === 'contains') throw tooWide;
+            return { records: [], total: 0 };
+        }) });
+        renderWithClient(<ReferenceInput id="f" field={field} label="Owner" value={undefined} onChange={() => {}} />);
+        const input = screen.getByRole('combobox');
+        await userEvent.click(input);
+        await userEvent.type(input, 'zz');
+        await debounced();
+        expect(await screen.findByText(/too many to search by part of a name/)).toBeInTheDocument();
+        expect(screen.queryByText('No matches')).not.toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 
     // A search that cannot run must not read as a search that found nothing.

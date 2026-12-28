@@ -9,7 +9,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { RecordListParams, RecordListResponse } from '@zarel-ai/sdk';
-import { requireDefaultRecordsFetcher } from '../records/records-fetcher';
+import { requireDefaultRecordsFetcher } from '../records/records-fetcher.js';
 
 export interface UseEntityRecordsOptions {
     enabled?: boolean;

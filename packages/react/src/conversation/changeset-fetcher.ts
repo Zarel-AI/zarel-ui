@@ -6,7 +6,7 @@
 // supplies the implementation over its SDK client; the library constructs no
 // transport of its own (ADR-0093 / QI-001).
 
-import type { ApplyOutcome, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunStartOutcome, DryRunView } from './types';
+import type { ApplyOutcome, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunStartOutcome, DryRunView } from './types.js';
 
 export interface ChangesetFetcher {
     /**

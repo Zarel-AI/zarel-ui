@@ -22,16 +22,16 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import type { ApprovalRequestItem } from '@zarel-ai/sdk';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { InlineAlert } from '../lib/inline-alert';
-import { useI18n } from '../i18n/use-i18n';
-import { EntityContext } from '../context/entity-context';
-import { formatDateTime } from '../lib/format-value';
-import { TransitionDecision, canResolveRequest } from './transition-decision';
-import { useApprovalRequests } from './hooks/use-approval-requests';
-import { approvalRequestChange, approvalRequestTarget, approvalRequestEntity, approvalRequestRoles } from './approval-request-subject';
-import { useRequestWording } from './approval-request-wording';
-import { ApprovalRequestValues } from './approval-request-values';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { EntityContext } from '../context/entity-context.js';
+import { formatDateTime } from '../lib/format-value.js';
+import { useContractWording } from '../context/use-contract-wording.js';
+import { TransitionDecision, canResolveRequest } from './transition-decision.js';
+import { useApprovalRequests } from './hooks/use-approval-requests.js';
+import { approvalRequestChange, approvalRequestTarget, approvalRequestEntity, approvalRequestRoles } from './approval-request-subject.js';
+import { ApprovalRequestValues } from './approval-request-values.js';
 
 export interface ApprovalRequestQueueProps {
     /** When true, shows ALL pending requests; non-resolvable rows render disabled. Default false. */
@@ -60,7 +60,7 @@ function columnLabel(t: ReturnType<typeof useI18n>['t'], column: QueueColumn): s
 
 export function ApprovalRequestQueue(props: ApprovalRequestQueueProps): React.JSX.Element {
     const { t, locale, timeZone } = useI18n();
-    const wording = useRequestWording();
+    const wording = useContractWording();
     const ctx = React.useContext(EntityContext);
     const [showAll, setShowAll] = React.useState(props.showAll ?? false);
     // MEMOISED, and the `?? []` is why. A fresh `[]` on every render where the context carries no

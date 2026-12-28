@@ -15,9 +15,9 @@
 
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator, toConstrainedField } from '../../validation/compile-field-validator';
-import { deferAllConstraints, deferredRules } from '../../validation/field-constraint-checker';
-import { parseIssue } from '../../i18n/translate-issue';
+import { compileFieldValidator, toConstrainedField } from '../../validation/compile-field-validator.js';
+import { deferAllConstraints, deferredRules } from '../../validation/field-constraint-checker.js';
+import { parseIssue } from '../../i18n/translate-issue.js';
 import {
     acceptsEverything,
     defers,
@@ -25,7 +25,7 @@ import {
     reports,
     reportsAndDefers,
     type RecordedCall,
-} from './constraint-checker-doubles';
+} from './constraint-checker-doubles.js';
 
 function field(overrides: Partial<FieldToolDefinition> = {}): FieldToolDefinition {
     return { name: 'f', type: 'string', required: false, ...overrides } as FieldToolDefinition;

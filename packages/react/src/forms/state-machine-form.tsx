@@ -9,16 +9,16 @@
  * route).
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { InlineAlert } from '../lib/inline-alert';
-import { StateMachineViewer } from '../graph/state-machine-viewer';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { StateMachineViewer } from '../graph/state-machine-viewer.js';
 import {
     StateMachineFormProvider,
     useStateMachineForm,
     type StateMachineSubmitFn,
-} from './state-machine-form-provider';
-import type { StateMachineEdit, StateEdit, TransitionEdit } from './types';
+} from './state-machine-form-provider.js';
+import type { StateMachineEdit, StateEdit, TransitionEdit } from './types.js';
 
 export interface StateMachineFormProps {
     readonly entity: string;

@@ -6,8 +6,8 @@
 // Sets aria-sort on the host <th> per WAI-ARIA Authoring Practices.
 
 import type { SortDir, SortSpec } from '@zarel-ai/sdk';
-import { deriveNextSort } from './derive-next-sort';
-import { SortIndicator } from './sort-indicator';
+import { deriveNextSort } from './derive-next-sort.js';
+import { SortIndicator } from './sort-indicator.js';
 
 export interface SortHeaderProps {
     fieldName: string;

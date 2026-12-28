@@ -9,12 +9,12 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import { useQuery } from '@tanstack/react-query';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher';
-import { isOk, type Flow } from '../fetchers/schemas';
-import { ResourceLoadError } from '../forms/resource-load-error';
-import { resolveLabel } from '../i18n/locale-resolution';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher.js';
+import { isOk, type Flow } from '../fetchers/schemas/index.js';
+import { ResourceLoadError } from '../forms/resource-load-error.js';
+import { resolveLabel } from '../i18n/locale-resolution.js';
 
 export interface FlowListProps {
     onSelect?: (flowName: string) => void;
@@ -77,7 +77,7 @@ export function FlowList(props: FlowListProps): React.ReactElement {
                                 <button type="button" onClick={() => props.onSelect?.(flow.name)}>
                                     <strong>{label}</strong>
                                     {label !== flow.name && <code>{flow.name}</code>}
-                                    <span data-testid={`flow-list-step-count-${flow.name}`}>{(flow.steps ?? []).length} steps</span>
+                                    <span data-testid={`flow-list-step-count-${flow.name}`}>{(flow.steps ?? []).length === 1 ? t('flows.list.stepCount.one') : t('flows.list.stepCount.other', { count: (flow.steps ?? []).length })}</span>
                                 </button>
                             </li>
                         );

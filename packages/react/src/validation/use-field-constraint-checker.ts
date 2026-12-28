@@ -8,8 +8,8 @@
 // the disclosure on the field. The absence is visible on screen instead of silent.
 
 import { useContext } from 'react';
-import { FieldConstraintContext } from './field-constraint-context';
-import { deferAllConstraints, type FieldConstraintChecker } from './field-constraint-checker';
+import { FieldConstraintContext } from './field-constraint-context.js';
+import { deferAllConstraints, type FieldConstraintChecker } from './field-constraint-checker.js';
 
 export function useFieldConstraintChecker(): FieldConstraintChecker {
     return useContext(FieldConstraintContext) ?? deferAllConstraints;

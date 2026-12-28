@@ -3,7 +3,7 @@
 // A tenant's accent (moved from the Desk, spec-052 QI-004): never applied unless it is a `#rrggbb`.
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { applyAccent, buildBrandingCss, isValidHex, BRANDING_STYLE_ID } from '../tokens/tenant-accent';
+import { applyAccent, buildBrandingCss, isValidHex, BRANDING_STYLE_ID } from '../tokens/tenant-accent.js';
 
 describe('isValidHex', () => {
     it('accepts a 6-digit hex', () => {

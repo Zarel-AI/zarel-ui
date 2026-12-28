@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { JSX } from 'react';
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { EM_DASH } from '../../lib/format-value';
-import { useI18n } from '../../i18n/use-i18n';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 export function BooleanDisplay({ field: _field, value, className }: PerTypeDisplayProps): JSX.Element {
     const { Badge } = usePrimitives();

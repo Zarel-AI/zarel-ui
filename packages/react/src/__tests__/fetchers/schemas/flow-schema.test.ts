@@ -7,8 +7,8 @@
  * a trigger, steps identified by name that state their input, and the row's bookkeeping.
  */
 import { describe, expect, it } from 'vitest';
-import { parseWith, isOk, isErr } from '../../../fetchers/schemas';
-import { flowListSchema, flowDetailSchema, flowSchema } from '../../../fetchers/schemas/flow-schema';
+import { parseWith, isOk, isErr } from '../../../fetchers/schemas/index.js';
+import { flowListSchema, flowDetailSchema, flowSchema } from '../../../fetchers/schemas/flow-schema.js';
 import flowsList from '../../../fetchers/__fixtures__/flows-list.json';
 import flowsDetail from '../../../fetchers/__fixtures__/flows-detail.json';
 

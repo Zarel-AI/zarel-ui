@@ -7,11 +7,11 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { UpstreamChoices } from '../components/upstream-choices';
-import { upstreamNoticeOf } from '../components/upstream-notice';
-import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages';
-import { SignInRefusal } from '../sign-in-transport';
-import { renderForm } from './_primitives';
+import { UpstreamChoices } from '../components/upstream-choices.js';
+import { upstreamNoticeOf } from '../components/upstream-notice.js';
+import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
+import { SignInRefusal } from '../sign-in-transport.js';
+import { renderForm } from './_primitives.js';
 
 const UPSTREAMS = [{ name: 'zarel', label: 'Zarel' }, { name: 'google', label: 'Google' }];
 

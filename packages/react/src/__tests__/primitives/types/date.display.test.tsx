@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { I18nProvider } from '../../../i18n/i18n-provider';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { I18nProvider } from '../../../i18n/i18n-provider.js';
 
 const dueField: FieldToolDefinition = {
     name: 'due_date',

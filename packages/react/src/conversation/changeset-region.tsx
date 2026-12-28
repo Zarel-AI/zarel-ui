@@ -11,13 +11,13 @@
 // fetcher; the library opens no transport (ADR-0093).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePrimitives } from '../provider';
-import { useScheduler } from '../scheduler';
-import { useI18n } from '../i18n/use-i18n';
-import { useConversation } from './use-conversation';
-import { getDefaultChangesetFetcher } from './changeset-fetcher';
-import { CheckLabelsEditor, isUnlabelled } from './check-labels-editor';
-import type { ApplyOutcome, ChangesetChange, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunView } from './types';
+import { usePrimitives } from '../provider/index.js';
+import { useScheduler } from '../scheduler/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useConversation } from './use-conversation.js';
+import { getDefaultChangesetFetcher } from './changeset-fetcher.js';
+import { CheckLabelsEditor, isUnlabelled } from './check-labels-editor.js';
+import type { ApplyOutcome, ChangesetChange, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunView } from './types.js';
 
 const KIND_SYMBOL: Record<ChangesetChange['kind'], string> = {
     add: '+',
@@ -45,6 +45,14 @@ function dryRunSettled(dryRun: DryRunState): boolean {
     return dryRun.unread || (dryRun.report !== null && dryRun.report.status !== 'running');
 }
 
+/** What the region last asked to show: a change of any of them is a new read. */
+interface AskedFor {
+    readonly id: string | null;
+    readonly epoch: number;
+    readonly reloads: number;
+    readonly fetcher: ReturnType<typeof getDefaultChangesetFetcher>;
+}
+
 export function ChangesetRegion(): React.JSX.Element | null {
     const { Button } = usePrimitives();
     const scheduler = useScheduler();
@@ -61,7 +69,6 @@ export function ChangesetRegion(): React.JSX.Element | null {
     const [loading, setLoading] = useState(false);
     // Bumped only by the person's Retry: the one other thing that refetches.
     const [reloads, setReloads] = useState(0);
-    const lastFetchedIdRef = useRef<string | null>(null);
     const [dryRun, setDryRun] = useState<DryRunState | null>(null);
     const [dryRunError, setDryRunError] = useState<string | null>(null);
     // A label form holds words not yet saved: an apply would publish the changeset's, not those.
@@ -74,29 +81,32 @@ export function ChangesetRegion(): React.JSX.Element | null {
     // that settles after a re-stage lets go of the replay it started instead of showing it.
     const draftGenerationRef = useRef(0);
 
+    // What the display below was last asked to be of. A change is answered in the render that brings it, before anything
+    // stale is painted: a new TARGET id (or none) drops the old view, so a stale apply button can't be clicked during the
+    // async refetch, and a fresh staging turn (epoch bump) supersedes any prior error/re-stage notice. The id-only re-seed
+    // transition (no epoch bump) deliberately keeps the notice.
+    const targetId = fetcher ? activeChangesetId || null : null;
+    const [asked, setAsked] = useState<AskedFor>({ id: null, epoch: changesetEpoch, reloads, fetcher });
+    if (asked.id !== targetId || asked.epoch !== changesetEpoch || asked.reloads !== reloads || asked.fetcher !== fetcher) {
+        setAsked({ id: targetId, epoch: changesetEpoch, reloads, fetcher });
+        if (asked.id !== targetId) setView(null);
+        if (asked.epoch !== changesetEpoch) setInlineError(null);
+        setLoadFailed(false);
+        setLoading(targetId !== null);
+    }
+
     // Fetch (or refetch) the active changeset for display — ONCE per id, per epoch and per Retry,
     // and on nothing else: the id changes on a stage / re-seed, and `changesetEpoch` bumps when a
     // follow-up turn re-stages into the SAME id (FR-008), so the rendered delta never goes stale.
     // Nothing that only renders (a translation, a callback) may sit in these dependencies: an
     // effect that re-runs on a render its own `setView` causes fetches in a loop. A
-    // changeset that is no longer pending resolves `{ gone: true }` → the region clears. A new
-    // TARGET id drops the old view first so a stale apply button can't be clicked during the
-    // async refetch.
+    // changeset that is no longer pending resolves `{ gone: true }` → the region clears.
     useEffect(() => {
-        if (!activeChangesetId || !fetcher) {
-            setView(null);
-            lastFetchedIdRef.current = null;
-            return;
-        }
-        if (lastFetchedIdRef.current !== activeChangesetId) setView(null);
-        lastFetchedIdRef.current = activeChangesetId;
-        setLoadFailed(false);
-        setLoading(true);
+        if (!activeChangesetId || !fetcher) return;
         let cancelled = false;
         // NB: `inlineError` is NOT cleared here — a staleness re-stage re-points
         // the region at the re-seeded id (re-runs this effect) yet must keep its
-        // "re-staged on v{n}" notice. It is cleared on a NEW turn (epoch effect
-        // below) and at the start of each apply/discard.
+        // "re-staged on v{n}" notice. It is cleared on a NEW turn (the epoch, above) and at the start of each apply/discard.
         void (async (): Promise<void> => {
             try {
                 const result = await fetcher.get(activeChangesetId);
@@ -120,13 +130,6 @@ export function ChangesetRegion(): React.JSX.Element | null {
             cancelled = true;
         };
     }, [activeChangesetId, changesetEpoch, reloads, fetcher, clearChangeset]);
-
-    // A fresh staging turn (epoch bump) supersedes any prior error/re-stage
-    // notice. The id-only re-seed transition (no epoch bump) deliberately keeps
-    // the notice; this effect does not run then.
-    useEffect(() => {
-        setInlineError(null);
-    }, [changesetEpoch]);
 
     // A dry run measures one draft: a turn that re-stages (epoch), a re-seed or a cleared changeset
     // (id) makes its report about a draft the region no longer shows, so it goes, and a replay still

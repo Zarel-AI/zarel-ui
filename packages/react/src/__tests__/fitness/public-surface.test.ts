@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { moduleNamed } from '../test-helpers.js';
 
 // SC-011 (M1) + SC-020 (M2): assert that src/index.ts exports exactly the
 // public surface listed in design §5.1 / contracts/components-public-api.md.
@@ -31,6 +32,8 @@ const EXPECTED_RUNTIME_EXPORTS = new Set([
     // spec-036 / ADR-0093 — primitive injection provider
     'PrimitivesProvider',
     'usePrimitives',
+    // A schedule's cron in words
+    'CronText', 'describeCron',
     // Time, injected
     'SchedulerProvider',
     'useScheduler',
@@ -130,6 +133,14 @@ const EXPECTED_RUNTIME_EXPORTS = new Set([
     'RoleDetail',
     // Spec-044 US3 — State Machines (T078-T082)
     'StateMachineViewer',
+    'FlowGraph',
+    'usePendingDecisions',
+    'PENDING_APPROVAL_REQUESTS_KEY',
+    'PENDING_PUBLICATIONS_KEY',
+    'setDefaultPendingDecisionsFetcher',
+    'getDefaultPendingDecisionsFetcher',
+    'requireDefaultPendingDecisionsFetcher',
+    'flowGraphModel',
     'StateMachineGraphProvider',
     'useStateMachineGraph',
     'computeDagreLayout',
@@ -170,6 +181,9 @@ const EXPECTED_RUNTIME_EXPORTS = new Set([
     'Conversation',
     'ConversationProvider',
     'useConversation',
+    'AskAssistant',
+    'setDefaultAskAssistantFetcher',
+    'getDefaultAskAssistantFetcher',
     'setDefaultConversationFetcher',
     'getDefaultConversationFetcher',
     // The one mapping from a runtime conversation reply to the send result, for every host
@@ -199,6 +213,7 @@ const EXPECTED_TYPE_EXPORTS = new Set([
     // spec-036 / ADR-0093 — primitive injection types
     'Primitives',
     'PrimitivesProviderProps',
+    'CronTextProps',
     // Time, injected
     'Scheduler', 'CancelScheduled', 'ManualScheduler', 'SchedulerProviderProps',
     'ButtonProps', 'ButtonVariant', 'ButtonSize',
@@ -305,6 +320,12 @@ const EXPECTED_TYPE_EXPORTS = new Set([
     'RoleDetailProps',
     // Spec-044 US3 — State Machines props
     'StateMachineViewerProps',
+    'FlowGraphProps',
+    'PendingDecisions',
+    'PendingDecisionsFetcher',
+    'FlowGraphStep',
+    'RoleGrantView',
+    'RoleGrantsView',
     'StateMachineGraphContextValue',
     'StateMachineGraphProviderProps',
     'StateMachineFormProps',
@@ -338,6 +359,8 @@ const EXPECTED_TYPE_EXPORTS = new Set([
     'ConversationProps',
     'ConversationProviderProps',
     'UseConversationReturn',
+    'AskAssistantProps',
+    'AskAssistantFetcher',
     'ConversationFetcher',
     'ConversationScope',
     'ConversationTurnView',
@@ -395,7 +418,7 @@ function parseIndex(): ParsedExports {
     while ((match = pattern.exec(source)) !== null) {
         const isType = Boolean(match[1]);
         const list = match[2];
-        const fromPath = match[3];
+        const fromPath = moduleNamed(match[3]!);
 
         // Banned: re-exports from per-type renderer files, validation internals,
         // or any internal lib path. The only `./` paths we permit are listed
@@ -415,6 +438,8 @@ function parseIndex(): ParsedExports {
             './provider',
             // Time, injected
             './scheduler',
+            './schedules/cron-text',
+            './schedules/describe-cron',
             // The dry run's window and pace
             './conversation/changeset-region',
             // M1
@@ -492,6 +517,9 @@ function parseIndex(): ParsedExports {
             './list/role-list',
             './list/role-detail',
             './graph/state-machine-viewer',
+            './graph/flow-graph',
+            './transitions/hooks/use-pending-decisions',
+            './fetchers/pending-decisions-fetcher',
             './graph/state-machine-graph-context',
             './forms/state-machine-form',
             './forms/state-machine-form-provider',
@@ -513,6 +541,8 @@ function parseIndex(): ParsedExports {
             './conversation/conversation-provider',
             './conversation/use-conversation',
             './conversation/conversation-fetcher',
+            './assistant/ask-assistant',
+            './assistant/ask-assistant-fetcher',
             './conversation/changeset-fetcher',
             './conversation/types',
             './conversation/send-result',

@@ -14,13 +14,13 @@
 // The rules themselves are pinned where they live: `@zarel-ai/contract-model`'s
 // `injected-constraint-checker.test.ts` and `record-validation`'s 87-case constraint-matrix golden.
 
-import { deferredRules } from '../../validation/field-constraint-checker';
+import { deferredRules } from '../../validation/field-constraint-checker.js';
 import type {
     ConstrainedField,
     FieldConstraintChecker,
     FieldConstraintResult,
     FieldConstraintViolation,
-} from '../../validation/field-constraint-checker';
+} from '../../validation/field-constraint-checker.js';
 
 /**
  * Both members from one scripted answer, so a double cannot drift from itself the way a real
