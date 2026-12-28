@@ -8,13 +8,10 @@
  */
 import * as React from 'react';
 import { ReactFlow, Background, Controls } from '@xyflow/react';
-// CSS lives inside the lazy chunk so SSR-only consumers that never import
-// the canvas don't pay the CSS cost (FR-I01 carry-forward).
-import '@xyflow/react/dist/style.css';
-import { layoutGraph } from './layout/dagre-layout';
-import { StateNode, type StateNodeType } from './nodes/state-node';
-import { TransitionEdge, type TransitionEdgeType } from './edges/transition-edge';
-import type { WorkflowStateNode, WorkflowTransitionEdge } from './types';
+import { layoutGraph } from './layout/dagre-layout.js';
+import { StateNode, type StateNodeType } from './nodes/state-node.js';
+import { TransitionEdge, type TransitionEdgeType } from './edges/transition-edge.js';
+import type { WorkflowStateNode, WorkflowTransitionEdge } from './types.js';
 
 const NODE_TYPES = { stateNode: StateNode };
 const EDGE_TYPES = { transitionEdge: TransitionEdge };

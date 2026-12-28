@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
 import { ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn } from '../lib/utils.js';
 
 /**
  * The left panel every Zarel product surface wears — the dashboard's and the Desk's — so the two
@@ -362,6 +362,12 @@ export interface SidePanelItemProps {
     readonly href?: string;
     readonly onSelect?: () => void;
     readonly render?: (row: SidePanelRow) => React.ReactNode;
+    /**
+     * How many things wait behind this row. Expanded, a badge with the number at the row's end; collapsed, a dot
+     * on its icon, the number kept for assistive technology. Nothing at zero or when absent. It is part of the row's
+     * `children`, so a caller's `render` receives it too and nobody builds it by hand.
+     */
+    readonly count?: number;
 }
 
 /** One row. Collapsed, it is its icon and a tooltip; expanded, icon + label (+ detail). */
@@ -375,10 +381,11 @@ export function SidePanelItem({
     href,
     onSelect,
     render,
+    count,
 }: SidePanelItemProps): React.JSX.Element {
     const className = ({ isActive }: { isActive: boolean }): string =>
         cn(
-            'flex w-full items-center rounded-md px-3 py-2 text-left text-sm font-medium transition-colors',
+            'relative flex w-full items-center rounded-md px-3 py-2 text-left text-sm font-medium transition-colors',
             collapsed ? 'justify-center' : 'gap-3',
             isActive
                 ? 'bg-primary/10 text-primary'
@@ -394,6 +401,15 @@ export function SidePanelItem({
                     {detail === undefined ? null : (
                         <span className="block truncate text-xs text-muted-foreground">{detail}</span>
                     )}
+                </span>
+            )}
+            {count === undefined || count <= 0 ? null : collapsed ? (
+                <span data-testid="side-panel-count-dot" className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary">
+                    <span className="sr-only">{count}</span>
+                </span>
+            ) : (
+                <span data-testid="side-panel-count" className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[0.7rem] font-semibold leading-5 text-primary-foreground">
+                    {count}
                 </span>
             )}
         </>

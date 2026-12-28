@@ -5,9 +5,9 @@
 // nobody advances, so a test that forgets to drive time sees nothing happen rather than waiting on
 // the wall clock; a test that drives time hands its own `createManualScheduler()`.
 import * as React from 'react';
-import { PrimitivesProvider } from '../provider';
-import { SchedulerProvider, createManualScheduler, type Scheduler } from '../scheduler';
-import { testPrimitives } from './test-primitives';
+import { PrimitivesProvider } from '../provider/index.js';
+import { SchedulerProvider, createManualScheduler, type Scheduler } from '../scheduler/index.js';
+import { testPrimitives } from './test-primitives.js';
 
 export function testWrapper(scheduler: Scheduler = createManualScheduler()): React.FC<{ children?: React.ReactNode }> {
     return function TestWrapper({ children }) {

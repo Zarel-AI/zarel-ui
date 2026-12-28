@@ -6,10 +6,10 @@
 // person in and moves the browser on. The component owns only form state and the opaque error.
 
 import * as React from 'react';
-import { SignInRefusal, type SignInTransport } from '../sign-in-transport';
-import { resolveMessages, type AuthMessages } from '../messages';
-import { lockedMessage } from './locked-message';
-import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
+import { SignInRefusal, type SignInTransport } from '../sign-in-transport.js';
+import { resolveMessages, type AuthMessages } from '../messages.js';
+import { lockedMessage } from './locked-message.js';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form.js';
 
 export interface LoginProps {
     readonly transport: Pick<SignInTransport, 'signIn'>;

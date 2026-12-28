@@ -9,6 +9,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { describe, test, expect } from 'vitest';
+import { moduleNamed } from '../test-helpers.js';
 
 const CONVERSATION_DIR = resolve(__dirname, '../../conversation');
 
@@ -21,7 +22,7 @@ function conversationFiles(): string[] {
 function importSources(src: string): string[] {
     const out: string[] = [];
     const re = /(?:import|export)[^'"]*from\s*['"]([^'"]+)['"]/g;
-    for (const m of src.matchAll(re)) out.push(m[1]);
+    for (const m of src.matchAll(re)) out.push(moduleNamed(m[1]));
     return out;
 }
 
@@ -83,8 +84,8 @@ describe('QI-001 — conversation module purity', () => {
             // `from` imports, a side-effect `import '…'`, and the lazy `import('…')`.
             const sources = [
                 ...importSources(src),
-                ...[...src.matchAll(/import\s+['"]([^'"]+)['"]/g)].map((m) => m[1]),
-                ...[...src.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => m[1]),
+                ...[...src.matchAll(/import\s+['"]([^'"]+)['"]/g)].map((m) => moduleNamed(m[1])),
+                ...[...src.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => moduleNamed(m[1])),
             ];
             for (const source of sources) {
                 expect(allowedSources, `${name} imports ${source}`).toContain(source);

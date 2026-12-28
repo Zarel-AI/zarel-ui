@@ -3,8 +3,8 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityFormProvider, EntityFormField, useEntityForm } from '../../index';
-import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers';
+import { EntityFormProvider, EntityFormField, useEntityForm } from '../../index.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers.js';
 
 function CustomLayout({ onSuccess }: { onSuccess: () => void }): React.JSX.Element {
     const form = useEntityForm();

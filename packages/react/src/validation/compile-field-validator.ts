@@ -25,15 +25,15 @@
 
 import { z, type ZodTypeAny } from 'zod';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { numberFromInput, dateFromInput, isEmpty, periodFromInput, timeOfDayFromInput } from './coercers';
-import { issue } from './issue-encoding';
-import { constraintIssue } from './constraint-messages';
+import { numberFromInput, dateFromInput, isEmpty, periodFromInput, timeOfDayFromInput } from './coercers.js';
+import { issue } from './issue-encoding.js';
+import { constraintIssue } from './constraint-messages.js';
 import {
     deferAllConstraints,
     type ConstrainedField,
     type FieldConstraintChecker,
     type FieldConstraintViolation,
-} from './field-constraint-checker';
+} from './field-constraint-checker.js';
 
 export interface CompileFieldValidatorOptions {
     extend?: (schema: ZodTypeAny) => ZodTypeAny;

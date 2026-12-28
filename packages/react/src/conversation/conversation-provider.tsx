@@ -14,15 +14,15 @@ import {
     useState,
     type ReactNode,
 } from 'react';
-import { useI18n } from '../i18n/use-i18n';
-import { usePreferences } from '../preferences/use-preferences';
-import { getDefaultConversationFetcher, requireDefaultConversationFetcher, type ConversationFetcher } from './conversation-fetcher';
-import { ConversationContext, type ConversationContextValue } from './conversation-context';
-import { keptAs, reconcileTurns } from './reconcile-turns';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePreferences } from '../preferences/use-preferences.js';
+import { getDefaultConversationFetcher, requireDefaultConversationFetcher, type ConversationFetcher } from './conversation-fetcher.js';
+import { ConversationContext, type ConversationContextValue } from './conversation-context.js';
+import { keptAs, reconcileTurns } from './reconcile-turns.js';
 import type {
     ConfirmationDecision, ConnectionRequiredView, ConversationScope, ConversationSendResult, ConversationStatus, ConversationTurnView,
     LlmServiceOption, PendingConfirmationView,
-} from './types';
+} from './types.js';
 
 /**
  * Where a connection's consent page may send the browser: an `https:` URL, and nothing else. The

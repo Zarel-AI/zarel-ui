@@ -3,8 +3,8 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityProvider } from '../../context/entity-provider';
-import { EntityFieldDisplay } from '../../context-aware/entity-field-display';
+import { EntityProvider } from '../../context/entity-provider.js';
+import { EntityFieldDisplay } from '../../context-aware/entity-field-display.js';
 
 const tasksCatalog: UserToolCatalog = {
     tenant_name: 'demo',

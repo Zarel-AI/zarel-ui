@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { UserVisibleAction } from '@zarel-ai/sdk';
-import { useEntityContext } from './entity-context';
+import { useEntityContext } from './entity-context.js';
 
 export type EntityVerb = UserVisibleAction['action'];
 

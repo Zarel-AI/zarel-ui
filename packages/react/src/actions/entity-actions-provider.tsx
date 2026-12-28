@@ -16,10 +16,10 @@ import type {
     ZarelAPIError,
     ActionDispatchOptions,
 } from '@zarel-ai/sdk';
-import { EntityProvider } from '../context/entity-provider';
-import { useOptionalEntityContext } from '../context/entity-context';
-import { useActions } from './use-actions';
-import { useDispatchAction } from './use-dispatch-action';
+import { EntityProvider } from '../context/entity-provider.js';
+import { useOptionalEntityContext } from '../context/entity-context.js';
+import { useActions } from './use-actions.js';
+import { useDispatchAction } from './use-dispatch-action.js';
 
 export interface EntityActionsProviderProps {
     entity: string;

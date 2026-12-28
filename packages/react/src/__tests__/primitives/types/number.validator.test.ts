@@ -2,8 +2,8 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
-import { recording, reports, type RecordedCall } from '../../validation/constraint-checker-doubles';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
+import { recording, reports, type RecordedCall } from '../../validation/constraint-checker-doubles.js';
 
 describe('compileFieldValidator — number', () => {
     it('coerces "42" to 42 (covers spec scenario 2)', () => {

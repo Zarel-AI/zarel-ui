@@ -5,8 +5,8 @@
 
 import { describe, expect, test, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n.js';
 
 function Chrome(): React.JSX.Element {
     const { t } = useI18n();

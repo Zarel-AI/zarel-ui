@@ -13,8 +13,8 @@ import type {
     ApprovalRequestListParams,
     ApprovalRequestListResponse,
 } from '@zarel-ai/sdk';
-import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher';
-import { approvalRequestsKey } from '../invalidation-keys';
+import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher.js';
+import { approvalRequestsKey } from '../invalidation-keys.js';
 
 export function useApprovalRequests(
     params?: ApprovalRequestListParams,

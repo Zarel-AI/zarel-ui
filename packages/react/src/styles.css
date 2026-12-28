@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright 2026 Nicolas Moreno */
+/*
+ * The package's stylesheet, published as `@zarel-ai/react/styles.css`.
+ *
+ * xyflow 13 writes its rules inside `@layer xyflow`. A layer takes its rank from where it is
+ * first NAMED, so a host that imports this sheet before Tailwind's gave xyflow the lowest rank and
+ * Tailwind's reset (`* { padding: 0; border: 0 }` in `base`) beat the nodes' own padding and border.
+ * The order is therefore named here, the one Tailwind 4 names itself, and xyflow's rules are
+ * imported INTO `components`: the same ranking whichever sheet the host imports first, with the
+ * host's utilities still above them.
+ */
+@layer theme, base, components, utilities;
+@import '@xyflow/react/dist/style.css' layer(components);

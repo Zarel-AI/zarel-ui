@@ -7,8 +7,8 @@
 import { createContext, useContext } from 'react';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
 import type { RefLabel } from '@zarel-ai/sdk';
-import type { ServerError } from '../server-errors/types';
-import type { GovernedFieldChoices } from './governed-field-choices';
+import type { ServerError } from '../server-errors/types.js';
+import type { GovernedFieldChoices } from './governed-field-choices.js';
 
 export interface EntityFormContextValue<TFieldValues extends FieldValues = FieldValues> {
     form: UseFormReturn<TFieldValues>;

@@ -6,15 +6,15 @@
 
 import { useContext } from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import { EntityContext, useEntityContext } from '../context/entity-context';
-import { EntityProvider } from '../context/entity-provider';
-import { verbRequiresNamedAction } from '../context/use-entity-permitted-actions';
-import { InlineAlert } from '../lib/inline-alert';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { useI18n } from '../i18n/use-i18n';
-import { EntityFormProvider } from './entity-form-provider';
-import type { EntityFormProviderProps } from './entity-form-provider';
-import { DefaultFormLayout } from './default-form-layout';
+import { EntityContext, useEntityContext } from '../context/entity-context.js';
+import { EntityProvider } from '../context/entity-provider.js';
+import { verbRequiresNamedAction } from '../context/use-entity-permitted-actions.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { EntityFormProvider } from './entity-form-provider.js';
+import type { EntityFormProviderProps } from './entity-form-provider.js';
+import { DefaultFormLayout } from './default-form-layout.js';
 
 export interface EntityFormProps extends Omit<EntityFormProviderProps, 'children'> {
     className?: string;

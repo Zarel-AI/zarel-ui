@@ -4,9 +4,9 @@
  * `useDispatchAction()` — Spec 016 / M5.
  *
  * react-query `useMutation` wrapper around the registered actions fetcher.
- * On success, invalidates the entity's records keys (`recordsListInvalidationKey`
- * from M3 + the per-record key from M2) so consumer tables and detail views
- * refresh automatically.
+ * On success, invalidates what a changed record makes stale (`invalidateChangedRecord`: the
+ * entity's records, their state-machine history and the approval requests) so consumer tables,
+ * detail views and timelines refresh automatically.
  *
  * Tracks the action name currently in flight via the returned `dispatching`
  * field, enabling per-button loading state in `<EntityActions>`.
@@ -15,9 +15,8 @@
 import * as React from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ActionDispatchOptions, ActionDispatchParams, ActionDispatchSuccessResponse, ZarelAPIError } from '@zarel-ai/sdk';
-import { recordsListInvalidationKey } from '../list/use-entity-records';
-import { recordsInvalidationKey } from '../mutations/invalidation-keys';
-import { requireDefaultActionsFetcher } from './actions-fetcher';
+import { invalidateChangedRecord } from '../mutations/invalidation-keys.js';
+import { requireDefaultActionsFetcher } from './actions-fetcher.js';
 
 export interface DispatchActionVariables {
     actionName: string;
@@ -74,16 +73,9 @@ export function useDispatchAction(): UseDispatchActionResult {
         },
         onSuccess: (_data, vars) => {
             setDispatching(null);
-            // Invalidate the records list for the entity so any mounted
-            // <EntityTable> refreshes automatically.
-            void queryClient.invalidateQueries({ queryKey: recordsListInvalidationKey(vars.entity) });
-            // When record-scoped, also invalidate the specific record's cache key
-            // so <EntityRecordDetail> and form-mode='update' surfaces refresh.
-            if (vars.recordId !== undefined && vars.recordId !== null) {
-                void queryClient.invalidateQueries({
-                    queryKey: recordsInvalidationKey(vars.entity, vars.recordId as string | number),
-                });
-            }
+            // What a changed record makes stale (its lists, its history, its requests), so any mounted
+            // <EntityTable> or timeline refreshes automatically.
+            invalidateChangedRecord(queryClient, vars.entity);
         },
         onError: (err) => {
             setDispatching(null);

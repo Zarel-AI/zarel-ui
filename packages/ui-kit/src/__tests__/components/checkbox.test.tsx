@@ -3,7 +3,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Checkbox } from '../../components/checkbox';
+import { Checkbox } from '../../components/checkbox.js';
 
 describe('Checkbox', () => {
     it('renders with role=checkbox', () => {

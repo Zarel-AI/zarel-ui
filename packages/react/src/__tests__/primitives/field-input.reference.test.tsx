@@ -9,10 +9,10 @@
 
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { selectInputRenderer } from '../../primitives/field-input';
-import { ReferenceInput } from '../../primitives/types/reference-input';
-import { DegradedInput } from '../../primitives/types/degraded';
-import { isDegradedFieldType } from '../../primitives/field-input';
+import { selectInputRenderer } from '../../primitives/field-input.js';
+import { ReferenceInput } from '../../primitives/types/reference-input.js';
+import { DegradedInput } from '../../primitives/types/degraded.js';
+import { isDegradedFieldType } from '../../primitives/field-input.js';
 
 const field = (type: string): FieldToolDefinition => ({ name: 'ref', type, required: false });
 

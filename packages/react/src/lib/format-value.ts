@@ -7,7 +7,7 @@
 // formatter that re-declared them structurally would drift from its parser with no compile error at
 // either end — two copies of a format, which is the thing removed one layer down. Type-only,
 // so nothing is imported at runtime.
-import type { TimeOfDay, CalendarPeriod } from '../validation/coercers';
+import type { TimeOfDay, CalendarPeriod } from '../validation/coercers.js';
 
 export function formatNumber(value: number | undefined | null): string {
     if (value === null || value === undefined) return '';

@@ -4,7 +4,7 @@
 // it, the placeholder remains literal and a dev warning is emitted.
 
 import { describe, expect, test, beforeEach, vi } from 'vitest';
-import { formatMessage, __resetFormatMessageWarnings } from '../../i18n/format-message';
+import { formatMessage, __resetFormatMessageWarnings } from '../../i18n/format-message.js';
 
 describe('missing interpolation variable (FR-008)', () => {
     beforeEach(() => {

@@ -3,7 +3,7 @@
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityTable } from '../../index';
+import { EntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
@@ -11,7 +11,7 @@ import {
     makeRecords,
     makeListMock,
     type MockSdk,
-} from '../list/test-helpers';
+} from '../list/test-helpers.js';
 
 /*
  * `delay: null` on every `userEvent.setup()` is load-hardening, not a style choice.

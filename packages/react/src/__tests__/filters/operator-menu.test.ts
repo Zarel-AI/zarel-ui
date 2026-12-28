@@ -3,10 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import {
     operatorsForFieldType,
+    operatorsForSealedFieldType,
     defaultOperatorForFieldType,
     isDegradedType,
     operatorTakesValue,
-} from '../../filters/operator-menu';
+} from '../../filters/operator-menu.js';
 
 describe('operatorsForFieldType (FR-D04 matrix)', () => {
     it('string → contains/eq/.. with valueless ones', () => {
@@ -14,6 +15,13 @@ describe('operatorsForFieldType (FR-D04 matrix)', () => {
             'eq', 'neq', 'contains', 'startsWith', 'endsWith', 'is_empty', 'is_not_empty',
         ]);
     });
+    it('markdown answers the text operators string does, plain or sealed: one list of text types', () => {
+        expect(operatorsForFieldType('markdown')).toEqual(operatorsForFieldType('string'));
+        expect(operatorsForSealedFieldType('markdown')).toEqual(operatorsForSealedFieldType('string'));
+        expect(operatorsForSealedFieldType('markdown')).toEqual(['eq', 'contains', 'startsWith', 'endsWith', 'is_empty', 'is_not_empty']);
+        expect(defaultOperatorForFieldType('markdown')).toBe('contains');
+    });
+
     it('number → eq/neq/gt/.. + between + valueless', () => {
         expect(operatorsForFieldType('number')).toEqual([
             'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'between', 'is_empty', 'is_not_empty',

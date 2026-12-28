@@ -5,9 +5,9 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { Login } from '../components/login';
-import { SignInRefusal } from '../sign-in-transport';
-import { renderForm } from './_primitives';
+import { Login } from '../components/login.js';
+import { SignInRefusal } from '../sign-in-transport.js';
+import { renderForm } from './_primitives.js';
 
 describe('<Login>', () => {
     it('signs in with the identifier and password typed, the hinted identifier filled in', async () => {

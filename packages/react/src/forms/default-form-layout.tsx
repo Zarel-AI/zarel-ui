@@ -4,12 +4,12 @@
 // Renders the catalog's non-hidden fields vertically with a single submit
 // row. Spec 013 FR-A06 + D9.
 
-import { usePrimitives } from '../provider';
-import { useEntityContext } from '../context/entity-context';
-import { useI18n } from '../i18n/use-i18n';
-import { InlineAlert } from '../lib/inline-alert';
-import { EntityFormField } from './entity-form-field';
-import { useEntityFormContext } from './entity-form-context';
+import { usePrimitives } from '../provider/index.js';
+import { useEntityContext } from '../context/entity-context.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { EntityFormField } from './entity-form-field.js';
+import { useEntityFormContext } from './entity-form-context.js';
 
 export interface DefaultFormLayoutProps {
     className?: string;

@@ -3,8 +3,8 @@
 // <AuthFrame> — the one frame the Desk's and the Dashboard's signed-out entry sit in (ADR-0147 D4).
 
 import { render, screen } from '@testing-library/react';
-import { AuthFrame } from '../components/auth-frame';
-import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages';
+import { AuthFrame } from '../components/auth-frame.js';
+import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
 
 describe('<AuthFrame>', () => {
     it('marks the surface with its name, headed by the sign-in heading, over the form', () => {

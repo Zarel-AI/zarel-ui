@@ -9,7 +9,7 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '../../components/select';
+} from '../../components/select.js';
 
 function Harness({ value, onValueChange, disabled }: {
     value?: string;

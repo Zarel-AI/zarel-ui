@@ -2,8 +2,8 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
-import { parseIssue } from '../../../i18n/translate-issue';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
+import { parseIssue } from '../../../i18n/translate-issue.js';
 
 describe('compileFieldValidator — enum (covers spec scenario 3)', () => {
     it('accepts values present in field.options', () => {

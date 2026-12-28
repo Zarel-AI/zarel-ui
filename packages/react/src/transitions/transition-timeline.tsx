@@ -24,12 +24,13 @@ import type {
     StateMachineInstance,
     StateMachineInstanceListResponse,
 } from '@zarel-ai/sdk';
-import { InlineSkeleton } from '../lib/inline-skeleton';
-import { InlineAlert } from '../lib/inline-alert';
-import { formatRelativeTime } from '../lib/format-relative-time';
-import { useI18n } from '../i18n/use-i18n';
-import { stateMachineEventsKey, stateMachineInstancesKey } from './invalidation-keys';
-import { requireDefaultStateMachineFetcher } from './state-machine-fetcher';
+import { InlineSkeleton } from '../lib/inline-skeleton.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { formatRelativeTime } from '../lib/format-relative-time.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useContractWording } from '../context/use-contract-wording.js';
+import { stateMachineEventsKey, stateMachineInstancesKey } from './invalidation-keys.js';
+import { requireDefaultStateMachineFetcher } from './state-machine-fetcher.js';
 
 export interface TransitionTimelineProps {
     entity: string;
@@ -59,6 +60,7 @@ function relativeFromIso(iso: string, locale: string): string {
 
 export function TransitionTimeline(props: TransitionTimelineProps): JSX.Element {
     const { t, locale } = useI18n();
+    const wording = useContractWording();
 
     const instancesQuery = useQuery<StateMachineInstanceListResponse, unknown>({
         queryKey: stateMachineInstancesKey(props.entity),
@@ -135,7 +137,7 @@ export function TransitionTimeline(props: TransitionTimelineProps): JSX.Element 
                 <section key={tl.instanceId} className="flex flex-col gap-2">
                     {showSubheaders && (
                         <h4 className="text-sm font-medium text-muted-foreground">
-                            {tl.fieldName}
+                            {wording.fieldLabel(props.entity, tl.fieldName)}
                         </h4>
                     )}
                     {tl.events.length === 0 ? (
@@ -152,7 +154,7 @@ export function TransitionTimeline(props: TransitionTimelineProps): JSX.Element 
                                     >
                                         <div className="flex items-center justify-between">
                                             <span className="text-sm font-medium">
-                                                {event.from_state} → {event.to_state}
+                                                {wording.stateLabel(props.entity, tl.fieldName, event.from_state)} → {wording.stateLabel(props.entity, tl.fieldName, event.to_state)}
                                             </span>
                                             <span
                                                 className="text-xs text-muted-foreground"
@@ -163,7 +165,7 @@ export function TransitionTimeline(props: TransitionTimelineProps): JSX.Element 
                                         </div>
                                         <div className="mt-1 text-xs text-muted-foreground">
                                             {event.actor ?? t('transitions.timeline.actor')}
-                                            {event.actor_role ? ` (${event.actor_role})` : ''}
+                                            {event.actor_role ? ` (${wording.roleLabel(event.actor_role)})` : ''}
                                         </div>
                                         {reason && (
                                             <details className="mt-2">

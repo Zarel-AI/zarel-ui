@@ -7,8 +7,8 @@
 // sentence. Named by RULE, it renders through the same table and catalogue that word every rule
 // the form checks itself, in the host's language, on the field.
 
-import { constraintIssue } from '../validation/constraint-messages';
-import type { ServerError } from './types';
+import { constraintIssue } from '../validation/constraint-messages.js';
+import type { ServerError } from './types.js';
 
 /**
  * The `ServerError` for a server-side refusal of `field` under `rule`. Its message is an encoded

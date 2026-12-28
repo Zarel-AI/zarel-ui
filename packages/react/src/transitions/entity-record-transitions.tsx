@@ -10,13 +10,14 @@ import type { JSX } from 'react';
  * this entity (silent absence per FR-A03).
  */
 
-import { useEntityContext } from '../context/entity-context';
-import { FieldTransitions } from './field-transitions';
+import { useEntityContext } from '../context/entity-context.js';
+import { FieldTransitions } from './field-transitions.js';
 
 export interface EntityRecordTransitionsProps {
     entity: string;
     recordId: number;
     onApprovalRequested?: (result: unknown) => void;
+    onTransitioned?: () => void;
 }
 
 export function EntityRecordTransitions(props: EntityRecordTransitionsProps): JSX.Element | null {
@@ -33,6 +34,7 @@ export function EntityRecordTransitions(props: EntityRecordTransitionsProps): JS
                     recordId={props.recordId}
                     field={tool.field_name}
                     {...(props.onApprovalRequested ? { onApprovalRequested: props.onApprovalRequested } : {})}
+                    {...(props.onTransitioned ? { onTransitioned: props.onTransitioned } : {})}
                 />
             ))}
         </div>

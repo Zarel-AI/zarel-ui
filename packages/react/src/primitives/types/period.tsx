@@ -15,15 +15,15 @@ import * as React from 'react';
 // `-P1D` is a valid stored period, so a control that could not express it would silently rewrite
 // one the first time anybody edited a record carrying it.
 
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { numberFromInput, periodFromInput, periodText, stringFromInput } from '../../validation/coercers';
-import type { CalendarPeriod } from '../../validation/coercers';
-import { EM_DASH, formatCalendarPeriod } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
-import { FieldGroup } from './field-group';
-import { useCompositeValue } from './use-composite-value';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { numberFromInput, periodFromInput, periodText, stringFromInput } from '../../validation/coercers.js';
+import type { CalendarPeriod } from '../../validation/coercers.js';
+import { EM_DASH, formatCalendarPeriod } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
+import { FieldGroup } from './field-group.js';
+import { useCompositeValue } from './use-composite-value.js';
 
 /** The components, in the fixed order ISO-8601 spells them. */
 type PeriodComponent = 'years' | 'months' | 'weeks' | 'days';

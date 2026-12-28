@@ -34,5 +34,5 @@
  * different-but-equivalent path would load a second copy and preload nothing.
  */
 export async function preloadMarkdownPreview(): Promise<void> {
-    await import('../primitives/types/markdown-preview');
+    await import('../primitives/types/markdown-preview.js');
 }

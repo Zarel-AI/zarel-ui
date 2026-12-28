@@ -9,7 +9,7 @@ import {
     timeOfDayFromInput,
     periodFromInput,
     periodText,
-} from '../../validation/coercers';
+} from '../../validation/coercers.js';
 
 describe('coercers.stringFromInput', () => {
     it('returns "" for null/undefined', () => {

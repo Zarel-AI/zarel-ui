@@ -6,10 +6,10 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { Register } from '../components/register';
-import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages';
-import { SignInRefusal, type RegistrationFieldDef } from '../sign-in-transport';
-import { renderForm } from './_primitives';
+import { Register } from '../components/register.js';
+import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
+import { SignInRefusal, type RegistrationFieldDef } from '../sign-in-transport.js';
+import { renderForm } from './_primitives.js';
 
 const FIELDS: RegistrationFieldDef[] = [
     { name: 'name', label: 'Email', type: 'email', required: true, is_unique: true },

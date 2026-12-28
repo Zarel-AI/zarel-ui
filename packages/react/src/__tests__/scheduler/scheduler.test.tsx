@@ -5,9 +5,9 @@
 
 import { describe, test, expect, vi, afterEach } from 'vitest';
 import { act, render, renderHook, screen } from '@testing-library/react';
-import { SchedulerProvider, browserScheduler, createManualScheduler, useScheduler, type Scheduler } from '../../scheduler';
-import { MAX_TIMER_DELAY_MS } from '../../scheduler/browser-scheduler';
-import { useDebouncedValue } from '../../lib/use-debounced-value';
+import { SchedulerProvider, browserScheduler, createManualScheduler, useScheduler, type Scheduler } from '../../scheduler/index.js';
+import { MAX_TIMER_DELAY_MS } from '../../scheduler/browser-scheduler.js';
+import { useDebouncedValue } from '../../lib/use-debounced-value.js';
 
 describe('createManualScheduler', () => {
     test('runs nothing until time is advanced, then each task as it falls due, in that order', () => {

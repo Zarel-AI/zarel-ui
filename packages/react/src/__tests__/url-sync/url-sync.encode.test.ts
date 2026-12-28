@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
-import { encodeUrlState, type DefaultsForUrl } from '../../url-sync/url-sync';
+import { encodeUrlState, type DefaultsForUrl } from '../../url-sync/url-sync.js';
 
 const defaults: DefaultsForUrl = {
     filters: {},

@@ -15,16 +15,16 @@
  */
 import * as React from 'react';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
-import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher';
-import type { Flow } from '../fetchers/schemas';
-import type { ServerError } from '../server-errors/types';
+import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher.js';
+import type { Flow } from '../fetchers/schemas/index.js';
+import type { ServerError } from '../server-errors/types.js';
 import {
     useAuthRevokedDraftRecovery,
     isAuthRevokedError,
     type AuthRevokedDraftRecoveryReturn,
-} from './use-auth-revoked-draft-recovery';
-import { useSubmitRefusal } from './use-submit-refusal';
-import type { FlowEdit, FlowStepEdit, FlowTriggerInputEdit, LocalizedContent } from './types';
+} from './use-auth-revoked-draft-recovery.js';
+import { useSubmitRefusal } from './use-submit-refusal.js';
+import type { FlowEdit, FlowStepEdit, FlowTriggerInputEdit, LocalizedContent } from './types.js';
 
 export type FlowSubmitFn = (input: FlowEdit) => Promise<Flow>;
 

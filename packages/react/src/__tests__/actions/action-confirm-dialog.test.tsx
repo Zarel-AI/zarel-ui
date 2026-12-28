@@ -11,11 +11,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ZarelAPIError } from '@zarel-ai/sdk';
-import { ActionConfirmDialog } from '../../actions/action-confirm-dialog';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { PrimitivesProvider } from '../../provider';
-import { testPrimitives } from '../test-primitives';
-import { makeAction } from './test-helpers';
+import { ActionConfirmDialog } from '../../actions/action-confirm-dialog.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { PrimitivesProvider } from '../../provider/index.js';
+import { testPrimitives } from '../test-primitives.js';
+import { makeAction } from './test-helpers.js';
 
 describe('<ActionConfirmDialog> (internal)', () => {
     it('renders title with action label', () => {

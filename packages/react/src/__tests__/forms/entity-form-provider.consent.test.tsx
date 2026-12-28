@@ -9,8 +9,8 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ZarelAPIError } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
-import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers';
+import { EntityForm } from '../../index.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers.js';
 
 const CHALLENGE = {
     guards: [{ name: '_removal_from_items', prompt: 'Please confirm removing from \'tasks.items\'.' }],

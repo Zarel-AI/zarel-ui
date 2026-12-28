@@ -13,7 +13,7 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ZarelAPIError, type ConfirmationChallenge } from '@zarel-ai/sdk';
-import { EntityActions, EntityActionsProvider, useEntityActions } from '../../index';
+import { EntityActions, EntityActionsProvider, useEntityActions } from '../../index.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
@@ -21,7 +21,7 @@ import {
     uninstallMockFetcher,
     makeAction,
     type MockActionsFetcher,
-} from './test-helpers';
+} from './test-helpers.js';
 
 const TOKEN = 'zct1.MTc1MzYyNA.c2ln';
 

@@ -5,8 +5,8 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

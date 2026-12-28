@@ -3,7 +3,7 @@
 import type { JSX } from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, fireEvent, act } from '@testing-library/react';
-import { ThemeProvider, useTheme } from '../components/theme-switcher';
+import { ThemeProvider, useTheme } from '../components/theme-switcher.js';
 
 // The website hands this provider a theme only when a signed-in user has one saved. With
 // none, the choice stored on this device must stand: a default passed in its place overwrote every

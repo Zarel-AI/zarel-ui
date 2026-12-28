@@ -1,6 +1,6 @@
 {
     "name": "@zarel-ai/ui-kit",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "The generic UI kit for applications built on Zarel: components styled only through a CSS-variable contract, the primitives @zarel-ai/react renders over, colour math and a Tailwind preset. Carries no brand.",
     "license": "MIT",
     "author": {
@@ -33,7 +33,7 @@
             "import": "./dist/tailwind-preset.js"
         },
         "./color": {
-            "types": "./dist/color.d.ts",
+            "types": "./dist/tokens/hsl.d.ts",
             "import": "./dist/color.js"
         },
         "./theme-boot": {
@@ -55,7 +55,7 @@
     },
     "scripts": {
         "prepack": "npm run build",
-        "build": "tsc -b && vite build",
+        "build": "tsc -p tsconfig.json --noEmit && vite build && tsc -p tsconfig.declarations.json",
         "dev": "vite build --watch",
         "pretest": "node ../../scripts/ensure-built.mjs",
         "test": "vitest run"
@@ -75,7 +75,7 @@
     "peerDependencies": {
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "@zarel-ai/react": "^0.1.1",
+        "@zarel-ai/react": "^0.2.0",
         "tailwindcss": "^4.1.0"
     },
     "devDependencies": {
@@ -86,14 +86,13 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
         "@vitejs/plugin-react": "^6.1.1",
-        "@zarel-ai/react": "^0.1.1",
+        "@zarel-ai/react": "^0.2.0",
         "jsdom": "^31.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
         "tailwindcss": "^4.3.3",
         "typescript": "^6.0.3",
         "vite": "^8.3.8",
-        "vite-plugin-dts": "^5.1.0",
         "vitest": "^5.0.0"
     }
 }

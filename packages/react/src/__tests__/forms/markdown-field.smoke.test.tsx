@@ -3,9 +3,9 @@
 import { describe, expect, it, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { EntityFormField, EntityFormProvider, FieldDisplay } from '../../index';
-import { preloadMarkdownPreview } from '../preload-lazy-chunk';
-import { RenderEnv, buildCatalog, TASKS_FIELDS, installMockSdk, uninstallMockSdk } from './test-helpers';
+import { EntityFormField, EntityFormProvider, FieldDisplay } from '../../index.js';
+import { preloadMarkdownPreview } from '../preload-lazy-chunk.js';
+import { RenderEnv, buildCatalog, TASKS_FIELDS, installMockSdk, uninstallMockSdk } from './test-helpers.js';
 
 // US4 / FR-011: a markdown field flows through the generic dispatch (form wrapper +
 // FieldDisplay) with no entity-specific code.

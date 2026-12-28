@@ -5,8 +5,8 @@
  *
  * After Spec-045, `list()` and `get()` return `Promise<Result<…, ParseError>>`.
  */
-import type { FlowEdit, FlowRun } from '../forms/types';
-import type { Result, ParseError, Flow } from './schemas';
+import type { FlowEdit, FlowRun } from '../forms/types.js';
+import type { Result, ParseError, Flow } from './schemas/index.js';
 
 export interface FlowsFetcher {
     list(): Promise<Result<ReadonlyArray<Flow>, ParseError>>;

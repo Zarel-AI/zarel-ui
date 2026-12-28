@@ -16,8 +16,8 @@ import {
     setDefaultEntityCatalogFetcher,
     setDefaultRecordsFetcher,
     type RecordsFetcher,
-} from '../../index';
-import type { StateNodeData, StateNodeType } from '../../workflow/nodes/state-node';
+} from '../../index.js';
+import type { StateNodeData, StateNodeType } from '../../workflow/nodes/state-node.js';
 
 export interface MakeTransitionToolInput {
     entity_name: string;
@@ -39,6 +39,7 @@ export function makeTransitionTool(input: MakeTransitionToolInput): UserVisibleT
         ...(input.field_label !== undefined ? { field_label: input.field_label } : {}),
         ...(input.field_description !== undefined ? { field_description: input.field_description } : {}),
         actor_transitions: [],
+        actor_requests: [],
         inspect: false,
     };
 }

@@ -18,12 +18,12 @@ import type { JSX } from 'react';
 // the control AND lost its half-second to the first edit. A field whose stored value carries no
 // fraction keeps the plain seconds control: this preserves precision, it does not invent it.
 
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { stringFromInput, timeOfDayFromInput } from '../../validation/coercers';
-import { EM_DASH, formatTimeOfDay } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { stringFromInput, timeOfDayFromInput } from '../../validation/coercers.js';
+import { EM_DASH, formatTimeOfDay } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 /** A browser that offers minutes only — `step` unsupported, or a user agent that ignores it. */
 const HOURS_MINUTES_RE = /^\d{2}:\d{2}$/;

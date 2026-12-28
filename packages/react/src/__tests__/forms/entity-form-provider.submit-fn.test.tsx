@@ -7,14 +7,14 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { RecordResponse } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
-import type { SubmitFn, SubmitFnContext } from '../../index';
+import { EntityForm } from '../../index.js';
+import type { SubmitFn, SubmitFnContext } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityFormProvider submitFn> (spec-037 / ADR-0094)', () => {
     let sdk: MockSdk;

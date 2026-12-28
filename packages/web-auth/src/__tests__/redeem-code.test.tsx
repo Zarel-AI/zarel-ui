@@ -6,10 +6,10 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { RedeemCode } from '../components/redeem-code';
-import { DEFAULT_AUTH_MESSAGES_ES } from '../messages';
-import { SignInRefusal } from '../sign-in-transport';
-import { renderForm } from './_primitives';
+import { RedeemCode } from '../components/redeem-code.js';
+import { DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
+import { SignInRefusal } from '../sign-in-transport.js';
+import { renderForm } from './_primitives.js';
 
 const PASSWORD = 'correct-horse-10';
 

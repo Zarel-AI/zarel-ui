@@ -2,13 +2,11 @@
 // Copyright 2026 Nicolas Moreno
 import { defineConfig, esmExternalRequirePlugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
 
 export default defineConfig({
     plugins: [
         react(),
-        dts({ insertTypesEntry: true, exclude: ['src/__tests__/**'] }),
         // The externals are declared HERE and not in `rollupOptions.external`. Bundled CommonJS
         // dependencies (`use-sync-external-store`) call `require('react')`, and Rolldown keeps a
         // require of a top-level external as a runtime shim that Next's server bundle throws on

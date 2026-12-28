@@ -6,8 +6,9 @@ itself through a CSS-variable contract, and a theme supplies the values.
 ## What it provides
 
 - **Components** built on Radix UI and class-variance-authority: `Button`, `Input`, `Label`,
-  `Badge`, `Textarea`, `Checkbox`, `DatePicker`, `Select`, `Dialog`, `DropdownMenu`, `SidePanel`,
-  `ThemeMenu`, `LanguageMenu`, `ThemeProvider` and `ThemeSwitcher`.
+  `Badge`, `Textarea`, `Checkbox`, `DatePicker`, `Select`, `Dialog` (its `DialogContent` takes `closeLabel`, the close control's accessible name in the reader's language, since the kit carries no words), `DropdownMenu`, `SidePanel`,
+  `ThemeMenu`, `LanguageMenu`, `TopBar` (the bar across the top of an application: mark, health, the
+  decisions that wait (a bell whose badge writes `99+` above 99 and whose accessible name keeps the exact count), theme and language, and a slot for the session), `ThemeProvider` and `ThemeSwitcher`.
 - **`primitives`**: the object `@zarel-ai/react`'s `<PrimitivesProvider>` takes, so its
   components (and `@zarel-ai/web-auth`'s) render with this kit:
 

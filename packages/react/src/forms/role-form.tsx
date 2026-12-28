@@ -13,16 +13,16 @@
  */
 import * as React from 'react';
 import { Controller } from 'react-hook-form';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { InlineAlert } from '../lib/inline-alert';
-import { PublishedLabels } from './published-labels';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { PublishedLabels } from './published-labels.js';
 import {
     RoleFormProvider,
     useRoleForm,
     type RoleSubmitFn,
-} from './role-form-provider';
-import type { RoleEdit, LocalizedContent } from './types';
+} from './role-form-provider.js';
+import type { RoleEdit, LocalizedContent } from './types.js';
 
 export interface RoleFormProps {
     role?: string;

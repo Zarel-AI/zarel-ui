@@ -7,9 +7,9 @@ import { act, screen, waitFor, type RenderResult } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import type { ManualScheduler } from '@zarel-ai/react';
-import { AuthProvider, useAuth } from '../auth-provider';
-import type { AuthFetcher, AuthLoginResult } from '../auth-fetcher';
-import { scheduledRender } from './scheduled-render';
+import { AuthProvider, useAuth } from '../auth-provider.js';
+import type { AuthFetcher, AuthLoginResult } from '../auth-fetcher.js';
+import { scheduledRender } from './scheduled-render.js';
 
 // Every case runs on a manual scheduler the provider reads from context: time moves only
 // when `advance` says so, and nothing waits on the wall clock.

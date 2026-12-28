@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { createContext, type ReactNode } from 'react';
-import type { Primitives } from './primitives';
+import type { Primitives } from './primitives.js';
 
 export const PrimitivesContext = createContext<Primitives | null>(null);
 

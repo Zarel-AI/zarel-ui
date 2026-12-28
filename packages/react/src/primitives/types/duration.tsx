@@ -11,12 +11,12 @@ import type { JSX } from 'react';
 // fix; everything else here is about the UNIT, because a box with no unit is a box that stores
 // thirty milliseconds when the user meant thirty minutes.
 
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { numberFromInput, stringFromInput } from '../../validation/coercers';
-import { EM_DASH, formatMillisecondSpan, millisecondUnitLabel } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { numberFromInput, stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH, formatMillisecondSpan, millisecondUnitLabel } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 export function DurationDisplay({ value, className }: PerTypeDisplayProps): JSX.Element {
     const { locale } = useI18n();

@@ -11,9 +11,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { RecordResponse } from '@zarel-ai/sdk';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
-import type { SubmitFn } from '../../index';
-import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk } from './test-helpers';
+import { EntityForm } from '../../index.js';
+import type { SubmitFn } from '../../index.js';
+import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk } from './test-helpers.js';
 
 const WITH_CONTACT: FieldToolDefinition[] = [
     ...TASKS_FIELDS,

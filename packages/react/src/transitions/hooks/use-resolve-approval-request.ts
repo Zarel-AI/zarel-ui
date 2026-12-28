@@ -13,9 +13,9 @@ import type {
     ApprovalRequestResolveInput,
     ApprovalRequestPatchResponse,
 } from '@zarel-ai/sdk';
-import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher';
-import { approvalRequestEntity } from '../approval-request-subject';
-import { APPROVAL_REQUESTS_KEY } from '../invalidation-keys';
+import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher.js';
+import { approvalRequestEntity } from '../approval-request-subject.js';
+import { invalidateChangedRecord } from '../../mutations/invalidation-keys.js';
 
 export interface ResolveTransitionVariables {
     approvalRequestId: string;
@@ -34,13 +34,7 @@ export function useResolveApprovalRequest(): UseMutationResult<
         mutationFn: ({ approvalRequestId, body }) =>
             requireDefaultStateMachineFetcher().resolveApprovalRequest(approvalRequestId, body),
         onSuccess: (data, variables) => {
-            void queryClient.invalidateQueries({ queryKey: APPROVAL_REQUESTS_KEY });
-            const entityName = variables.entity_name ?? (data ? approvalRequestEntity(data) : undefined);
-            if (entityName) {
-                void queryClient.invalidateQueries({ queryKey: ['records', entityName] });
-                void queryClient.invalidateQueries({ queryKey: ['state_machine_events', entityName] });
-                void queryClient.invalidateQueries({ queryKey: ['state_machine_instances', entityName] });
-            }
+            invalidateChangedRecord(queryClient, variables.entity_name ?? (data ? approvalRequestEntity(data) : undefined));
         },
     });
 }

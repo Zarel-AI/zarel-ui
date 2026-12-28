@@ -7,10 +7,10 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ActorTransition, FieldToolDefinition, UserToolCatalog, UserVisibleTransitionTool } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
-import type { RecordsFetcher } from '../../records/records-fetcher';
-import { governedFieldChoices } from '../../forms/governed-field-choices';
-import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers';
+import { EntityForm } from '../../index.js';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
+import { governedFieldChoices } from '../../forms/governed-field-choices.js';
+import { RenderEnv, TASKS_FIELDS, buildCatalog, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers.js';
 
 const STATUS: FieldToolDefinition = {
     name: 'status',
@@ -39,6 +39,7 @@ function catalogWith(actorTransitions: ActorTransition[]): UserToolCatalog & { t
                 { from: 'review', to: 'open' },
             ],
             actor_transitions: actorTransitions,
+            actor_requests: [],
             inspect: false,
         }],
     };
@@ -181,6 +182,7 @@ describe('<EntityForm> and a governed field', () => {
                 list_pending_tool_name: 'list_tasks_live_pending_approval_requests',
                 target_states: ['true'], transitions: [{ from: 'false', to: 'true' }],
                 actor_transitions: [{ from: 'false', to: 'true' }], inspect: false,
+                actor_requests: [],
             }],
         };
         const user = userEvent.setup();

@@ -11,7 +11,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { ReferenceInput } from '../../primitives/types/reference-input';
+import { ReferenceInput } from '../../primitives/types/reference-input.js';
 
 function Controlled({ field, initial }: { field: FieldToolDefinition; initial?: unknown }): React.JSX.Element {
     const [v, setV] = React.useState<unknown>(initial);

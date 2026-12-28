@@ -26,8 +26,8 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { ApprovalRequestItem, ApprovalRequestResolveInput } from '@zarel-ai/sdk';
-import { ApprovalRequestQueue } from '../../transitions/approval-request-queue';
-import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher';
+import { ApprovalRequestQueue } from '../../transitions/approval-request-queue.js';
+import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher.js';
 
 const REQUEST: ApprovalRequestItem = {
     kind: 'transition',

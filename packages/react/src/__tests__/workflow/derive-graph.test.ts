@@ -4,7 +4,7 @@
 
 import { describe, test, expect } from 'vitest';
 import type { UserVisibleTransitionTool } from '@zarel-ai/sdk';
-import { deriveGraphData } from '../../workflow/derive-graph';
+import { deriveGraphData } from '../../workflow/derive-graph.js';
 
 function tool(input: {
     transitions: ReadonlyArray<{ from: string; to: string; requires_reason?: boolean }>;
@@ -18,6 +18,7 @@ function tool(input: {
         target_states: input.target_states ?? Array.from(new Set(input.transitions.map((t) => t.to))),
         transitions: input.transitions,
         actor_transitions: [],
+        actor_requests: [],
         inspect: false,
     };
 }

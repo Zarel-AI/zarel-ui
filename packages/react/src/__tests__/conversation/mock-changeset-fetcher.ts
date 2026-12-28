@@ -4,8 +4,8 @@
 // Records calls so tests can assert QI-A (apply only via the region control)
 // and the staleness / reload flows.
 
-import { setDefaultChangesetFetcher, type ChangesetFetcher } from '../../conversation/changeset-fetcher';
-import type { ApplyOutcome, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunStartOutcome, DryRunView } from '../../conversation/types';
+import { setDefaultChangesetFetcher, type ChangesetFetcher } from '../../conversation/changeset-fetcher.js';
+import type { ApplyOutcome, ChangesetView, CheckLabelLocale, CheckLabelText, DryRunStartOutcome, DryRunView } from '../../conversation/types.js';
 
 /** One `putCheckLabels` call: which changeset, which check, and the words written. */
 export interface PutCheckLabelsCall {

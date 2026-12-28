@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { JSX } from 'react';
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { numberFromInput, stringFromInput } from '../../validation/coercers';
-import { EM_DASH, formatNumber } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { numberFromInput, stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH, formatNumber } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 export function NumberDisplay({ field: _field, value, className }: PerTypeDisplayProps): JSX.Element {
     if (value === null || value === undefined || value === '') {

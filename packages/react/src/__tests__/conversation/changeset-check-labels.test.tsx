@@ -6,10 +6,10 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import type { ChangesetView, StagedCheckLabelView } from '../../conversation/types';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
-import { DEFAULT_VIEW, installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import type { ChangesetView, StagedCheckLabelView } from '../../conversation/types.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
+import { DEFAULT_VIEW, installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

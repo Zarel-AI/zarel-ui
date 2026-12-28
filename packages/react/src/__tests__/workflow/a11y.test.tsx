@@ -4,7 +4,7 @@
 
 import { describe, test, expect, vi, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { GraphTextAlternative } from '../../workflow/a11y/graph-text-alternative';
+import { GraphTextAlternative } from '../../workflow/a11y/graph-text-alternative.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
@@ -12,7 +12,7 @@ import {
     makeTransitionTool,
     stateNodeProps,
     uninstallMockFetchers,
-} from './test-helpers';
+} from './test-helpers.js';
 
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
 vi.mock('@xyflow/react', async () => {
@@ -23,7 +23,7 @@ vi.mock('@xyflow/react', async () => {
         Position: { Top: 'top', Bottom: 'bottom', Left: 'left', Right: 'right' },
     };
 });
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: (): React.JSX.Element => <div data-testid="graph-canvas-mock" />,
     default: (): React.JSX.Element => <div />,
 }));
@@ -45,7 +45,7 @@ const ordersStatus = makeTransitionTool({
 describe('A11y (FR-E01..E04)', () => {
     test('hidden text-alternative table is present and contains every state and transition', async () => {
         installMockRecordsFetcher();
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
         render(
             <RenderEnv catalog={catalog} entity="orders">
@@ -64,7 +64,7 @@ describe('A11y (FR-E01..E04)', () => {
 
     test('active state row in the states table has aria-current="true"', async () => {
         installMockRecordsFetcher({ record: { id: 42, status: 'approved' } });
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
         render(
             <RenderEnv catalog={catalog} entity="orders">
@@ -102,7 +102,7 @@ describe('A11y (FR-E01..E04)', () => {
     });
 
     test('StateNode is keyboard-focusable when onActivate is supplied (role=button, tabIndex=0)', async () => {
-        const { StateNode } = await import('../../workflow/nodes/state-node');
+        const { StateNode } = await import('../../workflow/nodes/state-node.js');
         render(<StateNode {...stateNodeProps({
             label: 'approved',
             isActive: false,
@@ -115,7 +115,7 @@ describe('A11y (FR-E01..E04)', () => {
     });
 
     test('StateNode is NOT focusable when onActivate is absent', async () => {
-        const { StateNode } = await import('../../workflow/nodes/state-node');
+        const { StateNode } = await import('../../workflow/nodes/state-node.js');
         render(<StateNode {...stateNodeProps({
             label: 'approved',
             isActive: false,

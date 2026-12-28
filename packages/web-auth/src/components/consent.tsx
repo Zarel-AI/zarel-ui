@@ -10,8 +10,8 @@
 
 import * as React from 'react';
 import { usePrimitives } from '@zarel-ai/react';
-import { fill, resolveMessages, type AuthMessages } from '../messages';
-import { AuthError } from './auth-form';
+import { fill, resolveMessages, type AuthMessages } from '../messages.js';
+import { AuthError } from './auth-form.js';
 
 /** Who is asking, as the provider names it. */
 export type ConsentClient =

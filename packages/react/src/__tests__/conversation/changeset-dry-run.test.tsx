@@ -9,13 +9,13 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { DRY_RUN_POLL_MS, DRY_RUN_WINDOW_DAYS } from '../../conversation/changeset-region';
-import type { DryRunView } from '../../conversation/types';
-import { createManualScheduler, type ManualScheduler } from '../../scheduler';
-import { testWrapper } from '../test-wrapper';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
-import { installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { DRY_RUN_POLL_MS, DRY_RUN_WINDOW_DAYS } from '../../conversation/changeset-region.js';
+import type { DryRunView } from '../../conversation/types.js';
+import { createManualScheduler, type ManualScheduler } from '../../scheduler/index.js';
+import { testWrapper } from '../test-wrapper.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
+import { installMockChangesetFetcher, uninstallMockChangesetFetcher } from './mock-changeset-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

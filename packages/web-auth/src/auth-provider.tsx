@@ -20,7 +20,7 @@ import {
     requireAuthFetcher,
     type AuthFetcher,
     type AuthLoginResult,
-} from './auth-fetcher';
+} from './auth-fetcher.js';
 
 /** The reserved principal name for the anonymous session (matches the
  *  runtime-plane `mintRuntimeToken` `user_name`). */
@@ -121,13 +121,13 @@ export const REFRESH_LOCK_NAME = 'zarel-auth-refresh';
  * StrictMode), the timer, a logout's downgrade — and so does the logout itself, which revokes the
  * value it carries; the lock covers a page racing itself as much as two tabs. A browser without the Web Locks API runs it unlocked, as before.
  */
-function underRefreshLock<T>(refresh: () => Promise<T>): Promise<T> {
+async function underRefreshLock<T>(refresh: () => Promise<T>): Promise<T> {
     // The callback's own promise is what `request` settles with; typed here because this package's
     // DOM lib types it as the callback's return, unwrapped one level short.
     const locks = typeof navigator === 'undefined'
         ? undefined
         : (navigator as { locks?: { request?: (name: string, callback: () => Promise<T>) => Promise<T> } }).locks;
-    return locks?.request ? locks.request(REFRESH_LOCK_NAME, refresh) : refresh();
+    return locks?.request ? await locks.request(REFRESH_LOCK_NAME, refresh) : await refresh();
 }
 
 /**
@@ -257,13 +257,12 @@ export function AuthProvider({ children, fetcher, refreshSkewSeconds = 60, retry
         applySession(begin(), result);
     }, [begin, applySession]);
 
-    const doRefresh = React.useCallback(async (): Promise<void> => {
-        if (!client.refresh) return;
+    const doRefresh = React.useCallback((): Promise<void> => {
+        if (!client.refresh) return Promise.resolve();
         const refresh = client.refresh.bind(client);
         const step = begin();
         const appliedBefore = appliedAt.current;
-        try {
-            const result = await underRefreshLock(refresh);
+        return underRefreshLock(refresh).then((result) => {
             if (appliedAt.current > step) return;
             if (result === null) {
                 // Logged-out, settled (a host without an anonymous session, e.g.
@@ -279,7 +278,7 @@ export function AuthProvider({ children, fetcher, refreshSkewSeconds = 60, retry
                 return;
             }
             applySession(step, result);
-        } catch {
+        }).catch(() => {
             if (appliedAt.current !== appliedBefore) return;
             // ADR-0112: a transient refresh failure must NOT discard a valid
             // already-held session (esp. the server-injected anonymous token —
@@ -296,7 +295,7 @@ export function AuthProvider({ children, fetcher, refreshSkewSeconds = 60, retry
             const delaySeconds = retryDelaySeconds * 2 ** Math.min(failures.current, MAX_RETRY_DOUBLINGS);
             failures.current += 1;
             setRefreshAt({ at: scheduler.now() + delaySeconds * 1000 });
-        }
+        });
     }, [scheduler, client, begin, applySession, retryDelaySeconds]);
     /** The latest `doRefresh`, for a logout that answers after the host swapped its `fetcher`. */
     const latestRefresh = React.useRef(doRefresh);

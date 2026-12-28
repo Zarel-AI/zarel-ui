@@ -12,10 +12,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input';
-import { DegradedInput } from '../../../primitives/types/degraded';
-import { AddressInput } from '../../../primitives/types/address';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input.js';
+import { DegradedInput } from '../../../primitives/types/degraded.js';
+import { AddressInput } from '../../../primitives/types/address.js';
 
 const billing: FieldToolDefinition = {
     name: 'billing_address',

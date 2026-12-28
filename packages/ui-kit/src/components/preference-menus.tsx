@@ -2,14 +2,14 @@
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
 import { Globe, Monitor, Moon, Sun } from 'lucide-react';
-import { Button } from './button';
+import { Button } from './button.js';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
     DropdownMenuTrigger,
-} from './dropdown-menu';
+} from './dropdown-menu.js';
 
 // The theme and language controls every Zarel header wears — the website's and the Desk's — so
 // the two look alike and mean the same thing: each is a compact trigger that opens the choices,

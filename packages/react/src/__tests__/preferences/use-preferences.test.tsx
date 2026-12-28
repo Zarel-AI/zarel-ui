@@ -3,9 +3,9 @@
 import { describe, expect, test } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
 import { useState } from 'react';
-import { PreferencesProvider } from '../../preferences/preferences-provider';
-import { usePreferences } from '../../preferences/use-preferences';
-import { defaultPreferences, type UserPreferences } from '../../preferences/preferences-context';
+import { PreferencesProvider } from '../../preferences/preferences-provider.js';
+import { usePreferences } from '../../preferences/use-preferences.js';
+import { defaultPreferences, type UserPreferences } from '../../preferences/preferences-context.js';
 
 function PrefsDisplay(): React.JSX.Element {
     const prefs = usePreferences();

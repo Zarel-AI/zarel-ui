@@ -5,8 +5,8 @@
 // symbol, and the corrective action. No silent fallback, no warning path,
 // identical behavior in dev and prod.
 import { useContext } from 'react';
-import { PrimitivesContext } from './primitives-provider';
-import type { Primitives } from './primitives';
+import { PrimitivesContext } from './primitives-provider.js';
+import type { Primitives } from './primitives.js';
 
 export function usePrimitives(): Primitives {
     const value = useContext(PrimitivesContext);

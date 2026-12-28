@@ -9,7 +9,7 @@
  * neutral tokens stand.
  */
 
-import { hexToHslTriplet, relativeLuminance, tint } from './hsl';
+import { hexToHslTriplet, relativeLuminance, tint } from './hsl.js';
 
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 

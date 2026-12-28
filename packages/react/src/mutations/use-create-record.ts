@@ -8,8 +8,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { UseMutationResult } from '@tanstack/react-query';
 import type { RecordResponse } from '@zarel-ai/sdk';
-import { requireDefaultRecordsFetcher } from '../records/records-fetcher';
-import { recordsInvalidationKey } from './invalidation-keys';
+import { requireDefaultRecordsFetcher } from '../records/records-fetcher.js';
+import { invalidateChangedRecord } from './invalidation-keys.js';
 
 export function useCreateRecord(
     entity: string,
@@ -18,7 +18,7 @@ export function useCreateRecord(
     return useMutation<RecordResponse, unknown, Record<string, unknown>>({
         mutationFn: (data) => requireDefaultRecordsFetcher().create(entity, data),
         onSuccess: () => {
-            void queryClient.invalidateQueries({ queryKey: recordsInvalidationKey(entity) });
+            invalidateChangedRecord(queryClient, entity);
         },
     });
 }

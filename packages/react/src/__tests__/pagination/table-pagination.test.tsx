@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { TablePagination } from '../../pagination/table-pagination';
+import { TablePagination } from '../../pagination/table-pagination.js';
 
 describe('<TablePagination> (US1 / FR-F03)', () => {
     it('renders "Showing 1–20 of 47" math correctly', () => {

@@ -9,8 +9,8 @@
 // without producing invalid HTML.
 
 import type { FieldToolDefinition, RecordData } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../primitives/field-display';
-import type { ResolvedColumn } from './column-resolver';
+import { FieldDisplay } from '../primitives/field-display.js';
+import type { ResolvedColumn } from './column-resolver.js';
 
 const ALIGN_CLASS: Record<NonNullable<ResolvedColumn['align']>, string> = {
     left: 'text-left',

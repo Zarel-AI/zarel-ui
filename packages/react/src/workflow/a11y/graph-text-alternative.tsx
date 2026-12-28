@@ -10,8 +10,8 @@
  * INTERNAL — never re-exported from `@zarel-ai/react`.
  */
 import * as React from 'react';
-import { useI18n } from '../../i18n/use-i18n';
-import type { WorkflowStateNode, WorkflowTransitionEdge } from '../types';
+import { useI18n } from '../../i18n/use-i18n.js';
+import type { WorkflowStateNode, WorkflowTransitionEdge } from '../types.js';
 
 export interface GraphTextAlternativeProps {
     readonly nodes: ReadonlyArray<WorkflowStateNode>;

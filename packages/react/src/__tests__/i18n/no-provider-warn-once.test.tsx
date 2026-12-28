@@ -5,7 +5,7 @@
 
 import { describe, expect, test, beforeEach, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n';
+import { useI18n, __resetI18nWarnings } from '../../i18n/use-i18n.js';
 
 function ProbeA(): null { useI18n(); return null; }
 function ProbeB(): null { useI18n(); return null; }

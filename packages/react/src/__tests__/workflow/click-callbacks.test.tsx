@@ -9,8 +9,8 @@
 import { describe, test, expect, vi, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { StateNode, type StateNodeData } from '../../workflow/nodes/state-node';
-import { EntityRecordWorkflow } from '../../workflow/entity-record-workflow';
+import { StateNode, type StateNodeData } from '../../workflow/nodes/state-node.js';
+import { EntityRecordWorkflow } from '../../workflow/entity-record-workflow.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
@@ -18,7 +18,7 @@ import {
     makeTransitionTool,
     stateNodeProps,
     uninstallMockFetchers,
-} from './test-helpers';
+} from './test-helpers.js';
 
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
 
@@ -35,7 +35,7 @@ vi.mock('@xyflow/react', async () => {
 
 // Use a mock GraphCanvas that exposes the data props as DOM attributes
 // so we can verify the plumbing.
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: (props: {
         nodes: ReadonlyArray<{ id: string }>;
         edges: ReadonlyArray<{ id: string; from: string; to: string }>;
@@ -100,7 +100,7 @@ describe('Click callbacks (US4)', () => {
     test('onStateClick fires once with state name on mouse click', async () => {
         installMockRecordsFetcher();
         const onStateClick = vi.fn();
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
         render(
             <RenderEnv catalog={catalog} entity="orders">
@@ -153,7 +153,7 @@ describe('Click callbacks (US4)', () => {
     test('graph-canvas receives onTransitionClick when consumer supplies it', async () => {
         installMockRecordsFetcher();
         const onTransitionClick = vi.fn();
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
         render(
             <RenderEnv catalog={catalog} entity="orders">
@@ -166,7 +166,7 @@ describe('Click callbacks (US4)', () => {
 
     test('absent callbacks → graph-canvas reports neither wired (proves opt-out works)', async () => {
         installMockRecordsFetcher();
-        const { WorkflowGraph } = await import('../../workflow/workflow-graph');
+        const { WorkflowGraph } = await import('../../workflow/workflow-graph.js');
         const catalog = buildCatalogWithTransitions([ordersStatus]);
         render(
             <RenderEnv catalog={catalog} entity="orders">

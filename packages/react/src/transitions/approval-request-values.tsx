@@ -2,14 +2,14 @@
 // Copyright 2026 Nicolas Moreno
 import * as React from 'react';
 import type { ApprovalRequestItem, RefLabel } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../primitives/field-display';
-import { useEntityRecord } from '../records/use-entity-record';
-import type { RequestWording } from './approval-request-wording';
+import { FieldDisplay } from '../primitives/field-display.js';
+import { useEntityRecord } from '../records/use-entity-record.js';
+import type { ContractWording } from '../context/contract-wording.js';
 
 /**
  * WHAT THE RECORD A REQUEST IS ABOUT HOLDS, so a decider sees the order and not only its number:
  * "Posición: Acme · Unidades: 100 · Precio de disparo: 45,00 €". The fields are the entity's
- * summary fields (`RequestWording.summaryFields`), each by its label and shown as the record shows
+ * summary fields (`ContractWording.summaryFields`), each by its label and shown as the record shows
  * it elsewhere (`FieldDisplay`, a reference by its `ref_labels` label).
  *
  * The record is read through the records fetcher, as the reader: a decider who may not read it is
@@ -18,7 +18,7 @@ import type { RequestWording } from './approval-request-wording';
  */
 export function ApprovalRequestValues(props: {
     readonly request: ApprovalRequestItem;
-    readonly wording: RequestWording;
+    readonly wording: ContractWording;
 }): React.JSX.Element | null {
     const { request, wording } = props;
     const subject = (request.kind !== 'transition' && request.kind !== 'write') || request.record_id === undefined

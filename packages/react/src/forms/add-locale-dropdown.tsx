@@ -8,7 +8,7 @@
  * names come from Intl.DisplayNames evaluated in the active UI locale.
  */
 import * as React from 'react';
-import { useI18n } from '../i18n/use-i18n';
+import { useI18n } from '../i18n/use-i18n.js';
 
 /**
  * The curated locale list. Order in source doesn't matter — render-time

@@ -18,8 +18,8 @@
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { EntityTable, EntityProvider, PrimitivesProvider } from '../../index';
-import { testPrimitives } from '../test-primitives';
+import { EntityTable, EntityProvider, PrimitivesProvider } from '../../index.js';
+import { testPrimitives } from '../test-primitives.js';
 
 function makeCatalog(): import('@zarel-ai/sdk').UserToolCatalog {
     return {

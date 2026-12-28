@@ -4,8 +4,8 @@ import { describe, expect, it, beforeEach, afterEach, vi, type Mock } from 'vite
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { useCreateRecord } from '../../mutations/use-create-record';
-import { setDefaultRecordsFetcher, type RecordsFetcher } from '../../records/records-fetcher';
+import { useCreateRecord } from '../../mutations/use-create-record.js';
+import { setDefaultRecordsFetcher, type RecordsFetcher } from '../../records/records-fetcher.js';
 
 function wrapper(client: QueryClient): (props: { children: ReactNode }) => React.JSX.Element {
     // A named function, so a render failure names this wrapper rather than `<Anonymous>`.

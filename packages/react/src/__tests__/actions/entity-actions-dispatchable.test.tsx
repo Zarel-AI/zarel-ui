@@ -15,14 +15,14 @@
  */
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { EntityActions } from '../../index';
+import { EntityActions } from '../../index.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
     installMockFetcher,
     uninstallMockFetcher,
     makeAction,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityActions> reads the dispatchable list', () => {
     beforeEach(() => { installMockFetcher(); });

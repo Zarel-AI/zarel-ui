@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
+import { FieldDisplay } from '../../../primitives/field-display.js';
 
 const refField: FieldToolDefinition = {
     name: 'owner_user', type: 'reference', required: false, references: 'users', label: 'Owner',

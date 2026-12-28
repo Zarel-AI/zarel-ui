@@ -14,14 +14,14 @@
 import type { FocusEvent } from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import { Controller } from 'react-hook-form';
-import { cn } from '../lib/cn';
-import { FieldInput } from '../primitives/field-input';
-import { useEntityContext } from '../context/entity-context';
-import { useI18n } from '../i18n/use-i18n';
-import { translateIssue } from '../i18n/translate-issue';
-import { usePrimitives } from '../provider';
-import { useEntityFormContext } from './entity-form-context';
-import { chosenTransitionRequiresReason, governedInputField, governedValueOf, stateOf } from './governed-field-choices';
+import { cn } from '../lib/cn.js';
+import { FieldInput } from '../primitives/field-input.js';
+import { useEntityContext } from '../context/entity-context.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { translateIssue } from '../i18n/translate-issue.js';
+import { usePrimitives } from '../provider/index.js';
+import { useEntityFormContext } from './entity-form-context.js';
+import { chosenTransitionRequiresReason, governedInputField, governedValueOf, stateOf } from './governed-field-choices.js';
 
 export interface EntityFormFieldProps {
     name: string;

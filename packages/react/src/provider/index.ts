@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
-export type { Primitives } from './primitives';
+export type { Primitives } from './primitives.js';
 export type {
     ButtonProps, ButtonVariant, ButtonSize,
     InputProps, TextareaProps,
@@ -10,6 +10,6 @@ export type {
     SelectContentProps, SelectItemProps,
     DialogProps, DialogContentProps, DialogHeaderProps, DialogFooterProps,
     DialogTitleProps, DialogDescriptionProps,
-} from './primitives';
-export { PrimitivesProvider, type PrimitivesProviderProps } from './primitives-provider';
-export { usePrimitives } from './use-primitives';
+} from './primitives.js';
+export { PrimitivesProvider, type PrimitivesProviderProps } from './primitives-provider.js';
+export { usePrimitives } from './use-primitives.js';

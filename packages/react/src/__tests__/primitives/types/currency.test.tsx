@@ -14,10 +14,10 @@
 import { describe, it, expect, vi, type Mock } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { FieldInput } from '../../../primitives/field-input';
-import { isDegradedFieldType } from '../../../primitives/field-input';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { FieldInput } from '../../../primitives/field-input.js';
+import { isDegradedFieldType } from '../../../primitives/field-input.js';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
 
 const field: FieldToolDefinition = {
     name: 'amount',

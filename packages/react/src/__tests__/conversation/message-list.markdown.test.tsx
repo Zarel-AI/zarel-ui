@@ -5,8 +5,8 @@
 // own turn and an error turn stay as written.
 import { describe, it, expect, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { MessageList } from '../../conversation/message-list';
-import { preloadMarkdownPreview } from '../preload-lazy-chunk';
+import { MessageList } from '../../conversation/message-list.js';
+import { preloadMarkdownPreview } from '../preload-lazy-chunk.js';
 
 describe('MessageList — an assistant turn renders its Markdown', () => {
     // The lazy markdown chunk is loaded before any assertion starts its clock.

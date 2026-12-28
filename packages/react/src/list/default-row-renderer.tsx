@@ -10,8 +10,8 @@
 // own onClick handlers (FR-G03).
 
 import type { RecordData } from '@zarel-ai/sdk';
-import { CellInner, DefaultCellRenderer } from './default-cell-renderer';
-import type { ResolvedColumn } from './column-resolver';
+import { CellInner, DefaultCellRenderer } from './default-cell-renderer.js';
+import type { ResolvedColumn } from './column-resolver.js';
 
 export interface DefaultRowRendererProps {
     record: RecordData;

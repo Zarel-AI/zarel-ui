@@ -9,6 +9,7 @@ import type {
     UserVisibleActionTool,
     UserVisibleTransitionTool,
 } from '@zarel-ai/sdk';
+import type { ContractWording } from './contract-wording.js';
 
 export interface EntityContextValue {
     entity: string;
@@ -38,6 +39,8 @@ export interface EntityContextValue {
      * disabled-button branch. Empty when no catalog is available.
      */
     userRoles: ReadonlyArray<string>;
+    /** The reader's own name as the catalog gives it; what a record's `owner_name` is compared with. Undefined when no catalog is available. */
+    userName: string | undefined;
     /**
      * The order the server lists this entity in when the caller names no `sort`: the entity's
      * declared `default_sort`, off the catalog. Empty when it declares none, or when no
@@ -45,6 +48,11 @@ export interface EntityContextValue {
      * not restate.
      */
     declaredSort: ReadonlyArray<SortSpec>;
+    /**
+     * The labels the catalog gives the contract's names (entity, field, state, role), the one
+     * resolution every surface reads them through. The declared names while no catalog is available.
+     */
+    wording: ContractWording;
     loading: boolean;
     error: Error | null;
 }

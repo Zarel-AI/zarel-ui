@@ -5,8 +5,8 @@
 // in its own bridge.
 
 import type { ReactNode, JSX } from 'react';
-import { I18nContext } from './i18n-context';
-import type { I18nContextValue } from './i18n-context';
+import { I18nContext } from './i18n-context.js';
+import type { I18nContextValue } from './i18n-context.js';
 
 export interface I18nProviderProps {
     value: I18nContextValue;

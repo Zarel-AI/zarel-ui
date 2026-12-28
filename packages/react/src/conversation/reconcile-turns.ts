@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
-import type { ConversationTurnView } from './types';
+import type { ConversationTurnView } from './types.js';
 
 /**
  * Fold the server's authoritative turn list into what the client is currently showing, when a

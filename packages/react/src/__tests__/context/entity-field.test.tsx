@@ -4,8 +4,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { UserToolCatalog } from '@zarel-ai/sdk';
-import { EntityProvider } from '../../context/entity-provider';
-import { EntityField } from '../../context-aware/entity-field';
+import { EntityProvider } from '../../context/entity-provider.js';
+import { EntityField } from '../../context-aware/entity-field.js';
 
 const tasksCatalog: UserToolCatalog = {
     tenant_name: 'demo',

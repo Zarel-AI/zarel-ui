@@ -12,12 +12,12 @@
  * share a single data computation (no duplicate fetches).
  */
 import * as React from 'react';
-import { EntityProvider } from '../context/entity-provider';
-import { useOptionalEntityContext } from '../context/entity-context';
-import { useEntityRecord } from '../records/use-entity-record';
-import { deriveGraphData } from './derive-graph';
-import { useStateMachineDefinition } from './use-state-machine-definition';
-import type { WorkflowGraphData } from './types';
+import { EntityProvider } from '../context/entity-provider.js';
+import { useOptionalEntityContext } from '../context/entity-context.js';
+import { useEntityRecord } from '../records/use-entity-record.js';
+import { deriveGraphData } from './derive-graph.js';
+import { useStateMachineDefinition } from './use-state-machine-definition.js';
+import type { WorkflowGraphData } from './types.js';
 
 export interface WorkflowGraphProviderProps {
     entity: string;

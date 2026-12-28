@@ -10,10 +10,10 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RoleDetail } from '../../list/role-detail';
-import { setDefaultRolesFetcher } from '../../fetchers/roles-fetcher';
-import type { RoleEdit, LocalizedContent } from '../../forms/types';
-import { I18nProvider } from '../../i18n/i18n-provider';
+import { RoleDetail } from '../../list/role-detail.js';
+import { setDefaultRolesFetcher } from '../../fetchers/roles-fetcher.js';
+import type { RoleEdit, LocalizedContent } from '../../forms/types.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
 
 function wrap(ui: React.ReactElement): React.ReactElement {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -38,7 +38,7 @@ describe('<RoleDetail> (FR-003, FR-024)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: BASE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleDetail role="admin" />));
         await waitFor(() => expect(screen.getByTestId('role-detail-no-references')).toBeInTheDocument());
@@ -57,7 +57,7 @@ describe('<RoleDetail> (FR-003, FR-024)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: role } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const onDelete = vi.fn();
         render(wrap(<RoleDetail role="admin" onDelete={onDelete} />));
@@ -77,7 +77,7 @@ describe('<RoleDetail> (FR-003, FR-024)', () => {
             get: vi.fn().mockResolvedValue({ ok: true, value: BASE_ROLE } as never),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const onDelete = vi.fn();
         render(wrap(<RoleDetail role="admin" onDelete={onDelete} />));

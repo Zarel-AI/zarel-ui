@@ -14,11 +14,11 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { FlowForm } from '../../forms/flow-form';
-import { setDefaultFlowsFetcher } from '../../fetchers/flows-fetcher';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { parseWith, flowDetailSchema, type Flow } from '../../fetchers/schemas';
-import type { FlowEdit } from '../../forms/types';
+import { FlowForm } from '../../forms/flow-form.js';
+import { setDefaultFlowsFetcher } from '../../fetchers/flows-fetcher.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { parseWith, flowDetailSchema, type Flow } from '../../fetchers/schemas/index.js';
+import type { FlowEdit } from '../../forms/types.js';
 
 function wrap(ui: React.ReactElement, qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })): React.ReactElement {
     return (

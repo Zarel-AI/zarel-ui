@@ -6,14 +6,14 @@
 // on the page to absorb its overflow (QI-006).
 
 import { useLayoutEffect, useRef } from 'react';
-import { cn } from '../lib/cn';
-import { useI18n } from '../i18n/use-i18n';
-import { useConversation } from './use-conversation';
-import { MessageList } from './message-list';
-import { Composer } from './composer';
-import { ChangesetRegion } from './changeset-region';
-import { ConfirmationRegion } from './confirmation-region';
-import { ConnectionRegion } from './connection-region';
+import { cn } from '../lib/cn.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { useConversation } from './use-conversation.js';
+import { MessageList } from './message-list.js';
+import { Composer } from './composer.js';
+import { ChangesetRegion } from './changeset-region.js';
+import { ConfirmationRegion } from './confirmation-region.js';
+import { ConnectionRegion } from './connection-region.js';
 
 export interface DefaultConversationLayoutProps {
     className?: string;

@@ -14,8 +14,8 @@ import type {
     ApprovalRequestCreateBody,
     ApprovalRequestResponse,
 } from '@zarel-ai/sdk';
-import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher';
-import { APPROVAL_REQUESTS_KEY } from '../invalidation-keys';
+import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher.js';
+import { invalidateChangedRecord } from '../../mutations/invalidation-keys.js';
 
 export function useCreateApprovalRequest(): UseMutationResult<
     ApprovalRequestResponse,
@@ -26,11 +26,7 @@ export function useCreateApprovalRequest(): UseMutationResult<
     return useMutation<ApprovalRequestResponse, unknown, ApprovalRequestCreateBody>({
         mutationFn: (body) => requireDefaultStateMachineFetcher().createApprovalRequest(body),
         onSuccess: (_data, variables) => {
-            void queryClient.invalidateQueries({ queryKey: APPROVAL_REQUESTS_KEY });
-            void queryClient.invalidateQueries({ queryKey: ['records', variables.entity_name, variables.record_id] });
-            void queryClient.invalidateQueries({ queryKey: ['records', variables.entity_name] });
-            void queryClient.invalidateQueries({ queryKey: ['state_machine_events', variables.entity_name] });
-            void queryClient.invalidateQueries({ queryKey: ['state_machine_instances', variables.entity_name] });
+            invalidateChangedRecord(queryClient, variables.entity_name);
         },
     });
 }

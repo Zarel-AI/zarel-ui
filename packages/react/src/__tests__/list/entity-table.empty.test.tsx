@@ -3,14 +3,14 @@
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityTable } from '../../index';
+import { EntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     makeListMock,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTable> empty states (US1)', () => {
     let sdk: MockSdk;

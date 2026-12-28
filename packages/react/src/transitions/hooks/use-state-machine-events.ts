@@ -12,8 +12,8 @@ import type {
     StateMachineEventListParams,
     StateMachineEventListResponse,
 } from '@zarel-ai/sdk';
-import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher';
-import { stateMachineEventsKey } from '../invalidation-keys';
+import { requireDefaultStateMachineFetcher } from '../state-machine-fetcher.js';
+import { stateMachineEventsKey } from '../invalidation-keys.js';
 
 export interface UseStateMachineEventsParams {
     entity_name: string;

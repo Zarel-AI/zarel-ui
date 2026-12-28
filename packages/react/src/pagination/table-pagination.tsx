@@ -4,9 +4,9 @@
 // default layout. NOT exported. Promotion to a shared primitive deferred
 // until a second consumer demands it.
 
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { derivePageBounds } from './derive-page-bounds';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { derivePageBounds } from './derive-page-bounds.js';
 
 export interface TablePaginationProps {
     page: number;

@@ -22,13 +22,13 @@ import type { JSX } from 'react';
 // (spec boundary case, pinned by `enum-array.test.ts`). A form that quietly reorders a list is a
 // form that edits a field the user did not touch.
 
-import { usePrimitives } from '../../provider';
-import { cn } from '../../lib/cn';
-import { stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
-import { FieldGroup } from './field-group';
-import { useCompositeValue } from './use-composite-value';
+import { usePrimitives } from '../../provider/index.js';
+import { cn } from '../../lib/cn.js';
+import { stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
+import { FieldGroup } from './field-group.js';
+import { useCompositeValue } from './use-composite-value.js';
 
 /** The stored value as a list of codes. A non-list reads as empty — the boundary refuses it. */
 function itemsOf(value: unknown): string[] {

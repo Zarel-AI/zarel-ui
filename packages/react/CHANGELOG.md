@@ -4,7 +4,62 @@ This file starts at the release that first broke a type the package had publishe
 while the package took the SDK's number, and it is the package's first published version, **0.1.0** (2026-12-13), the
 number the package has had since it took a version of its own.
 
-## 0.1.1 — unreleased
+## 0.2.0 — unreleased
+
+MINOR, AND BREAKING FOR A HOST THAT REGISTERS ITS OWN FETCHER: before 1.0 a minor is what carries a break, and `^0.1.1` does not
+take it (`RolesFetcher` gains `holders()` and `grants()`).
+
+### Changed (breaking for a host that registers its own primitives)
+
+`DialogContentProps` requires `closeLabel`, the accessible name of the dialog's close control, and every dialog of the package passes it in the reader's language (`common.close`). A host's own `DialogContent` takes it and names its close control by it. Before, `@zarel-ai/ui-kit`'s close control read "Close" in every language.
+
+### Changed (breaking) — the peer is `@zarel-ai/sdk` `^0.10.0`
+
+The package reads what SDK 0.10.0 publishes (`actor_requests` on a transition tool, `not_carried_out_words`, the paged list, the grants of ADR-0157). A host on SDK 0.9.x has an unmet peer and moves to `^0.10.0` with this release.
+
+### Fixed — the published types resolve under `nodenext`, and the message catalogs ship
+
+`dist/**/*.d.ts` is written by its own program (`tsconfig.declarations.json`, NodeNext) with `.js` on every relative import (`vite-plugin-dts` is no longer used), so the types resolve under `module: nodenext`. `messages.en.json` and `messages.es.json` are copied to `dist/i18n`. A host changes nothing.
+
+### Changed — a role's grants are worded as the engine's runtime verbs on resource paths (ADR-0157)
+
+`useContractWording` words a runtime grant by its verb (`erase`, `answer`, `retry`, `verify`, and the standard ones) and the path it is on (`audit/traces`, `credentials/llm_service`, `records`, ...), where it worded the 25 actions of `on: system`; those no longer parse. The section `channels/credentials` is `channels/keys`, and the section `api_keys` is `identity/keys`. The words are `roles.action.*` and `roles.on.resource.*` in `messages.en.json` and `messages.es.json` (the section of the API keys is `roles.on.section.identityKeys`, where it was `roles.on.section.apiKeys`); a host that overrides `roles.action.viewTraces` and the other former keys overrides nothing now.
+
+### Changed — a personal field is filtered and sorted by, and a person is found by a part of their name
+
+The filter toolbar offers a `personal` field the operators it answers (equality, a part of its text, emptiness) and its column header sorts it; the picker of a reference to `users` searches `name` by a part, not whole. A list refused with `search_too_wide` says in English and Spanish that the search is too wide and to add a filter (`list.searchTooWide`).
+
+The reference picker past the engine's limit (more than 10,000 people, where a search by a part is refused `search_too_wide`) asks again by the whole name, which has no limit, shows what it finds, and says in the reader's language that there are too many to search by part and to type the whole name (`records.reference.tooManyToSearch`); it never shows that as "No matches", and a failed search is still an alert. Where a field other than a person's `name` is sealed, the whole value is refused the same way: the picker then says the search reaches too many records and to narrow it (`records.reference.searchTooWide`), not that the search failed. `useRecordSearch()` returns `tooWide` and `wholeAnswered` beside `isError`, so a host that types its own double of `UseRecordSearchReturn` adds them. The filter menu offers a `markdown` field the text operators it offers `string`, plain or personal: one list of text types.
+
+### Added
+
+- **`<FieldTransitions>` knows a request waits from the server, and says so by the engine's code.** The requests the reader may read (`GET /runtime/approval-requests?status=pending`) tell it a transition request already waits on the field: the offers are disabled and it says the field waits for its approver, after a reload too, until the request is decided, rejected or expired. A write the engine refuses because one waits (`409 approval_request_pending`), seen by a reader who may not read that request, says the same in the reader's language, where it said "Try again". An ask the engine lists with `when_owner` (the reader's update comes only from the `owner` pseudo-role) is offered on the reader's own records alone.
+
+- **`<FieldTransitions>` takes a transition the way the contract says.** A transition the reader may take is taken through the write it names (its `as:` action, so a payment it opens is opened by that write); one that waits for an approver is raised as an approval request, and the component says it waits; one the engine does not list for the reader is not offered. It reads the engine's per-user answer (`actor_transitions`, `actor_requests` of `UserVisibleTransitionTool`) and computes no authority. A record only its owner may move is hidden once the record's `owner_name` says it is someone else's; where the reader's grants do not admit `owner_name`, it is offered and the engine judges it. `<EntityRecordTransitions>` and `<FieldTransitions>` gain `onTransitioned`, and the `EntityContext` gains `userName`.
+- **A refusal of a transition reads in the reader's language, by its code** (`transitions.refusal.*`, `transitions.waitingForApprover`), where it showed the engine's sentence; a rule of the contract that refused it shows its author's words.
+- `<ApprovalRequestDetail>` of a held write whose approved write was refused when it was carried out shows the refusal's own words, in the reader's language, to the person who asked it (`not_carried_out_words`); everyone else reads the reason's code, as before.
+- **`@zarel-ai/react/styles.css`**: the package's stylesheet (`dist/react.css`, which carries xyflow's rules) is now an export, and `WorkflowGraph`, `StateMachineViewer` and `FlowGraph` need it imported once (README, "The stylesheet"). It names Tailwind's layer order itself and files xyflow's rules in `components`, so the graphs render the same whether it is imported before or after Tailwind (xyflow's own `@layer xyflow`, first named, ranked below Tailwind's reset and stripped the nodes of their padding and border).
+- **The graphs read well.** `StateMachineViewer` (and so `FlowGraph`) leaves a node on its right and enters the next on its left, as its layout runs, instead of xyflow's top and bottom; and a link carries a label only when its transition declares one, where it used to repeat the two node names it joins (raw, beside nodes worded in the reader's language) under the nodes themselves.
+- **The transition components speak the contract's words, in the reader's language.** `<TransitionTimeline>` shows each event as "Solicitada → Aprobada" and a field heading by the field's label; `<FieldTransitions>`' buttons read `→ Aprobada`, its confirmation previews "Estado: Solicitada → Aprobada", and its `aria-label`s are catalogue messages (`transitions.field.groupLabel`, `transitions.field.moveLabel`). The labels are the catalogue's (the field's `values`, the field's and the entity's `label`), read through the one resolution `<ApprovalRequestQueue>` already used, now `ContractWording` (`useContractWording()`, held by `EntityContext.wording` too), so a component under an `<EntityProvider>` given its own `catalog` reads the same labels. A name the catalogue does not label reads as the name.
+- **`<RoleList>` and `<RoleDetail>` are laid out and in the reader's language.** The label and the internal name are set apart (`<RoleDetail>` gains a title), and what a role may do reads with the contract's labels and the actions in words, "Activos: crear, ver, modificar", where it read `records/assets: create, read`. The closed vocabularies (record, flow, section, model, channel, tool and platform verbs) are `roles.action.*` and `roles.on.*` messages; a verb the package has no words for yet reads as its name.
+- **`<CronText cron>` and `describeCron(t, locale, cron)`**: a schedule's cron said in words, in the reader's language ("A las 09:00, de lunes a viernes"), with the expression as its tooltip; weekday and month names come from `Intl`, and an expression with no plain sentence is shown as written. Read the schedules themselves with `client.contract.schedules.list()` and `client.runtime.schedules.list()` from `@zarel-ai/sdk`.
+- A role shows its holders and a summary of what it may do (`RoleList`, `RoleDetail`). **`RolesFetcher` gains `holders()` and `grants()`**: a host that registers its own fetcher implements both.
+- `<FlowGraph>`: a flow's steps drawn as the state machine's graph, shown by `<FlowForm>`; `FlowList` words its step count in the reader's language.
+- `usePendingDecisions()` and `setDefaultPendingDecisionsFetcher`: the sum of the approval requests the person may resolve and the publications awaiting their approval.
+- `<AskAssistant>` and `setDefaultAskAssistantFetcher`: a button that opens a box with a suggested instruction (`prompt`, editable) and Send / Cancel; Send opens a new assistant session, sends the text as its first message and hands the session's key to `onStarted`. The host registers the fetcher (`createSession`, `send`) over `client.contract.assistant`. A failure of either step shows in the component; a send that fails keeps the text and the session, so trying again opens no second one.
+- The messages are held to the reader's words by a test: no ADR or issue number, no route, no "tenant", Spanish in voseo.
+
+### Fixed — the Spanish words
+
+`FilterToolbar`'s "+ Add filter" is a catalogue message (`common.addFilter`) and reads "+ Agregar filtro" in Spanish; `common.addFilter` said "Añadir filtro", `workflow.activeBadge` "(actualmente aquí)" and `workflow.errorPrefix` "flujo de trabajo", which now read "Agregar filtro", "(acá ahora)" and "No se pudo cargar el flujo: ".
+
+### Fixed — a held transition shows its notice after a reload, and a record's history follows every write
+
+`<FieldTransitions>` told a request waits only for a request of kind `transition`; a transition a guard holds is a request of kind `write`, so after a reload it showed no notice and offered the transition again. A pending `write` is the notice of the field when it is an `update` of this record whose `params` (the fields the write will write, as the engine publishes them) hold this field; a write of another field, another record or another entity, a `create` and a `delete` are not. `requestChangesField` is that judgement.
+
+What a changed record makes stale is one rule, `invalidateChangedRecord(queryClient, entity)`: the entity's records, its `state_machine_events` and `state_machine_instances`, and the approval requests. `useUpdateRecord`, `useConsentedUpdateRecord`, `useCreateRecord`, `useDispatchAction`, `useCreateApprovalRequest` and `useResolveApprovalRequest` apply it; before, only the two approval-request hooks refreshed a record's history, so a transition taken as a direct write left its timeline as it was until a reload. A host that asserts `invalidateQueries` was called a given number of times by one of these hooks counts differently now.
+
+## 0.1.1 — 2026-12-18
 
 ### Changed — the peer `@zarel-ai/sdk` is `^0.9.0`
 

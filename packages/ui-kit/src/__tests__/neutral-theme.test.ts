@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { contrastRatio } from '../tokens/hsl';
-import { zarelPreset } from '../tailwind-preset';
+import { contrastRatio } from '../tokens/hsl.js';
+import { zarelPreset } from '../tailwind-preset.js';
 
 /**
  * The neutral theme fills the kit's contract, all of it and nothing else, and every pair a

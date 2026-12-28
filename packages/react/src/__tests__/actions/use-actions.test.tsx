@@ -6,14 +6,14 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { useActions } from '../../index';
+import { useActions } from '../../index.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
     installMockFetcher,
     uninstallMockFetcher,
     makeAction,
-} from './test-helpers';
+} from './test-helpers.js';
 
 const wrapper = (catalog?: Parameters<typeof buildCatalogWithActions>[0] | ReturnType<typeof buildCatalogWithActions>) =>
     function Wrapper({ children }: { children: ReactNode }): React.JSX.Element {

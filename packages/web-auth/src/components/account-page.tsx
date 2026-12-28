@@ -11,10 +11,10 @@
 
 import * as React from 'react';
 import { usePrimitives } from '@zarel-ai/react';
-import { AccountRefusal, type AccountApi, type AccountConsent, type AccountMe, type AccountMethod, type AccountSessionView, type AccountUpstream } from '../account-api';
-import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
-import { lockedMessage } from './locked-message';
-import { accountUpstreamNoticeOf } from './upstream-notice';
+import { AccountRefusal, type AccountApi, type AccountConsent, type AccountMe, type AccountMethod, type AccountSessionView, type AccountUpstream } from '../account-api.js';
+import { fill, resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages.js';
+import { lockedMessage } from './locked-message.js';
+import { accountUpstreamNoticeOf } from './upstream-notice.js';
 
 export interface AccountPageProps {
     readonly api: AccountApi;
@@ -44,9 +44,7 @@ function RecoveryMethods({ api, me, copy }: { api: AccountApi; me: AccountMe; co
     const [error, setError] = React.useState<string | null>(null);
     const [busy, setBusy] = React.useState(false);
 
-    const reload = React.useCallback(async () => {
-        try { setMethods(await api.methods()); } catch { setError(copy.genericError); }
-    }, [api, copy]);
+    const reload = React.useCallback((): Promise<void> => api.methods().then(setMethods, () => setError(copy.genericError)), [api, copy]);
     React.useEffect(() => { void reload(); }, [reload]);
 
     const act = async (run: () => Promise<void>, refusal: Record<string, string> = {}): Promise<void> => {
@@ -195,9 +193,7 @@ function ConnectedClients({ api, copy, locale }: { api: AccountApi; copy: AuthMe
     const [consents, setConsents] = React.useState<readonly AccountConsent[] | null>(null);
     const [busy, setBusy] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
-    const reload = React.useCallback(async () => {
-        try { setConsents(await api.consents()); } catch { setError(copy.genericError); }
-    }, [api, copy]);
+    const reload = React.useCallback((): Promise<void> => api.consents().then(setConsents, () => setError(copy.genericError)), [api, copy]);
     React.useEffect(() => { void reload(); }, [reload]);
 
     const revoke = async (consent: AccountConsent): Promise<void> => {
@@ -227,9 +223,7 @@ function Sessions({ api, copy, locale, onSignedOut }: { api: AccountApi; copy: A
     const [sessions, setSessions] = React.useState<readonly AccountSessionView[] | null>(null);
     const [busy, setBusy] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
-    const reload = React.useCallback(async () => {
-        try { setSessions(await api.sessions()); } catch { setError(copy.genericError); }
-    }, [api, copy]);
+    const reload = React.useCallback((): Promise<void> => api.sessions().then(setSessions, () => setError(copy.genericError)), [api, copy]);
     React.useEffect(() => { void reload(); }, [reload]);
     const when = (iso: string | null): string => (iso === null ? '—' : new Date(iso).toLocaleString(locale));
 

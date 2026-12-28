@@ -3,7 +3,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput } from '../../../primitives/field-input';
+import { FieldInput } from '../../../primitives/field-input.js';
 
 const publishedField: FieldToolDefinition = {
     name: 'published_at',

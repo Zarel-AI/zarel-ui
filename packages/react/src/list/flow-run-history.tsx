@@ -15,9 +15,9 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import { useQuery } from '@tanstack/react-query';
-import { useI18n, type LibraryI18n } from '../i18n/use-i18n';
-import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher';
-import type { FlowRun } from '../forms/types';
+import { useI18n, type LibraryI18n } from '../i18n/use-i18n.js';
+import { requireDefaultFlowsFetcher } from '../fetchers/flows-fetcher.js';
+import type { FlowRun } from '../forms/types.js';
 
 export interface FlowRunHistoryProps {
     readonly flow: string;

@@ -13,9 +13,9 @@ import type {
     ConversationSessionRef,
     ConversationTurnView,
     LlmServiceOption,
-} from './types';
+} from './types.js';
 
-export type { ConversationScope } from './types';
+export type { ConversationScope } from './types.js';
 
 export interface ConversationFetcher {
     /** GET /runtime/llm/services?scope= — returns ONLY services the actor may `use`. */

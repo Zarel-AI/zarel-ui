@@ -21,9 +21,9 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import type { UserVisibleActionTool, ZarelAPIError, ConfirmationGuard } from '@zarel-ai/sdk';
-import { usePrimitives } from '../provider';
-import { InlineAlert } from '../lib/inline-alert';
-import { useI18n } from '../i18n/use-i18n';
+import { usePrimitives } from '../provider/index.js';
+import { InlineAlert } from '../lib/inline-alert.js';
+import { useI18n } from '../i18n/use-i18n.js';
 
 export interface ActionConfirmDialogProps {
     open: boolean;
@@ -65,7 +65,7 @@ export function ActionConfirmDialog(props: ActionConfirmDialogProps): React.JSX.
                 if (!next && !submitting) props.onOpenChange(false);
             }}
         >
-            <DialogContent>
+            <DialogContent closeLabel={t('common.close')}>
                 <DialogHeader>
                     <DialogTitle>
                         {challenge

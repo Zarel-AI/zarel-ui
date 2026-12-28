@@ -10,9 +10,9 @@ import * as React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { StateMachineForm } from '../../forms/state-machine-form';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import type { StateMachineEdit, LocalizedContent } from '../../forms/types';
+import { StateMachineForm } from '../../forms/state-machine-form.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import type { StateMachineEdit, LocalizedContent } from '../../forms/types.js';
 
 function wrap(ui: React.ReactElement): React.ReactElement {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

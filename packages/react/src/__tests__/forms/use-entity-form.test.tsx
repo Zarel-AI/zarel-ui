@@ -3,8 +3,8 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, renderHook, screen, waitFor, act } from '@testing-library/react';
 import { FormProvider } from 'react-hook-form';
-import { EntityFormProvider, useEntityForm } from '../../index';
-import { RenderEnv, installMockSdk, uninstallMockSdk } from './test-helpers';
+import { EntityFormProvider, useEntityForm } from '../../index.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk } from './test-helpers.js';
 
 describe('useEntityForm (FR-B04, SC-004)', () => {
     beforeEach(() => {

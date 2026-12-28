@@ -118,6 +118,8 @@ export interface DialogProps {
 
 export interface DialogContentProps {
     children?: ReactNode;
+    /** The close control's accessible name, in the reader's language (`common.close`): a primitive carries no words of its own. */
+    closeLabel: string;
     className?: string;
     id?: string;
     // Adopter primitives (e.g., Radix DialogPrimitive.Content) accept additional

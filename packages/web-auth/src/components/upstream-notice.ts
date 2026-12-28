@@ -4,7 +4,7 @@
 // tells the page in its query (`?upstream=<code>`), because the person arrives by a navigation, not a
 // call: a code outside the closed sets below is not the provider's, and the page says nothing.
 
-import type { AuthMessages } from '../messages';
+import type { AuthMessages } from '../messages.js';
 
 /** The sign-in pages' codes: a round trip that did not sign anyone in. Held to the provider's published `UpstreamNotice` by `runtime/packages/public-fitness`. */
 const SIGN_IN_NOTICES: ReadonlyMap<string, (copy: AuthMessages) => string> = new Map([

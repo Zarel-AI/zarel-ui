@@ -4,9 +4,9 @@
 // popover (handled by parent); clicking × removes the filter outright.
 
 import type { FieldToolDefinition, FilterExpr } from '@zarel-ai/sdk';
-import { usePrimitives } from '../provider';
-import { stringFromInput } from '../validation/coercers';
-import { operatorLabel, operatorTakesValue } from './operator-menu';
+import { usePrimitives } from '../provider/index.js';
+import { stringFromInput } from '../validation/coercers.js';
+import { operatorLabel, operatorTakesValue } from './operator-menu.js';
 
 export interface FilterChipProps {
     field: FieldToolDefinition;

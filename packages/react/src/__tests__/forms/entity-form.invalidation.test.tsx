@@ -4,14 +4,14 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { QueryClient } from '@tanstack/react-query';
-import { EntityForm } from '../../index';
+import { EntityForm } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     makeQueryClient,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityForm> cache invalidation + onSuccess timing (FR-A09, SC-010)', () => {
     let sdk: MockSdk;

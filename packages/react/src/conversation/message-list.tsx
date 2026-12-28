@@ -12,10 +12,10 @@
 // error turn's words are as often a server's refusal or the library's own message as the model's,
 // and those are shown exactly as written.
 
-import { cn } from '../lib/cn';
-import { useI18n } from '../i18n/use-i18n';
-import { MarkdownText } from '../primitives/types/markdown-text';
-import type { ConversationTurnView } from './types';
+import { cn } from '../lib/cn.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { MarkdownText } from '../primitives/types/markdown-text.js';
+import type { ConversationTurnView } from './types.js';
 
 const BUBBLE = 'max-w-[80%] wrap-break-word rounded-lg px-3 py-2 text-sm';
 

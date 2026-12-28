@@ -7,11 +7,11 @@ import type { JSX } from 'react';
 // visible to the caller). Purely presentational — no fetching; all resolution
 // is server-side (record-service, batched, and read-scoped per target entity).
 
-import { cn } from '../../lib/cn';
-import { stringFromInput } from '../../validation/coercers';
-import { EM_DASH } from '../../lib/format-value';
-import { singleRefLabel, refLabelAt } from './ref-label';
-import type { PerTypeDisplayProps } from './shared';
+import { cn } from '../../lib/cn.js';
+import { stringFromInput } from '../../validation/coercers.js';
+import { EM_DASH } from '../../lib/format-value.js';
+import { singleRefLabel, refLabelAt } from './ref-label.js';
+import type { PerTypeDisplayProps } from './shared.js';
 
 // How many labels a `reference[]` cell shows before collapsing to "+K more"
 // (ADR-0134 FR-010). The full list is shown in the record-detail panel.

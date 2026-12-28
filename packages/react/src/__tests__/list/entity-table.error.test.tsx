@@ -3,13 +3,13 @@
 import type { JSX } from 'react';
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { EntityTable } from '../../index';
+import { EntityTable } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityTable> error state (US1)', () => {
     afterEach(() => {
@@ -33,6 +33,18 @@ describe('<EntityTable> error state (US1)', () => {
         expect(alert.textContent).toMatch(/Network down/);
         await waitFor(() => expect(onError).toHaveBeenCalled());
         expect(onError.mock.calls[0]?.[0]).toBe(error);
+    });
+
+    it('says a search past its limit in words, with what to do (ADR-0153 Amendment 20)', async () => {
+        const tooWide = Object.assign(new Error('The search over sealed values of \'tasks\' reaches more than 10000 records'), { name: 'ZarelAPIError', code: 'search_too_wide', status: 400 });
+        installMockSdk({ list: vi.fn(async () => { throw tooWide; }) as unknown as MockSdk['list'] });
+        render(
+            <RenderEnv>
+                <EntityTable entity="tasks" />
+            </RenderEnv>,
+        );
+        const alert = await screen.findByRole('alert');
+        expect(alert.textContent).toBe('This search looks at more than 10,000 records. Add a filter that is not on a personal field, such as a status or a date, to narrow it.');
     });
 
     it('fires onError exactly once per error, not on every re-render (FR-A06)', async () => {

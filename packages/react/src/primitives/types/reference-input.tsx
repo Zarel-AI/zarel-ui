@@ -8,14 +8,14 @@
 // Popover/Combobox primitive is required.
 
 import * as React from 'react';
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { stringFromInput, numberFromInput } from '../../validation/coercers';
-import { useRecordSearch, MIN_SEARCH_QUERY_LENGTH, type RecordSearchResult } from '../../records/use-record-search';
-import { singleRefLabel, refLabelAt } from './ref-label';
-import type { PerTypeInputProps } from './shared';
-import { useCompositeValue } from './use-composite-value';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { stringFromInput, numberFromInput } from '../../validation/coercers.js';
+import { useRecordSearch, MIN_SEARCH_QUERY_LENGTH, type RecordSearchResult } from '../../records/use-record-search.js';
+import { singleRefLabel, refLabelAt } from './ref-label.js';
+import type { PerTypeInputProps } from './shared.js';
+import { useCompositeValue } from './use-composite-value.js';
 
 type RefId = string | number;
 
@@ -119,9 +119,12 @@ function useTypeahead(
         return (): void => document.removeEventListener('mousedown', onDocMouseDown);
     }, [open]);
 
-    React.useEffect(() => {
+    // New results highlight their first row in the render that brings them, never one row of the list before.
+    const [highlighted, setHighlighted] = React.useState<RecordSearchResult[] | null>(null);
+    if (highlighted !== results) {
+        setHighlighted(results);
         setActiveIndex(results.length > 0 ? 0 : -1);
-    }, [results]);
+    }
 
     const showDropdown = open && query.trim().length >= MIN_SEARCH_QUERY_LENGTH;
 
@@ -174,7 +177,7 @@ function SingleReferenceInput(props: PerTypeInputProps): React.JSX.Element {
     // stale/absent for a freshly-picked id.
     const [chosenLabel, setChosenLabel] = React.useState<string | undefined>(undefined);
 
-    const { results, isSearching, hasMore, isError } = useRecordSearch(targetEntity, field.display_field, query, { cap: 10 });
+    const { results, isSearching, hasMore, isError, tooWide, wholeAnswered } = useRecordSearch(targetEntity, field.display_field, query, { cap: 10 });
 
     function select(r: RecordSearchResult): void {
         onChange(r.id);
@@ -238,7 +241,7 @@ function SingleReferenceInput(props: PerTypeInputProps): React.JSX.Element {
                 ) : null}
             </div>
             {showDropdown ? (
-                <ResultsList listId={listId} results={results} isSearching={isSearching} isError={isError} hasMore={hasMore} activeIndex={activeIndex} onPick={pick} onHover={setActiveIndex} />
+                <ResultsList listId={listId} results={results} isSearching={isSearching} isError={isError} tooWide={tooWide} wholeAnswered={wholeAnswered} hasMore={hasMore} activeIndex={activeIndex} onPick={pick} onHover={setActiveIndex} />
             ) : null}
         </div>
     );
@@ -251,6 +254,17 @@ function SingleReferenceInput(props: PerTypeInputProps): React.JSX.Element {
 /** The value as a list of ids, every number OR string kept verbatim; a non-list reads as empty. */
 function idsOf(value: unknown): RefId[] {
     return Array.isArray(value) ? value.filter((v): v is RefId => typeof v === 'number' || typeof v === 'string') : [];
+}
+
+/** The label of each chip: the one already remembered, else the record's own at that position. A removed chip keeps none. */
+function labelsOf(ids: ReadonlyArray<RefId>, displayLabel: PerTypeInputProps['displayLabel'], remembered: Record<string, string>): Record<string, string> {
+    const next: Record<string, string> = {};
+    ids.forEach((rid, i) => {
+        const k = String(rid);
+        const label = Object.prototype.hasOwnProperty.call(remembered, k) ? remembered[k] : refLabelAt(displayLabel, i);
+        if (typeof label === 'string' && !Object.prototype.hasOwnProperty.call(next, k)) next[k] = label;
+    });
+    return next;
 }
 
 function MultiReferenceInput(props: PerTypeInputProps): React.JSX.Element {
@@ -270,25 +284,14 @@ function MultiReferenceInput(props: PerTypeInputProps): React.JSX.Element {
     // Chip labels: seed positional labels from the record's ref_labels, remember
     // labels of newly-added rows, and prune labels for removed chips.
     const [labelById, setLabelById] = React.useState<Record<string, string>>({});
-    React.useEffect(() => {
-        setLabelById((prev) => {
-            const next: Record<string, string> = { ...prev };
-            let changed = false;
-            ids.forEach((rid, i) => {
-                const k = String(rid);
-                const seeded = refLabelAt(displayLabel, i);
-                if (!Object.prototype.hasOwnProperty.call(next, k) && typeof seeded === 'string') { next[k] = seeded; changed = true; }
-            });
-            const live = new Set(ids.map(String));
-            for (const k of Object.keys(next)) {
-                if (!live.has(k)) { delete next[k]; changed = true; }
-            }
-            return changed ? next : prev;
-        });
-    }, [ids, displayLabel]);
+    const [labelled, setLabelled] = React.useState<{ value: unknown; displayLabel: unknown } | null>(null);
+    if (labelled === null || labelled.value !== value || labelled.displayLabel !== displayLabel) {
+        setLabelled({ value, displayLabel });
+        setLabelById((prev) => labelsOf(ids, displayLabel, prev));
+    }
 
     const [query, setQuery] = React.useState('');
-    const { results: rawResults, isSearching, hasMore, isError } = useRecordSearch(targetEntity, field.display_field, query, { cap: 10 });
+    const { results: rawResults, isSearching, hasMore, isError, tooWide, wholeAnswered } = useRecordSearch(targetEntity, field.display_field, query, { cap: 10 });
     // Hide already-selected rows from the candidate list.
     const results = React.useMemo(() => rawResults.filter((r) => !ids.some((x) => x === r.id)), [rawResults, ids]);
 
@@ -348,7 +351,7 @@ function MultiReferenceInput(props: PerTypeInputProps): React.JSX.Element {
                 aria-labelledby={props['aria-labelledby']}
             />
             {showDropdown ? (
-                <ResultsList listId={listId} results={results} isSearching={isSearching} isError={isError} hasMore={hasMore} activeIndex={activeIndex} onPick={pick} onHover={setActiveIndex} />
+                <ResultsList listId={listId} results={results} isSearching={isSearching} isError={isError} tooWide={tooWide} wholeAnswered={wholeAnswered} hasMore={hasMore} activeIndex={activeIndex} onPick={pick} onHover={setActiveIndex} />
             ) : null}
         </div>
     );
@@ -363,13 +366,15 @@ function ResultsList(props: {
     results: RecordSearchResult[];
     isSearching: boolean;
     isError: boolean;
+    tooWide: boolean;
+    wholeAnswered: boolean;
     hasMore: boolean;
     activeIndex: number;
     onPick: (r: RecordSearchResult) => void;
     onHover: (i: number) => void;
 }): React.JSX.Element {
     const { t } = useI18n();
-    const { listId, results, isSearching, isError, hasMore, activeIndex, onPick, onHover } = props;
+    const { listId, results, isSearching, isError, tooWide, wholeAnswered, hasMore, activeIndex, onPick, onHover } = props;
     return (
         <ul
             id={listId}
@@ -390,7 +395,14 @@ function ResultsList(props: {
                     {t('records.reference.searchFailed')}
                 </li>
             ) : null}
-            {!isSearching && !isError && results.length === 0 ? (
+            {/* Too many to search by a part, and the whole value matched nothing: told to the person, and not
+                "No matches", which a part of the name might well contradict. */}
+            {!isSearching && !isError && tooWide && results.length === 0 ? (
+                <li className="px-2 py-1.5 text-sm text-muted-foreground" aria-live="polite">
+                    {wholeAnswered ? t('records.reference.tooManyToSearch') : t('records.reference.searchTooWide')}
+                </li>
+            ) : null}
+            {!isSearching && !isError && !tooWide && results.length === 0 ? (
                 <li className="px-2 py-1.5 text-sm text-muted-foreground" aria-live="polite">
                     {t('records.reference.noMatches')}
                 </li>

@@ -10,7 +10,7 @@ import {
     isParseError,
     isOk,
     isErr,
-} from '../../../fetchers/schemas';
+} from '../../../fetchers/schemas/index.js';
 
 describe('parseWith', () => {
     const schema = z.object({ name: z.string(), count: z.number().optional() });

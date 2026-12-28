@@ -11,7 +11,7 @@
 // The repository's mutant harness runs the gates of the `lint:arch` chain, not a package's vitest
 // suite, so these controls are the proof that the check can go red.
 
-import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages';
+import { DEFAULT_AUTH_MESSAGES_EN, DEFAULT_AUTH_MESSAGES_ES } from '../messages.js';
 
 /** What a page may never say: the platform's word for an application, or the website. */
 const FORBIDDEN: ReadonlyArray<{ readonly what: string; readonly pattern: RegExp }> = [

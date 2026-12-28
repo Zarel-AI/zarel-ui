@@ -6,10 +6,10 @@
 // upstream offered, it renders nothing.
 
 import * as React from 'react';
-import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport';
-import { fill, resolveMessages, type AuthMessages } from '../messages';
-import { AuthButton, AuthError } from './auth-form';
-import { UpstreamMark } from './upstream-mark';
+import { SignInRefusal, type SignInTransport, type UpstreamOption } from '../sign-in-transport.js';
+import { fill, resolveMessages, type AuthMessages } from '../messages.js';
+import { AuthButton, AuthError } from './auth-form.js';
+import { UpstreamMark } from './upstream-mark.js';
 
 export interface UpstreamChoicesProps {
     readonly transport: Pick<SignInTransport, 'upstream'>;

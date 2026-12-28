@@ -12,14 +12,14 @@
  */
 import * as React from 'react';
 import { useMutation } from '@tanstack/react-query';
-import type { ServerError } from '../server-errors/types';
+import type { ServerError } from '../server-errors/types.js';
 import {
     useAuthRevokedDraftRecovery,
     isAuthRevokedError,
     type AuthRevokedDraftRecoveryReturn,
-} from './use-auth-revoked-draft-recovery';
-import { useSubmitRefusal } from './use-submit-refusal';
-import type { StateMachineEdit } from './types';
+} from './use-auth-revoked-draft-recovery.js';
+import { useSubmitRefusal } from './use-submit-refusal.js';
+import type { StateMachineEdit } from './types.js';
 
 export type StateMachineSubmitFn = (input: StateMachineEdit) => Promise<StateMachineEdit>;
 

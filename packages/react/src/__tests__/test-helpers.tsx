@@ -6,7 +6,7 @@
 // Re-exports the rest of @testing-library/react verbatim.
 import * as React from 'react';
 import { render as rtlRender, type RenderOptions, type RenderResult } from '@testing-library/react';
-import { testWrapper } from './test-wrapper';
+import { testWrapper } from './test-wrapper.js';
 
 export function render(
     ui: React.ReactElement,
@@ -23,3 +23,11 @@ export {
     getDefaultNormalizer, prettyDOM, getQueriesForElement, queries,
     type RenderOptions, type RenderResult,
 } from '@testing-library/react';
+
+/**
+ * A relative import's specifier as the module is named, for a test that reads source text: the sources spell it the way
+ * `nodenext` does (`./x.js`, `./dir/index.js`), and an allow-list names the module (`./x`, `./dir`).
+ */
+export function moduleNamed(specifier: string): string {
+    return specifier.replace(/\/index\.js$/, '').replace(/\.js$/, '');
+}

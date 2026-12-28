@@ -8,8 +8,8 @@
 // spelled twice — once here and once in `translate-issue.ts`'s decoder — and a third copy is how
 // an encoder and a decoder drift apart silently.
 
-import type { LibraryMessageKey } from '../i18n/i18n-context';
-import type { ValidationIssue } from './issue-types';
+import type { LibraryMessageKey } from '../i18n/i18n-context.js';
+import type { ValidationIssue } from './issue-types.js';
 
 /**
  * Prefix distinguishing a structured issue from a plain-string message a host may inject through

@@ -6,7 +6,7 @@ import * as React from 'react';
 // remark/micromark tree, in a chunk of its own (the Spec-044 bundle-size cap holds per chunk).
 // This module imports nothing but React, so the conversation module may render through it
 // without reaching the field primitives' SDK types (`conversation/types.ts`, QI-001).
-const MarkdownPreview = React.lazy(() => import('./markdown-preview'));
+const MarkdownPreview = React.lazy(() => import('./markdown-preview.js'));
 
 export interface MarkdownTextProps {
     text: string;

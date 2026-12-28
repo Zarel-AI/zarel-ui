@@ -3,8 +3,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { preloadMarkdownPreview } from '../../preload-lazy-chunk';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { preloadMarkdownPreview } from '../../preload-lazy-chunk.js';
 
 const bodyField: FieldToolDefinition = {
     name: 'body',

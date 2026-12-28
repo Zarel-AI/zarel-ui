@@ -5,6 +5,6 @@
 // calls useContext on it directly — same discipline as I18nContext.
 
 import { createContext } from 'react';
-import type { FieldConstraintChecker } from './field-constraint-checker';
+import type { FieldConstraintChecker } from './field-constraint-checker.js';
 
 export const FieldConstraintContext = createContext<FieldConstraintChecker | null>(null);

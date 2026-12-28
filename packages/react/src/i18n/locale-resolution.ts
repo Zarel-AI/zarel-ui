@@ -9,7 +9,7 @@
  * All four helpers tolerate `LocalizedContent | undefined` so callers
  * never index into `undefined`.
  */
-import type { LocalizedContent } from '../forms/types';
+import type { LocalizedContent } from '../forms/types.js';
 
 type LocaleBlock = { readonly label?: string; readonly description?: string };
 

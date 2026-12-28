@@ -3,7 +3,7 @@
 import type { JSX } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 
 // Lazy chunk boundary: this module is the ONLY importer of react-markdown +
 // rehype-sanitize, reached exclusively via React.lazy from MarkdownText. That

@@ -4,8 +4,8 @@
 // custom layout / toolbar / pagination call `useEntityTable()` to get the
 // full state shape. The implementation just unwraps the React context.
 
-import { useEntityTableContext } from './entity-table-context';
-import type { UseEntityTableReturn } from './entity-table-context';
+import { useEntityTableContext } from './entity-table-context.js';
+import type { UseEntityTableReturn } from './entity-table-context.js';
 
 export type { UseEntityTableReturn };
 

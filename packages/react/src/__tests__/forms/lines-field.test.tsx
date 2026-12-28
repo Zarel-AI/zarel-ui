@@ -16,9 +16,9 @@ import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { fireEvent } from '@testing-library/react';
-import { LinesField } from '../../forms/lines-field';
-import { PrimitivesProvider } from '../../provider';
-import { testPrimitives } from '../test-primitives';
+import { LinesField } from '../../forms/lines-field.js';
+import { PrimitivesProvider } from '../../provider/index.js';
+import { testPrimitives } from '../test-primitives.js';
 
 const LOADED = ['lookup an order'];
 

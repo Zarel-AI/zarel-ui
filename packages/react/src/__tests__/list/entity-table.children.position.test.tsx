@@ -2,14 +2,14 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import { EntityTable, EntityColumn } from '../../index';
+import { EntityTable, EntityColumn } from '../../index.js';
 import {
     RenderEnv,
     installMockSdk,
     uninstallMockSdk,
     makeRecords,
     makeListMock,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityColumn position> (US2 / FR-C04)', () => {
     afterEach(() => {

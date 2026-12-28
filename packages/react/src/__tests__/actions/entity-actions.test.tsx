@@ -8,10 +8,10 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ZarelAPIError } from '@zarel-ai/sdk';
-import { EntityActions } from '../../index';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { PrimitivesProvider } from '../../provider';
-import { testPrimitives } from '../test-primitives';
+import { EntityActions } from '../../index.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { PrimitivesProvider } from '../../provider/index.js';
+import { testPrimitives } from '../test-primitives.js';
 import {
     RenderEnv,
     buildCatalogWithActions,
@@ -19,7 +19,7 @@ import {
     uninstallMockFetcher,
     makeAction,
     type MockActionsFetcher,
-} from './test-helpers';
+} from './test-helpers.js';
 
 describe('<EntityActions>', () => {
     let fetcher: MockActionsFetcher;

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { ApprovalRequestItem } from '@zarel-ai/sdk';
-import type { LibraryI18n } from '../i18n/use-i18n';
-import { NAMES_ONLY, type RequestWording } from './approval-request-wording';
+import type { LibraryI18n } from '../i18n/use-i18n.js';
+import { NAMES_ONLY, transitionLine, type ContractWording } from '../context/contract-wording.js';
 
 /**
  * WHAT A REQUEST IS ABOUT, as the queue, the detail page and the decision dialog show it.
  * An approval request holds a transition on a state field, a write a headless run held for a human, or
  * a grant of a role that would make its holder an approver of the contract; every surface names
- * each the same way, from here, in the labels `wording` gives each name (`useRequestWording`).
+ * each the same way, from here, in the labels `wording` gives each name (`useContractWording`).
  */
 
 /** The entity a request is about; a role assignment and a tool request are about none. */
@@ -23,7 +23,7 @@ export function approvalRequestEntity(request: ApprovalRequestItem): string | un
 export function approvalRequestTarget(
     t: LibraryI18n['t'],
     request: ApprovalRequestItem,
-    wording: RequestWording = NAMES_ONLY,
+    wording: ContractWording = NAMES_ONLY,
 ): string {
     switch (request.kind) {
     case 'role_assignment':
@@ -40,7 +40,7 @@ export function approvalRequestTarget(
 }
 
 /** Who decides it: the roles it requires, each by its label. */
-export function approvalRequestRoles(request: ApprovalRequestItem, wording: RequestWording = NAMES_ONLY): string {
+export function approvalRequestRoles(request: ApprovalRequestItem, wording: ContractWording = NAMES_ONLY): string {
     return request.required_roles.map((role) => wording.roleLabel(role)).join(', ');
 }
 
@@ -64,7 +64,7 @@ function verbLabel(t: LibraryI18n['t'], verb: 'create' | 'update' | 'delete'): s
 export function approvalRequestChange(
     t: LibraryI18n['t'],
     request: ApprovalRequestItem,
-    wording: RequestWording = NAMES_ONLY,
+    wording: ContractWording = NAMES_ONLY,
 ): string {
     switch (request.kind) {
     case 'write':
@@ -77,14 +77,9 @@ export function approvalRequestChange(
         return `${t('transitions.tool.outcome')} — ${request.guards.map((g) => g.name).join(', ')}`;
     case 'tool_call':
         return `${t('transitions.tool.call')} — ${request.guards.map((g) => g.name).join(', ')}`;
-    case 'transition': {
-        const field = wording.fieldLabel(request.entity_name, request.field_name);
-        const target = wording.stateLabel(request.entity_name, request.field_name, request.target_state);
+    case 'transition':
         // `current_state` is told only to a caller who may read the record: a decider who
         // may not is shown the transition's target alone, never an `undefined` origin.
-        return request.current_state === undefined
-            ? `${field}: → ${target}`
-            : `${field}: ${wording.stateLabel(request.entity_name, request.field_name, request.current_state)} → ${target}`;
-    }
+        return transitionLine(wording, request.entity_name, request.field_name, request.current_state, request.target_state);
     }
 }

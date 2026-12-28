@@ -6,9 +6,9 @@
 // password. The code is typed: no link ever carries one.
 
 import * as React from 'react';
-import { SignInRefusal, type SignInTransport } from '../sign-in-transport';
-import { resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages';
-import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form';
+import { SignInRefusal, type SignInTransport } from '../sign-in-transport.js';
+import { resolveMessages, MIN_PASSWORD_LENGTH, type AuthMessages } from '../messages.js';
+import { AuthButton, AuthError, AuthField, AuthForm } from './auth-form.js';
 
 export interface RecoverProps {
     readonly transport: Pick<SignInTransport, 'recover' | 'recoverRedeem'>;

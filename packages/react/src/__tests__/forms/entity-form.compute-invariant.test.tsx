@@ -4,14 +4,14 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { EntityForm } from '../../index';
+import { EntityForm } from '../../index.js';
 import {
     RenderEnv,
     buildCatalog,
     installMockSdk,
     uninstallMockSdk,
     type MockSdk,
-} from './test-helpers';
+} from './test-helpers.js';
 
 const COMPUTE_FIELDS: FieldToolDefinition[] = [
     { name: 'title', type: 'string', required: true, label: 'Title' },

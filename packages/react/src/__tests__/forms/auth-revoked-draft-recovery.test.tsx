@@ -17,7 +17,7 @@ import { renderHook, act } from '@testing-library/react';
 import {
     useAuthRevokedDraftRecovery,
     isAuthRevokedError,
-} from '../../forms/use-auth-revoked-draft-recovery';
+} from '../../forms/use-auth-revoked-draft-recovery.js';
 
 describe('useAuthRevokedDraftRecovery (T037b / FR-020)', () => {
     it('initial state: revoked=false, draft=undefined', () => {

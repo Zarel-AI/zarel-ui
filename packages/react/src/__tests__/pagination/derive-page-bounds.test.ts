@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
-import { derivePageBounds } from '../../pagination/derive-page-bounds';
+import { derivePageBounds } from '../../pagination/derive-page-bounds.js';
 
 describe('derivePageBounds (US1)', () => {
     it('returns zeros when total=0', () => {

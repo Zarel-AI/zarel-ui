@@ -2,7 +2,7 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { compileFormSchema } from '../../forms/compile-form-schema';
+import { compileFormSchema } from '../../forms/compile-form-schema.js';
 
 describe('compileFormSchema', () => {
     it('returns z.object({}) for empty fields without throwing', () => {

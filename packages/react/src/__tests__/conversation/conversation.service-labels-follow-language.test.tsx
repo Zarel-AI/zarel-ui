@@ -5,12 +5,12 @@
 
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Conversation } from '../../conversation/conversation';
-import { getDefaultConversationFetcher } from '../../conversation/conversation-fetcher';
-import type { LlmServiceOption } from '../../conversation/types';
-import { PreferencesProvider } from '../../preferences/preferences-provider';
-import { defaultPreferences, type UserPreferences } from '../../preferences/preferences-context';
-import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher';
+import { Conversation } from '../../conversation/conversation.js';
+import { getDefaultConversationFetcher } from '../../conversation/conversation-fetcher.js';
+import type { LlmServiceOption } from '../../conversation/types.js';
+import { PreferencesProvider } from '../../preferences/preferences-provider.js';
+import { defaultPreferences, type UserPreferences } from '../../preferences/preferences-context.js';
+import { installMockConversationFetcher, uninstallMockConversationFetcher } from './mock-conversation-fetcher.js';
 
 afterEach(() => {
     uninstallMockConversationFetcher();

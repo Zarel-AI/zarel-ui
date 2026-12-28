@@ -2,8 +2,8 @@
 // Copyright 2026 Nicolas Moreno
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { EntityFormField, EntityFormProvider } from '../../index';
-import { RenderEnv, installMockSdk, uninstallMockSdk } from './test-helpers';
+import { EntityFormField, EntityFormProvider } from '../../index.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk } from './test-helpers.js';
 
 describe('<EntityFormField> (FR-B05–B09)', () => {
     beforeEach(() => {

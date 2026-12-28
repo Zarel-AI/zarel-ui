@@ -9,11 +9,11 @@ import * as React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RoleList } from '../../list/role-list';
-import { setDefaultRolesFetcher, type RolesFetcher } from '../../fetchers/roles-fetcher';
-import type { Role } from '../../fetchers/schemas';
-import { ok } from '../../fetchers/schemas/parse-result';
-import { I18nProvider } from '../../i18n/i18n-provider';
+import { RoleList } from '../../list/role-list.js';
+import { setDefaultRolesFetcher, type RolesFetcher } from '../../fetchers/roles-fetcher.js';
+import type { Role } from '../../fetchers/schemas/index.js';
+import { ok } from '../../fetchers/schemas/parse-result.js';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
 
 function wrap(ui: React.ReactElement, locale: 'en' | 'es' = 'en'): React.ReactElement {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -52,7 +52,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList />));
         await waitFor(() => expect(screen.queryByTestId('role-list-empty')).not.toBeNull());
@@ -64,7 +64,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList />, 'en'));
         await waitFor(() => expect(screen.getByTestId('role-list-items')).toBeInTheDocument());
@@ -78,7 +78,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList />, 'es'));
         await waitFor(() => expect(screen.getByTestId('role-list-items')).toBeInTheDocument());
@@ -95,7 +95,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList />, 'es'));
         await waitFor(() => expect(screen.getByTestId('role-list-items')).toBeInTheDocument());
@@ -109,7 +109,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList />, 'en'));
         await waitFor(() => expect(screen.getByTestId('role-list-items')).toBeInTheDocument());
@@ -123,7 +123,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
         const err = Object.assign(new Error('raw sdk message'), { code: 'contract_plane_credential_unavailable' });
         setDefaultRolesFetcher({
             list: vi.fn().mockRejectedValue(err),
-            get: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn(),
+            get: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const resolveErrorMessage = (e: unknown): string | undefined =>
             (e as { code?: string }).code === 'contract_plane_credential_unavailable'
@@ -136,7 +136,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
     it('falls back to the default error text when resolveErrorMessage returns undefined', async () => {
         setDefaultRolesFetcher({
             list: vi.fn().mockRejectedValue(new Error('some other error')),
-            get: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn(),
+            get: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         render(wrap(<RoleList resolveErrorMessage={() => undefined} />));
         await waitFor(() => expect(screen.queryByTestId('role-list-not-configured')).not.toBeNull());
@@ -150,7 +150,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const onSelect = vi.fn();
         render(wrap(<RoleList onSelect={onSelect} />));
@@ -165,7 +165,7 @@ describe('<RoleList> (FR-002, FR-015)', () => {
             get: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
-            delete: vi.fn(),
+            delete: vi.fn(), holders: vi.fn(), grants: vi.fn(),
         });
         const onCreate = vi.fn();
         render(wrap(<RoleList onCreate={onCreate} />));

@@ -11,7 +11,7 @@
  * `.passthrough()` per FR-005. A transition names no role: who takes a transition is a grant's.
  */
 import { z } from 'zod';
-import { localizedContentSchema } from './localized-content-schema';
+import { localizedContentSchema } from './localized-content-schema.js';
 
 const stateSchema = z
     .object({

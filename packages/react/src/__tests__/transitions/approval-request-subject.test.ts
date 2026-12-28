@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { ApprovalRequestItem } from '@zarel-ai/sdk';
-import { approvalRequestChange } from '../../transitions/approval-request-subject';
+import { approvalRequestChange } from '../../transitions/approval-request-subject.js';
 
 const t = ((key: string): string => key) as Parameters<typeof approvalRequestChange>[0];
 

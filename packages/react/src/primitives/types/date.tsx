@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright 2026 Nicolas Moreno
 import type { JSX } from 'react';
-import { usePrimitives } from '../../provider';
-import { useI18n } from '../../i18n/use-i18n';
-import { cn } from '../../lib/cn';
-import { dateFromInput } from '../../validation/coercers';
-import { EM_DASH, formatDate, formatDateTime } from '../../lib/format-value';
-import type { PerTypeDisplayProps, PerTypeInputProps } from './shared';
+import { usePrimitives } from '../../provider/index.js';
+import { useI18n } from '../../i18n/use-i18n.js';
+import { cn } from '../../lib/cn.js';
+import { dateFromInput } from '../../validation/coercers.js';
+import { EM_DASH, formatDate, formatDateTime } from '../../lib/format-value.js';
+import type { PerTypeDisplayProps, PerTypeInputProps } from './shared.js';
 
 export function DateDisplay({ field, value, className }: PerTypeDisplayProps): JSX.Element {
     const { locale, timeZone } = useI18n();

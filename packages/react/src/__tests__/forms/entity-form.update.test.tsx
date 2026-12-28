@@ -3,9 +3,9 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EntityForm } from '../../index';
-import type { RecordsFetcher } from '../../records/records-fetcher';
-import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers';
+import { EntityForm } from '../../index.js';
+import type { RecordsFetcher } from '../../records/records-fetcher.js';
+import { RenderEnv, installMockSdk, uninstallMockSdk, type MockSdk } from './test-helpers.js';
 
 describe('<EntityForm mode="update">', () => {
     let sdk: MockSdk;

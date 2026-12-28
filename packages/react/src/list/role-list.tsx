@@ -11,12 +11,15 @@
 import * as React from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
 import { useQuery } from '@tanstack/react-query';
-import { useI18n } from '../i18n/use-i18n';
-import { usePrimitives } from '../provider/use-primitives';
-import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher';
-import { isOk, type Role } from '../fetchers/schemas';
-import { ResourceLoadError } from '../forms/resource-load-error';
-import { resolveLabel } from '../i18n/locale-resolution';
+import { useI18n } from '../i18n/use-i18n.js';
+import { usePrimitives } from '../provider/use-primitives.js';
+import { requireDefaultRolesFetcher } from '../fetchers/roles-fetcher.js';
+import { isOk, type Role } from '../fetchers/schemas/index.js';
+import { ResourceLoadError } from '../forms/resource-load-error.js';
+import { resolveLabel } from '../i18n/locale-resolution.js';
+import { useRoleAccess } from './role-access.js';
+import { RoleAccessSummary } from './role-access-summary.js';
+import { RoleTitle } from './role-title.js';
 
 export interface RoleListProps {
     onSelect?: (roleName: string) => void;
@@ -35,6 +38,7 @@ export interface RoleListProps {
 export function RoleList(props: RoleListProps): React.ReactElement {
     const { t, locale } = useI18n();
     const { Button } = usePrimitives();
+    const access = useRoleAccess();
 
     // The query is always enabled — the dashboard-registered fetcher is set
     // by an effect that may fire after this component first mounts, so gating
@@ -76,8 +80,8 @@ export function RoleList(props: RoleListProps): React.ReactElement {
 
     return (
         <section aria-label={t('roles.list.label' as never) || 'Roles'} data-testid="role-list">
-            <header>
-                <h2>{t('roles.list.heading' as never) || 'Roles'}</h2>
+            <header className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t('roles.list.heading' as never) || 'Roles'}</h2>
                 {props.onCreate && (
                     <Button type="button" onClick={props.onCreate} data-testid="role-list-new">
                         {t('roles.new' as never) || '+ New role'}
@@ -87,19 +91,20 @@ export function RoleList(props: RoleListProps): React.ReactElement {
             {items.length === 0 ? (
                 <p data-testid="role-list-empty">{t('roles.list.empty' as never) || 'No roles declared yet.'}</p>
             ) : (
-                <ul data-testid="role-list-items">
+                <ul data-testid="role-list-items" className="flex flex-col gap-3">
                     {items.map((role) => {
                         const label = resolveLabel(role.i18n, locale, role.name);
                         return (
-                            <li key={role.name} data-testid={`role-list-item-${role.name}`}>
+                            <li key={role.name} data-testid={`role-list-item-${role.name}`} className="flex flex-col gap-2 rounded-md border p-3">
                                 <button
                                     type="button"
                                     onClick={() => props.onSelect?.(role.name)}
                                     data-role-name={role.name}
+                                    className="text-left"
                                 >
-                                    <strong>{label}</strong>
-                                    {label !== role.name && <code>{role.name}</code>}
+                                    <RoleTitle label={label} name={role.name} />
                                 </button>
+                                <RoleAccessSummary role={role.name} access={access} />
                             </li>
                         );
                     })}

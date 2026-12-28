@@ -116,7 +116,7 @@ const Dialog: React.FC<DialogProps> = ({ open, defaultOpen, children }) => {
     const isOpen = open ?? defaultOpen ?? false;
     return isOpen ? <div role="dialog">{children}</div> : null;
 };
-const DialogContent: React.FC<DialogContentProps> = ({ children, ...rest }) => <div {...rest}>{children}</div>;
+const DialogContent: React.FC<DialogContentProps> = ({ children, closeLabel, ...rest }) => <div {...rest}>{children}<span className="sr-only">{closeLabel}</span></div>;
 const DialogHeader: React.FC<DialogHeaderProps> = ({ children, ...rest }) => <div {...rest}>{children}</div>;
 const DialogFooter: React.FC<DialogFooterProps> = ({ children, ...rest }) => <div {...rest}>{children}</div>;
 const DialogTitle: React.FC<DialogTitleProps> = ({ children, ...rest }) => <h2 {...rest}>{children}</h2>;

@@ -18,7 +18,7 @@ import {
     type Edge,
     type EdgeProps,
 } from '@xyflow/react';
-import type { EmphasisClass } from '../types';
+import type { EmphasisClass } from '../types.js';
 
 // `[key: string]: unknown` index signature satisfies @xyflow/react v12's
 // `Record<string, unknown>` constraint on transition data types.

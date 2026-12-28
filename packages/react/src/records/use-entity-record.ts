@@ -10,7 +10,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { RecordResponse } from '@zarel-ai/sdk';
-import { requireDefaultRecordsFetcher } from './records-fetcher';
+import { requireDefaultRecordsFetcher } from './records-fetcher.js';
 
 export function useEntityRecord(
     entity: string,

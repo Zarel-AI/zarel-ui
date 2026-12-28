@@ -2,10 +2,10 @@
 // Copyright 2026 Nicolas Moreno
 import type { JSX } from 'react';
 import { thrownTextOf } from '@zarel-ai/sdk/errors';
-import { cn } from '../lib/cn';
-import { FieldDisplay } from '../primitives/field-display';
-import { useEntityContext } from '../context/entity-context';
-import { useI18n } from '../i18n/use-i18n';
+import { cn } from '../lib/cn.js';
+import { FieldDisplay } from '../primitives/field-display.js';
+import { useEntityContext } from '../context/entity-context.js';
+import { useI18n } from '../i18n/use-i18n.js';
 
 export interface EntityFieldDisplayProps {
     name: string;

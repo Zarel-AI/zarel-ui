@@ -14,9 +14,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input';
-import { DegradedInput } from '../../../primitives/types/degraded';
-import { EnumArrayInput } from '../../../primitives/types/enum-array';
+import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input.js';
+import { DegradedInput } from '../../../primitives/types/degraded.js';
+import { EnumArrayInput } from '../../../primitives/types/enum-array.js';
 
 const environmentsField: FieldToolDefinition = {
     name: 'allowed_environments',

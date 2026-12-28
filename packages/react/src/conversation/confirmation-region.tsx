@@ -10,10 +10,10 @@
 // the confirmation pending, so it is in the thread above, kept in the conversation's history after
 // the decision, and the same on every channel; shown here too, the same text read twice.
 
-import { usePrimitives } from '../provider';
-import { useI18n } from '../i18n/use-i18n';
-import { formatDateTime } from '../lib/format-value';
-import { useConversation } from './use-conversation';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { formatDateTime } from '../lib/format-value.js';
+import { useConversation } from './use-conversation.js';
 
 export function ConfirmationRegion(): React.JSX.Element | null {
     const { Button } = usePrimitives();

@@ -7,7 +7,7 @@
  * Optional `i18n` defaults to `{}` via `localizedContentSchema`.
  */
 import { z } from 'zod';
-import { localizedContentSchema } from './localized-content-schema';
+import { localizedContentSchema } from './localized-content-schema.js';
 
 export const roleSchema = z
     .object({

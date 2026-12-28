@@ -11,10 +11,10 @@ import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ApprovalRequestItem } from '@zarel-ai/sdk';
-import { ApprovalRequestQueue } from '../../transitions/approval-request-queue';
-import { EntityContext } from '../../context/entity-context';
+import { ApprovalRequestQueue } from '../../transitions/approval-request-queue.js';
+import { EntityContext } from '../../context/entity-context.js';
 import en from '../../i18n/messages.en.json';
-import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher';
+import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher.js';
 
 function request(id: string, entityName: string): ApprovalRequestItem {
     return {

@@ -5,10 +5,11 @@
 
 import { useMemo, useState } from 'react';
 import type { FieldToolDefinition, FilterExpr, FilterValue } from '@zarel-ai/sdk';
-import { usePrimitives } from '../provider';
-import { canonicaliseFilterValue } from './filter-expr';
-import { FilterChip } from './filter-chip';
-import { FilterPopover, type PendingFilter } from './filter-popover';
+import { usePrimitives } from '../provider/index.js';
+import { useI18n } from '../i18n/use-i18n.js';
+import { canonicaliseFilterValue } from './filter-expr.js';
+import { FilterChip } from './filter-chip.js';
+import { FilterPopover, type PendingFilter } from './filter-popover.js';
 
 export interface FilterToolbarProps {
     fields: ReadonlyArray<FieldToolDefinition>;
@@ -18,6 +19,7 @@ export interface FilterToolbarProps {
 
 export function FilterToolbar({ fields, filters, onFiltersChange }: FilterToolbarProps): React.JSX.Element {
     const { Button } = usePrimitives();
+    const { t } = useI18n();
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState<PendingFilter | null>(null);
 
@@ -26,9 +28,10 @@ export function FilterToolbar({ fields, filters, onFiltersChange }: FilterToolba
         for (const f of fields) map.set(f.name, f);
         return map;
     }, [fields]);
-    // A `personal` field is never offered as a filter, nor one the database cannot compute for every
-    // row (`not_queryable`): the server refuses either.
-    const filterable = useMemo(() => fields.filter((f) => f.personal !== true && f.not_queryable === undefined), [fields]);
+    // A field the database cannot compute for every row (`not_queryable`) is never offered as a filter: the
+    // server refuses it. A `personal` field is, with the operators a sealed value answers
+    // (`operatorsForFieldType`, ADR-0153 Amendment 20).
+    const filterable = useMemo(() => fields.filter((f) => f.not_queryable === undefined), [fields]);
 
     // Display chips in add-time (insertion) order — Object.entries preserves
     // it for string keys (Research R6).
@@ -80,7 +83,7 @@ export function FilterToolbar({ fields, filters, onFiltersChange }: FilterToolba
                 onClick={() => { setEditing(null); setOpen(true); }}
                 data-testid="filter-add-button"
             >
-                + Add filter
+                + {t('common.addFilter')}
             </Button>
             {open && (
                 <FilterPopover

@@ -7,11 +7,11 @@ import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ApprovalRequestItem, UserToolCatalog } from '@zarel-ai/sdk';
-import { ApprovalRequestQueue } from '../../transitions/approval-request-queue';
-import { setDefaultStateMachineFetcher } from '../../transitions/state-machine-fetcher';
-import { setDefaultEntityCatalogFetcher } from '../../context/use-entity-catalog';
-import { setDefaultRecordsFetcher } from '../../records/records-fetcher';
-import { formatDateTime } from '../../lib/format-value';
+import { ApprovalRequestQueue } from '../../transitions/approval-request-queue.js';
+import { setDefaultStateMachineFetcher } from '../../transitions/state-machine-fetcher.js';
+import { setDefaultEntityCatalogFetcher } from '../../context/use-entity-catalog.js';
+import { setDefaultRecordsFetcher } from '../../records/records-fetcher.js';
+import { formatDateTime } from '../../lib/format-value.js';
 
 const REQUEST = {
     approval_request_id: 'ar-7', kind: 'transition', entity_name: 'stop_orders', instance_id: 'i-7',

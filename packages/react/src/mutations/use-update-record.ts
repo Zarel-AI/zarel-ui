@@ -11,8 +11,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { UseMutationResult } from '@tanstack/react-query';
 import type { RecordResponse } from '@zarel-ai/sdk';
-import { requireDefaultRecordsFetcher } from '../records/records-fetcher';
-import { recordsInvalidationKey } from './invalidation-keys';
+import { requireDefaultRecordsFetcher } from '../records/records-fetcher.js';
+import { invalidateChangedRecord, recordsInvalidationKey } from './invalidation-keys.js';
 
 /** One update, carrying the consent token when it answers a `409 confirmation_required`. */
 export interface UpdateRecordVariables {
@@ -32,7 +32,7 @@ export function useConsentedUpdateRecord(
             : requireDefaultRecordsFetcher().update(entity, recordId, patch, { confirmationToken })),
         onSuccess: (record) => {
             queryClient.setQueryData(recordsInvalidationKey(entity, recordId), record);
-            void queryClient.invalidateQueries({ queryKey: recordsInvalidationKey(entity) });
+            invalidateChangedRecord(queryClient, entity);
         },
     });
 }
@@ -46,7 +46,7 @@ export function useUpdateRecord(
         mutationFn: (patch) => requireDefaultRecordsFetcher().update(entity, recordId, patch),
         onSuccess: (record) => {
             queryClient.setQueryData(recordsInvalidationKey(entity, recordId), record);
-            void queryClient.invalidateQueries({ queryKey: recordsInvalidationKey(entity) });
+            invalidateChangedRecord(queryClient, entity);
         },
     });
 }

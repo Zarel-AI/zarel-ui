@@ -4,17 +4,17 @@
 
 import { describe, test, expect, afterEach, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { WorkflowGraph } from '../../workflow/workflow-graph';
+import { WorkflowGraph } from '../../workflow/workflow-graph.js';
 import {
     RenderEnv,
     buildCatalogWithTransitions,
     installMockRecordsFetcher,
     makeTransitionTool,
     uninstallMockFetchers,
-} from './test-helpers';
+} from './test-helpers.js';
 
 vi.mock('@xyflow/react/dist/style.css', () => ({}));
-vi.mock('../../workflow/graph-canvas', () => ({
+vi.mock('../../workflow/graph-canvas.js', () => ({
     GraphCanvas: ({ nodes, edges }: {
         nodes: ReadonlyArray<{ id: string; isActive: boolean; emphasis: string }>;
         edges: ReadonlyArray<{ id: string; emphasis: string; from: string }>;
@@ -154,7 +154,7 @@ describe('<WorkflowGraph> active highlight (US2)', () => {
     });
 
     test('record fetch fails → static graph still renders + soft inline highlight-error message', async () => {
-        const { setDefaultRecordsFetcher } = await import('../../records/records-fetcher');
+        const { setDefaultRecordsFetcher } = await import('../../records/records-fetcher.js');
         setDefaultRecordsFetcher({
             get: () => Promise.reject(new Error('Network error')),
             list: () => Promise.reject(new Error('not used')),

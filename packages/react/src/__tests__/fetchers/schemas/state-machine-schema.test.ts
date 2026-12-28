@@ -4,8 +4,8 @@
  * Spec-045 T019 — state-machine schema fixture-parse + boundary cases.
  */
 import { describe, expect, it } from 'vitest';
-import { parseWith, isOk } from '../../../fetchers/schemas';
-import { stateMachineSchema } from '../../../fetchers/schemas/state-machine-schema';
+import { parseWith, isOk } from '../../../fetchers/schemas/index.js';
+import { stateMachineSchema } from '../../../fetchers/schemas/state-machine-schema.js';
 import smDetail from '../../../fetchers/__fixtures__/state-machines-detail.json';
 import smList from '../../../fetchers/__fixtures__/state-machines-list.json';
 

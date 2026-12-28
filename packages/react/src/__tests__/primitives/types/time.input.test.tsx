@@ -11,11 +11,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { FieldDisplay } from '../../../primitives/field-display';
-import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input';
-import { DegradedInput } from '../../../primitives/types/degraded';
-import { TimeInput, timeFromControl } from '../../../primitives/types/time';
-import { compileFieldValidator } from '../../../validation/compile-field-validator';
+import { FieldDisplay } from '../../../primitives/field-display.js';
+import { FieldInput, selectInputRenderer, isDegradedFieldType } from '../../../primitives/field-input.js';
+import { DegradedInput } from '../../../primitives/types/degraded.js';
+import { TimeInput, timeFromControl } from '../../../primitives/types/time.js';
+import { compileFieldValidator } from '../../../validation/compile-field-validator.js';
 
 const opensAt: FieldToolDefinition = {
     name: 'opens_at',

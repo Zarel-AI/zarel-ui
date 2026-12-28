@@ -6,9 +6,9 @@
 
 import { describe, expect, test, beforeEach, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import { I18nProvider } from '../../i18n/i18n-provider';
-import { useI18n, __resetI18nWarnings, type LibraryI18n } from '../../i18n/use-i18n';
-import type { I18nContextValue } from '../../i18n/i18n-context';
+import { I18nProvider } from '../../i18n/i18n-provider.js';
+import { useI18n, __resetI18nWarnings, type LibraryI18n } from '../../i18n/use-i18n.js';
+import type { I18nContextValue } from '../../i18n/i18n-context.js';
 
 function Probe({ onValue }: { onValue: (v: LibraryI18n) => void }): null {
     onValue(useI18n());

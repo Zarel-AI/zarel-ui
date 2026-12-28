@@ -7,8 +7,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import type { FieldToolDefinition } from '@zarel-ai/sdk';
-import { operatorsForFieldType, defaultOperatorForFieldType, isDegradedType } from '../../filters/operator-menu';
-import { compileFieldValidator } from '../../validation/compile-field-validator';
+import { operatorsForFieldType, defaultOperatorForFieldType, isDegradedType } from '../../filters/operator-menu.js';
+import { compileFieldValidator } from '../../validation/compile-field-validator.js';
 
 describe('QI-009 time registration (UI dispatch sites)', () => {
     it('operator-menu gives time the temporal op menu, not the degraded one', () => {

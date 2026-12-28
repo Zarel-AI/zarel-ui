@@ -8,9 +8,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ZarelAPIError, type ApprovalRequestItem, type ApprovalRequestResolveInput } from '@zarel-ai/sdk';
-import { ApprovalRequestDetail } from '../../transitions/approval-request-detail';
-import { EntityContext } from '../../context/entity-context';
-import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher';
+import { ApprovalRequestDetail } from '../../transitions/approval-request-detail.js';
+import { EntityContext } from '../../context/entity-context.js';
+import { setDefaultStateMachineFetcher, type StateMachineFetcher } from '../../transitions/state-machine-fetcher.js';
 
 const PENDING: ApprovalRequestItem = {
     kind: 'transition',
